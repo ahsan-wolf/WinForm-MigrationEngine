@@ -1,0 +1,1903 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R] /Count 13 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Length 6201 >>
+stream
+0 G 2 w 28.00 38.00 539.28 775.89 re S
+0 G 0.7 w 31.00 41.00 533.28 769.89 re S
+0 g BT /F4 8.5 Tf 73.24 785.89 Td (TECHNICAL ARCHITECTURE & REFERENCE BOOK  |  BLACK & WHITE PRINT EDITION \(NARROW MARGINS\)) Tj ET
+46.00 777.89 m 549.28 777.89 l S
+0 g BT /F1 22 Tf 158.49 749.89 Td (WINFORM-MIGRATIONENGINE) Tj ET
+0 g BT /F2 11 Tf 60.04 731.89 Td (Deterministic Roslyn-Based Legacy .NET WinForms to React, Angular & .NET 10 Minimal API Platform) Tj ET
+0.95 g 0 G 0.9 w 46.00 641.89 503.28 76.00 re B 0 g
+0 g BT /F1 9.2 Tf 54.00 701.89 Td (EXECUTIVE ABSTRACT) Tj ET
+54.00 698.89 m 541.28 698.89 l S
+0 g BT /F2 8.5 Tf 54.00 686.89 Td (WinForm-MigrationEngine is a modular, deterministic, compiler-verified software migration platform written in C# \(.NET) Tj ET
+0 g BT /F2 8.5 Tf 54.00 676.39 Td (10\) and TypeScript. It ingests legacy desktop Windows Forms projects \(from .NET Framework 1.1 single-file forms through) Tj ET
+0 g BT /F2 8.5 Tf 54.00 665.89 Td (.NET 4.8 and modern .NET split .Designer.cs forms\), extracts a formal 6-facet Intermediate Representation \(IR v0.1.0\),) Tj ET
+0 g BT /F2 8.5 Tf 54.00 655.39 Td (and generates full-stack web applications in React 18 + Vite, Angular 18 Standalone, and .NET 10 Minimal APIs with a) Tj ET
+0 g BT /F2 8.5 Tf 54.00 644.89 Td (self-healing Compile Gate.) Tj ET
+0 g BT /F1 10.5 Tf 46.00 625.89 Td (COMPLETE BOOK CONTENTS \(10 CHAPTERS\)) Tj ET
+46.00 621.89 m 549.28 621.89 l S
+0 g BT /F4 8.2 Tf 50.00 609.89 Td (Chapter 01) Tj ET
+0 g BT /F1 8.6 Tf 110.00 609.89 Td (1. What is the Purpose of This Migration Engine?) Tj ET
+0 g BT /F2 8 Tf 110.00 599.39 Td (   Problem statement, core guarantees & deterministic philosophy) Tj ET
+0 g BT /F4 8.2 Tf 50.00 586.89 Td (Chapter 02) Tj ET
+0 g BT /F1 8.6 Tf 110.00 586.89 Td (2. Technology Stack) Tj ET
+0 g BT /F2 8 Tf 110.00 576.39 Td (   .NET 10 host, Roslyn AST, @wfm/* UI libraries, Vite, Angular 18, SQLite/ADO.NET) Tj ET
+0 g BT /F4 8.2 Tf 50.00 563.89 Td (Chapter 03) Tj ET
+0 g BT /F1 8.6 Tf 110.00 563.89 Td (3. Inputs and Outputs) Tj ET
+0 g BT /F2 8 Tf 110.00 553.39 Td (   Accepted legacy WinForms/DLL/ResX/Report artifacts & generated deliverables) Tj ET
+0 g BT /F4 8.2 Tf 50.00 540.89 Td (Chapter 04) Tj ET
+0 g BT /F1 8.6 Tf 110.00 540.89 Td (4. Visual Workflow Diagrams with Comments) Tj ET
+0 g BT /F2 8 Tf 110.00 530.39 Td (   Annotated end-to-end architecture & Compile Gate feedback loop diagrams) Tj ET
+0 g BT /F4 8.2 Tf 50.00 517.89 Td (Chapter 05) Tj ET
+0 g BT /F1 8.6 Tf 110.00 517.89 Td (5. Project Architecture & Class-by-Class Reference) Tj ET
+0 g BT /F2 8 Tf 110.00 507.39 Td (   Complete breakdown of all 8 .NET projects, UI packages & every .cs/.ts file) Tj ET
+0 g BT /F4 8.2 Tf 50.00 494.89 Td (Chapter 06) Tj ET
+0 g BT /F1 8.6 Tf 110.00 494.89 Td (6. Overview of Command-Line Operations Performed) Tj ET
+0 g BT /F2 8 Tf 110.00 484.39 Td (   Detailed guide to engines, ir, contract, backend, and migrate subcommands) Tj ET
+0 g BT /F4 8.2 Tf 50.00 471.89 Td (Chapter 07) Tj ET
+0 g BT /F1 8.6 Tf 110.00 471.89 Td (7. How the Migration Engine Works) Tj ET
+0 g BT /F2 8 Tf 110.00 461.39 Td (   Deep dive into all 7 internal pipeline stages from AST extraction to Compile Gate) Tj ET
+0 g BT /F4 8.2 Tf 50.00 448.89 Td (Chapter 08) Tj ET
+0 g BT /F1 8.6 Tf 110.00 448.89 Td (8. Usage Guide of the Engine) Tj ET
+0 g BT /F2 8 Tf 110.00 438.39 Td (   Step-by-step CLI recipes, running generated apps & Web Workbench \(migrator-ui\)) Tj ET
+0 g BT /F4 8.2 Tf 50.00 425.89 Td (Chapter 09) Tj ET
+0 g BT /F1 8.6 Tf 110.00 425.89 Td (9. What is IR \(Intermediate Representation\)?) Tj ET
+0 g BT /F2 8 Tf 110.00 415.39 Td (   Schema v0.1.0, the 6 per-unit facet files, project.ir.json, support & resources) Tj ET
+0 g BT /F4 8.2 Tf 50.00 402.89 Td (Chapter 10) Tj ET
+0 g BT /F1 8.6 Tf 110.00 402.89 Td (10. What is App Shell & CLI Parameters Reference) Tj ET
+0 g BT /F2 8 Tf 110.00 392.39 Td (   --appshell vs --preview vs standard app, plus exhaustive CLI flags table) Tj ET
+0.9 g 0 G 1 w 28.00 358.89 539.28 15.00 re B 0 g
+0 g BT /F1 7.6 Tf 32.00 363.39 Td (SYSTEM PROPERTY) Tj ET
+146.64 358.89 m 146.64 373.89 l S
+0 g BT /F1 7.6 Tf 150.64 363.39 Td (SPECIFICATION) Tj ET
+297.64 358.89 m 297.64 373.89 l S
+0 g BT /F1 7.6 Tf 301.64 363.39 Td (SYSTEM PROPERTY) Tj ET
+416.28 358.89 m 416.28 373.89 l S
+0 g BT /F1 7.6 Tf 420.28 363.39 Td (SPECIFICATION) Tj ET
+0 G 0.6 w 28.00 342.89 539.28 16.00 re S
+0 g BT /F4 7.6 Tf 32.00 349.29 Td (Solution File) Tj ET
+146.64 342.89 m 146.64 358.89 l S
+0 g BT /F2 7.6 Tf 150.64 349.29 Td (WinFormsMigrator.sln) Tj ET
+297.64 342.89 m 297.64 358.89 l S
+0 g BT /F2 7.6 Tf 301.64 349.29 Td (Engine Runtime) Tj ET
+416.28 342.89 m 416.28 358.89 l S
+0 g BT /F2 7.6 Tf 420.28 349.29 Td (.NET 10.0 \(net10.0 / C# 13\)) Tj ET
+0 G 0.6 w 28.00 326.89 539.28 16.00 re S
+0 g BT /F4 7.6 Tf 32.00 333.29 Td (IR Schema Version) Tj ET
+146.64 326.89 m 146.64 342.89 l S
+0 g BT /F2 7.6 Tf 150.64 333.29 Td (0.1.0 \(WebFormsMigrator.IR\)) Tj ET
+297.64 326.89 m 297.64 342.89 l S
+0 g BT /F2 7.6 Tf 301.64 333.29 Td (UI Spec Version) Tj ET
+416.28 326.89 m 416.28 342.89 l S
+0 g BT /F2 7.6 Tf 420.28 333.29 Td (0.3.0 \(@wfm/ui-spec\)) Tj ET
+0 G 0.6 w 28.00 310.89 539.28 16.00 re S
+0 g BT /F4 7.6 Tf 32.00 317.29 Td (Source Engines) Tj ET
+146.64 310.89 m 146.64 326.89 l S
+0 g BT /F2 7.6 Tf 150.64 317.29 Td (winforms + BackendAnalyzer) Tj ET
+297.64 310.89 m 297.64 326.89 l S
+0 g BT /F2 7.6 Tf 301.64 317.29 Td (Target Engines) Tj ET
+416.28 310.89 m 416.28 326.89 l S
+0 g BT /F2 7.6 Tf 420.28 317.29 Td (react-app, angular-app, dotnet-api) Tj ET
+0 G 0.6 w 28.00 294.89 539.28 16.00 re S
+0 g BT /F4 7.6 Tf 32.00 301.29 Td (Frontend Packages) Tj ET
+146.64 294.89 m 146.64 310.89 l S
+0 g BT /F2 7.6 Tf 150.64 301.29 Td (@wfm/ui-core, ui-react, ui-angular, data) Tj ET
+297.64 294.89 m 297.64 310.89 l S
+0 g BT /F2 7.6 Tf 301.64 301.29 Td (Web Workbench) Tj ET
+416.28 294.89 m 416.28 310.89 l S
+0 g BT /F2 7.6 Tf 420.28 301.29 Td (tools/migrator-ui \(Port 5280\)) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (WinForm-MigrationEngine | .NET 10 / Roslyn / IR v0.1.0 / ui-spec v0.3.0 | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 563.53 13.00 Td (1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 12288 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 1: 1. What is the Purpose of This Migration Engine?) Tj ET
+0 g BT /F3 7.5 Tf 544.78 823.89 Td (Page 2) Tj ET
+0 G 2 w
+28.00 807.89 m 567.28 807.89 l S
+0 g BT /F4 8.5 Tf 28.00 796.89 Td (CHAPTER 01) Tj ET
+0 g BT /F1 14 Tf 28.00 781.89 Td (1. WHAT IS THE PURPOSE OF THIS MIGRATION ENGINE?) Tj ET
+0 G 1 w
+28.00 775.89 m 567.28 775.89 l S
+0 g BT /F2 9 Tf 28.00 763.89 Td (Enterprise organizations maintain thousands of mission-critical line-of-business \(LOB\) desktop applications built in Windows) Tj ET
+0 g BT /F2 9 Tf 28.00 752.09 Td (Forms \(WinForms\) across .NET Framework 1.1, 2.0, 3.5, 4.x, and modern .NET. Rewriting these applications manually into modern) Tj ET
+0 g BT /F2 9 Tf 28.00 740.29 Td (web stacks \(React or Angular with a REST API backend\) typically consumes months or years, introduces regressions, and loses) Tj ET
+0 g BT /F2 9 Tf 28.00 728.49 Td (domain logic embedded in event handlers and data-access classes.) Tj ET
+0 g BT /F2 9 Tf 28.00 713.69 Td (The purpose of WinForm-MigrationEngine is to provide a 100% deterministic, repeatable, compiler-verified automated migration) Tj ET
+0 g BT /F2 9 Tf 28.00 701.89 Td (pipeline that converts legacy WinForms projects into working, maintainable modern web applications and .NET 10 Minimal APIs) Tj ET
+0 g BT /F2 9 Tf 28.00 690.09 Td (without relying on fragile regex scraping or unpredictable black-box LLM rewrites.) Tj ET
+0 g BT /F1 10.5 Tf 28.00 671.29 Td (1.1 Six Core Architectural Guarantees) Tj ET
+0 G 0.7 w
+28.00 668.29 m 567.28 668.29 l S
+0.9 g 0 G 1 w 28.00 643.29 539.28 15.00 re B 0 g
+0 g BT /F1 7.8 Tf 32.00 647.79 Td (CORE PRINCIPLE) Tj ET
+179.00 643.29 m 179.00 658.29 l S
+0 g BT /F1 7.8 Tf 183.00 647.79 Td (HOW WINFORM-MIGRATIONENGINE ENFORCES IT) Tj ET
+0 G 0.6 w 28.00 606.69 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 633.49 Td (1. Strict Source/Target) Tj ET
+0 g BT /F4 7.8 Tf 32.00 623.29 Td (Decoupling via IR) Tj ET
+179.00 606.69 m 179.00 643.29 l S
+0 g BT /F2 7.8 Tf 183.00 633.49 Td (Source engines \(Migrator.Source.WinForms\) parse C# ASTs and .resx files into a technology-neutral JSON) Tj ET
+0 g BT /F2 7.8 Tf 183.00 623.29 Td (Intermediate Representation \(IR\). Target engines \(React, Angular, .NET API\) read only the IR folder and) Tj ET
+0 g BT /F2 7.8 Tf 183.00 613.09 Td (never touch legacy source files.) Tj ET
+0 G 0.6 w 28.00 570.09 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 596.89 Td (2. Semantic Layout over Pixel) Tj ET
+0 g BT /F4 7.8 Tf 32.00 586.69 Td (Coordinates) Tj ET
+179.00 570.09 m 179.00 606.69 l S
+0 g BT /F2 7.8 Tf 183.00 596.89 Td (Instead of copying absolute WinForms pixel coordinates \(Location = new Point\(x, y\)\) into brittle CSS,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 586.69 Td (the engine extracts LayoutFacts \(Dock, Anchor, 2D spatial clustering\) and derives responsive Flexbox) Tj ET
+0 g BT /F2 7.8 Tf 183.00 576.49 Td (rows, columns, and fill bands \(LayoutDeriver\).) Tj ET
+0 G 0.6 w 28.00 533.49 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 560.29 Td (3. Deterministic Rule-Based C#) Tj ET
+0 g BT /F4 7.8 Tf 32.00 550.09 Td (-> TS Translation) Tj ET
+179.00 533.49 m 179.00 570.09 l S
+0 g BT /F2 7.8 Tf 183.00 560.29 Td (With --translate rules, Roslyn walks every C# event handler, helper method, and support class) Tj ET
+0 g BT /F2 7.8 Tf 183.00 550.09 Td (statement-by-statement and translates WinForms idioms \(txt.Text = x, MessageBox.Show, ShowDialog,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 539.89 Td (DataGrid, DataSet\) into strongly typed TypeScript over a reactive Proxy model \(useWfModel\).) Tj ET
+0 G 0.6 w 28.00 496.89 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 523.69 Td (4. Compiler-in-the-Loop) Tj ET
+0 g BT /F4 7.8 Tf 32.00 513.49 Td (Verification \(Compile Gate\)) Tj ET
+179.00 496.89 m 179.00 533.49 l S
+0 g BT /F2 7.8 Tf 183.00 523.69 Td (With --compile-gate, the engine runs the real TypeScript compiler \(tsc --noEmit\), Angular compiler) Tj ET
+0 g BT /F2 7.8 Tf 183.00 513.49 Td (\(ngc\), or Roslyn C# compiler \(CSharpGate\) on the generated code. Any statement causing a compiler error) Tj ET
+0 g BT /F2 7.8 Tf 183.00 503.29 Td (is surgically demoted by LineDemotion to commented C# with a // TODO marker.) Tj ET
+0 G 0.6 w 28.00 460.29 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 487.09 Td (5. Automatic Client/Server) Tj ET
+0 g BT /F4 7.8 Tf 32.00 476.89 Td (Code Splitting) Tj ET
+179.00 460.29 m 179.00 496.89 l S
+0 g BT /F2 7.8 Tf 183.00 487.09 Td (Desktop WinForms apps often mix SQL queries \(SqlConnection, OleDbDataAdapter, ExecuteNonQuery\) and UI) Tj ET
+0 g BT /F2 7.8 Tf 183.00 476.89 Td (code. Using rules/server-bound.json, the engine splits server-bound classes into a runnable .NET 10) Tj ET
+0 g BT /F2 7.8 Tf 183.00 466.69 Td (Minimal API backend \(dotnet-api\) and emits typed fetch clients \(src/api/\) in the web app.) Tj ET
+0 G 0.6 w 28.00 423.69 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 450.49 Td (6. 100% Project Independence) Tj ET
+179.00 423.69 m 179.00 460.29 l S
+0 g BT /F2 7.8 Tf 183.00 450.49 Td (Zero application-specific class or control names are hardcoded in C#. All control mappings, fallbacks,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 440.29 Td (Windows bypass APIs, server-bound markers, and SQL schema inference hints live in external JSON files) Tj ET
+0 g BT /F2 7.8 Tf 183.00 430.09 Td (under rules/ and ui-library/ui-spec/.) Tj ET
+0 G 2 w
+28.00 407.69 m 567.28 407.69 l S
+0 g BT /F4 8.5 Tf 28.00 396.69 Td (CHAPTER 02) Tj ET
+0 g BT /F1 14 Tf 28.00 381.69 Td (2. TECHNOLOGY STACK) Tj ET
+0 G 1 w
+28.00 375.69 m 567.28 375.69 l S
+0 g BT /F2 9 Tf 28.00 363.69 Td (The platform is built as a multi-layered stack spanning the .NET 10 CLI/Host, Roslyn static analysis, binary PE metadata) Tj ET
+0 g BT /F2 9 Tf 28.00 351.89 Td (inspection, cross-framework frontend component packages \(@wfm/*\), and an interactive ASP.NET Core + React Web Workbench.) Tj ET
+0.9 g 0 G 1 w 28.00 322.09 539.28 15.00 re B 0 g
+0 g BT /F1 7.8 Tf 32.00 326.59 Td (LAYER) Tj ET
+135.86 322.09 m 135.86 337.09 l S
+0 g BT /F1 7.8 Tf 139.86 326.59 Td (TECHNOLOGY / PACKAGE) Tj ET
+276.07 322.09 m 276.07 337.09 l S
+0 g BT /F1 7.8 Tf 280.07 326.59 Td (VERSION) Tj ET
+340.78 322.09 m 340.78 337.09 l S
+0 g BT /F1 7.8 Tf 344.78 326.59 Td (ROLE IN THE MIGRATION ENGINE) Tj ET
+0 G 0.6 w 28.00 295.69 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 312.29 Td (Engine Host & CLI) Tj ET
+135.86 295.69 m 135.86 322.09 l S
+0 g BT /F2 7.8 Tf 139.86 312.29 Td (.NET SDK / Runtime \(C# 13\)) Tj ET
+276.07 295.69 m 276.07 322.09 l S
+0 g BT /F2 7.8 Tf 280.07 312.29 Td (net10.0) Tj ET
+340.78 295.69 m 340.78 322.09 l S
+0 g BT /F2 7.8 Tf 344.78 312.29 Td (Hosts migrator.exe, isolated plugin loader) Tj ET
+0 g BT /F2 7.8 Tf 344.78 302.09 Td (\(AssemblyLoadContext\), IR pipeline, and target generators.) Tj ET
+0 G 0.6 w 28.00 269.29 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 285.89 Td (Static Code Analysis) Tj ET
+135.86 269.29 m 135.86 295.69 l S
+0 g BT /F2 7.8 Tf 139.86 285.89 Td (Microsoft.CodeAnalysis.CSharp) Tj ET
+0 g BT /F2 7.8 Tf 139.86 275.69 Td (\(Roslyn\)) Tj ET
+276.07 269.29 m 276.07 295.69 l S
+0 g BT /F2 7.8 Tf 280.07 285.89 Td (4.12.0) Tj ET
+340.78 269.29 m 340.78 295.69 l S
+0 g BT /F2 7.8 Tf 344.78 285.89 Td (Parses split \(.Designer.cs\) and inline \(.NET 1.1\) WinForms) Tj ET
+0 g BT /F2 7.8 Tf 344.78 275.69 Td (files, translates C# ASTs to TS, and runs CSharpGate.) Tj ET
+0 G 0.6 w 28.00 242.89 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 259.49 Td (Binary DLL Inspection) Tj ET
+135.86 242.89 m 135.86 269.29 l S
+0 g BT /F2 7.8 Tf 139.86 259.49 Td (System.Reflection.Metadata &) Tj ET
+0 g BT /F2 7.8 Tf 139.86 249.29 Td (PEReader) Tj ET
+276.07 242.89 m 276.07 269.29 l S
+0 g BT /F2 7.8 Tf 280.07 259.49 Td (net10.0 BCL) Tj ET
+340.78 242.89 m 340.78 269.29 l S
+0 g BT /F2 7.8 Tf 344.78 259.49 Td (Inspects compiled .dll files without loading/executing code) Tj ET
+0 g BT /F2 7.8 Tf 344.78 249.29 Td (to extract base types, enums, and SQL table hints.) Tj ET
+0 G 0.6 w 28.00 216.49 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 233.09 Td (Shared IR Core) Tj ET
+135.86 216.49 m 135.86 242.89 l S
+0 g BT /F2 7.8 Tf 139.86 233.09 Td (WebFormsMigrator.IR & .Contracts) Tj ET
+276.07 216.49 m 276.07 242.89 l S
+0 g BT /F2 7.8 Tf 280.07 233.09 Td (Schema 0.1.0) Tj ET
+340.78 216.49 m 340.78 242.89 l S
+0 g BT /F2 7.8 Tf 344.78 233.09 Td (Defines canonical IR models \(PageIr, ControlNode,) Tj ET
+0 g BT /F2 7.8 Tf 344.78 222.89 Td (EventHandlerSummary, NavigationWorkflow\) and IIrExtractor.) Tj ET
+0 G 0.6 w 28.00 190.09 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 206.69 Td (UI Component Spec) Tj ET
+135.86 190.09 m 135.86 216.49 l S
+0 g BT /F2 7.8 Tf 139.86 206.69 Td (@wfm/ui-spec \(controls.json,) Tj ET
+0 g BT /F2 7.8 Tf 139.86 196.49 Td (fallbacks.json\)) Tj ET
+276.07 190.09 m 276.07 216.49 l S
+0 g BT /F2 7.8 Tf 280.07 206.69 Td (0.3.0) Tj ET
+340.78 190.09 m 340.78 216.49 l S
+0 g BT /F2 7.8 Tf 344.78 206.69 Td (Declarative catalog mapping 40+ WinForms controls,) Tj ET
+0 g BT /F2 7.8 Tf 344.78 196.49 Td (properties, and events to web component contracts.) Tj ET
+0 G 0.6 w 28.00 153.49 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 180.29 Td (Shared Web Core &) Tj ET
+0 g BT /F4 7.8 Tf 32.00 170.09 Td (Data) Tj ET
+135.86 153.49 m 135.86 190.09 l S
+0 g BT /F2 7.8 Tf 139.86 180.29 Td (@wfm/ui-core & @wfm/data) Tj ET
+276.07 153.49 m 276.07 190.09 l S
+0 g BT /F2 7.8 Tf 280.07 180.29 Td (0.4.0 / 0.1.0) Tj ET
+340.78 153.49 m 340.78 190.09 l S
+0 g BT /F2 7.8 Tf 344.78 180.29 Td (Framework-free TypeScript helpers: grid/tree/list state,) Tj ET
+0 g BT /F2 7.8 Tf 344.78 170.09 Td (ImageList icons, masks, HTML reports, and browser) Tj ET
+0 g BT /F2 7.8 Tf 344.78 159.89 Td (DataSet/DataTable.) Tj ET
+0 G 0.6 w 28.00 127.09 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 143.69 Td (React Target Stack) Tj ET
+135.86 127.09 m 135.86 153.49 l S
+0 g BT /F2 7.8 Tf 139.86 143.69 Td (React 18, Vite 8, TypeScript 6,) Tj ET
+0 g BT /F2 7.8 Tf 139.86 133.49 Td (@wfm/ui-react) Tj ET
+276.07 127.09 m 276.07 153.49 l S
+0 g BT /F2 7.8 Tf 280.07 143.69 Td (18.3.1 / 8.3.4) Tj ET
+340.78 127.09 m 340.78 153.49 l S
+0 g BT /F2 7.8 Tf 344.78 143.69 Td (Target runtime for react-app, react-viewer \(--preview\), and) Tj ET
+0 g BT /F2 7.8 Tf 344.78 133.49 Td (react-appshell \(--appshell\).) Tj ET
+0 G 0.6 w 28.00 90.49 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 117.29 Td (Angular Target Stack) Tj ET
+135.86 90.49 m 135.86 127.09 l S
+0 g BT /F2 7.8 Tf 139.86 117.29 Td (Angular 18 Standalone,) Tj ET
+0 g BT /F2 7.8 Tf 139.86 107.09 Td (@wfm/ui-angular) Tj ET
+276.07 90.49 m 276.07 127.09 l S
+0 g BT /F2 7.8 Tf 280.07 117.29 Td (18.2.0) Tj ET
+340.78 90.49 m 340.78 127.09 l S
+0 g BT /F2 7.8 Tf 344.78 117.29 Td (Target runtime for angular-app, angular-viewer, and) Tj ET
+0 g BT /F2 7.8 Tf 344.78 107.09 Td (angular-appshell using Angular Signals & Standalone) Tj ET
+0 g BT /F2 7.8 Tf 344.78 96.89 Td (components.) Tj ET
+0 G 0.6 w 28.00 64.09 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 80.69 Td (Backend API Stack) Tj ET
+135.86 64.09 m 135.86 90.49 l S
+0 g BT /F2 7.8 Tf 139.86 80.69 Td (ASP.NET Core Minimal API, Sqlite,) Tj ET
+0 g BT /F2 7.8 Tf 139.86 70.49 Td (SqlClient, OleDb) Tj ET
+276.07 64.09 m 276.07 90.49 l S
+0 g BT /F2 7.8 Tf 280.07 80.69 Td (net10.0 / 9.0.0) Tj ET
+340.78 64.09 m 340.78 90.49 l S
+0 g BT /F2 7.8 Tf 344.78 80.69 Td (Target runtime for dotnet-api \(--api\), hosting ported DAL) Tj ET
+0 g BT /F2 7.8 Tf 344.78 70.49 Td (classes with auto-seeded SQLite dev.db and Swagger UI.) Tj ET
+0 G 0.6 w 28.00 37.69 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 54.29 Td (Web Workbench \(GUI\)) Tj ET
+135.86 37.69 m 135.86 64.09 l S
+0 g BT /F2 7.8 Tf 139.86 54.29 Td (MigratorUi.Host +) Tj ET
+0 g BT /F2 7.8 Tf 139.86 44.09 Td (tools/migrator-ui/web) Tj ET
+276.07 37.69 m 276.07 64.09 l S
+0 g BT /F2 7.8 Tf 280.07 54.29 Td (net10.0 + React) Tj ET
+340.78 37.69 m 340.78 64.09 l S
+0 g BT /F2 7.8 Tf 344.78 54.29 Td (Browser dashboard on port 5280 for folder selection, live) Tj ET
+0 g BT /F2 7.8 Tf 344.78 44.09 Td (migration logs, report viewing, and app launching.) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (WinForm-MigrationEngine | .NET 10 / Roslyn / IR v0.1.0 / ui-spec v0.3.0 | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 563.53 13.00 Td (2) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 9318 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 3: 3. Inputs and Outputs) Tj ET
+0 g BT /F3 7.5 Tf 544.78 823.89 Td (Page 3) Tj ET
+0 G 2 w
+28.00 807.89 m 567.28 807.89 l S
+0 g BT /F4 8.5 Tf 28.00 796.89 Td (CHAPTER 03) Tj ET
+0 g BT /F1 14 Tf 28.00 781.89 Td (3. INPUTS AND OUTPUTS) Tj ET
+0 G 1 w
+28.00 775.89 m 567.28 775.89 l S
+0 g BT /F1 10.5 Tf 28.00 759.89 Td (3.1 Accepted Legacy Inputs) Tj ET
+0 G 0.7 w
+28.00 756.89 m 567.28 756.89 l S
+0.9 g 0 G 1 w 28.00 731.89 539.28 15.00 re B 0 g
+0 g BT /F1 7.8 Tf 32.00 736.39 Td (INPUT ARTIFACT) Tj ET
+157.43 731.89 m 157.43 746.89 l S
+0 g BT /F1 7.8 Tf 161.43 736.39 Td (SUPPORTED FORMATS) Tj ET
+308.43 731.89 m 308.43 746.89 l S
+0 g BT /F1 7.8 Tf 312.43 736.39 Td (HOW THE ENGINE CONSUMES IT) Tj ET
+0 G 0.6 w 28.00 695.29 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 722.09 Td (1. WinForms Source Tree) Tj ET
+0 g BT /F4 7.8 Tf 32.00 711.89 Td (\(--source\)) Tj ET
+157.43 695.29 m 157.43 731.89 l S
+0 g BT /F2 7.8 Tf 161.43 722.09 Td (*.csproj, *.Designer.cs + *.cs \(split\),) Tj ET
+0 g BT /F2 7.8 Tf 161.43 711.89 Td (Single-file *.cs \(.NET 1.1 inline) Tj ET
+0 g BT /F2 7.8 Tf 161.43 701.69 Td (InitializeComponent\), Program.cs) Tj ET
+308.43 695.29 m 308.43 731.89 l S
+0 g BT /F2 7.8 Tf 312.43 722.09 Td (WinFormsProjectAnalyzer discovers all Forms, UserControls, startup) Tj ET
+0 g BT /F2 7.8 Tf 312.43 711.89 Td (form \(Application.Run\), framework version, and referenced class) Tj ET
+0 g BT /F2 7.8 Tf 312.43 701.69 Td (library roots.) Tj ET
+0 G 0.6 w 28.00 658.69 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 685.49 Td (2. Resources & Reports) Tj ET
+157.43 658.69 m 157.43 695.29 l S
+0 g BT /F2 7.8 Tf 161.43 685.49 Td (*.resx, ImageListStreamer binary blobs,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 675.29 Td (*.ico, *.bmp, Crystal Reports \(*.rpt,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 665.09 Td (*.cs\), SSRS \(*.rdlc, *.rdl\)) Tj ET
+308.43 658.69 m 308.43 695.29 l S
+0 g BT /F2 7.8 Tf 312.43 685.49 Td (ResxReader & ImageListDecoder decode 1/4/8/24/32-bpp bitmaps/icons) Tj ET
+0 g BT /F2 7.8 Tf 312.43 675.29 Td (to PNG. Report extractors convert Crystal/SSRS reports into JSON and) Tj ET
+0 g BT /F2 7.8 Tf 312.43 665.09 Td (standalone HTML5.) Tj ET
+0 G 0.6 w 28.00 622.09 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 648.89 Td (3. External Binary DLLs) Tj ET
+0 g BT /F4 7.8 Tf 32.00 638.69 Td (\(--assembly / bin/*.dll\)) Tj ET
+157.43 622.09 m 157.43 658.69 l S
+0 g BT /F2 7.8 Tf 161.43 648.89 Td (Compiled .NET assemblies \(*.dll, *.exe\)) Tj ET
+308.43 622.09 m 308.43 658.69 l S
+0 g BT /F2 7.8 Tf 312.43 648.89 Td (MetadataContractReader reads PE metadata tables \(no code execution\)) Tj ET
+0 g BT /F2 7.8 Tf 312.43 638.69 Td (to resolve custom control inheritance \(e.g. TxtBox : TextBox\), DTOs,) Tj ET
+0 g BT /F2 7.8 Tf 312.43 628.49 Td (enums, and SQL literals.) Tj ET
+0 G 0.6 w 28.00 595.69 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 612.29 Td (4. Legacy Backend Code) Tj ET
+0 g BT /F4 7.8 Tf 32.00 602.09 Td (\(--source / --wsdl\)) Tj ET
+157.43 595.69 m 157.43 622.09 l S
+0 g BT /F2 7.8 Tf 161.43 612.29 Td (*.cs, *.asmx, *.svc, *.wsdl,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 602.09 Td (App.config, Web.config) Tj ET
+308.43 595.69 m 308.43 622.09 l S
+0 g BT /F2 7.8 Tf 312.43 612.29 Td (BackendAnalyzer inventories WCF/ASMX web services, SOAP client) Tj ET
+0 g BT /F2 7.8 Tf 312.43 602.09 Td (proxies, static mutable state, and platform-specific APIs.) Tj ET
+0 G 0.6 w 28.00 569.29 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 585.89 Td (5. External Rule & Spec) Tj ET
+0 g BT /F4 7.8 Tf 32.00 575.69 Td (JSONs) Tj ET
+157.43 569.29 m 157.43 595.69 l S
+0 g BT /F2 7.8 Tf 161.43 585.89 Td (engines.json, controls.json,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 575.69 Td (fallbacks.json, rules/*.json) Tj ET
+308.43 569.29 m 308.43 595.69 l S
+0 g BT /F2 7.8 Tf 312.43 585.89 Td (Parameterizes control mappings, Windows API bypasses, server-bound) Tj ET
+0 g BT /F2 7.8 Tf 312.43 575.69 Td (splitting, archetypes, and SQL schema inference.) Tj ET
+0 g BT /F1 10.5 Tf 28.00 557.29 Td (3.2 Generated Deliverables & Outputs) Tj ET
+0 G 0.7 w
+28.00 554.29 m 567.28 554.29 l S
+0.9 g 0 G 1 w 28.00 529.29 539.28 15.00 re B 0 g
+0 g BT /F1 7.8 Tf 32.00 533.79 Td (OUTPUT FOLDER / ARTIFACT) Tj ET
+157.43 529.29 m 157.43 544.29 l S
+0 g BT /F1 7.8 Tf 161.43 533.79 Td (GENERATED FILES) Tj ET
+319.21 529.29 m 319.21 544.29 l S
+0 g BT /F1 7.8 Tf 323.21 533.79 Td (PURPOSE & DESCRIPTION) Tj ET
+0 G 0.6 w 28.00 482.49 539.28 46.80 re S
+0 g BT /F4 7.8 Tf 32.00 519.49 Td (1. IR Folder \(<out>/ir/\)) Tj ET
+157.43 482.49 m 157.43 529.29 l S
+0 g BT /F2 7.8 Tf 161.43 519.49 Td (project.ir.json, support.ir.json,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 509.29 Td (resources.ir.json,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 499.09 Td (<Unit>/<Unit>.complete.ir.json + 5) Tj ET
+0 g BT /F2 7.8 Tf 161.43 488.89 Td (projections) Tj ET
+319.21 482.49 m 319.21 529.29 l S
+0 g BT /F2 7.8 Tf 323.21 519.49 Td (Complete technology-neutral JSON snapshot of every form, control) Tj ET
+0 g BT /F2 7.8 Tf 323.21 509.29 Td (hierarchy, layout geometry, event handler, navigation edge, and) Tj ET
+0 g BT /F2 7.8 Tf 323.21 499.09 Td (support class.) Tj ET
+0 G 0.6 w 28.00 425.49 539.28 57.00 re S
+0 g BT /F4 7.8 Tf 32.00 472.69 Td (2. React App) Tj ET
+0 g BT /F4 7.8 Tf 32.00 462.49 Td (\(<out>/react-app/,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 452.29 Td (react-viewer/,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 442.09 Td (react-appshell/\)) Tj ET
+157.43 425.49 m 157.43 482.49 l S
+0 g BT /F2 7.8 Tf 161.43 472.69 Td (package.json, vite.config.ts,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 462.49 Td (src/main.tsx, src/pages/*Page.tsx,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 452.29 Td (*Page.code.tsx, src/support/index.ts,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 442.09 Td (src/api/*, public/icons/*.png,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 431.89 Td (MIGRATION_REPORT.md) Tj ET
+319.21 425.49 m 319.21 482.49 l S
+0 g BT /F2 7.8 Tf 323.21 472.69 Td (Runnable React 18 + Vite application. View \(.tsx\) and code-behind) Tj ET
+0 g BT /F2 7.8 Tf 323.21 462.49 Td (\(.code.tsx\) are cleanly separated; original C# is preserved in) Tj ET
+0 g BT /F2 7.8 Tf 323.21 452.29 Td (src/legacy/*.cs.txt.) Tj ET
+0 G 0.6 w 28.00 378.69 539.28 46.80 re S
+0 g BT /F4 7.8 Tf 32.00 415.69 Td (3. Angular App) Tj ET
+0 g BT /F4 7.8 Tf 32.00 405.49 Td (\(<out>/angular-app/,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 395.29 Td (angular-viewer/,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 385.09 Td (angular-appshell/\)) Tj ET
+157.43 378.69 m 157.43 425.49 l S
+0 g BT /F2 7.8 Tf 161.43 415.69 Td (package.json, angular.json, src/main.ts,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 405.49 Td (src/app/pages/*-page.component.ts,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 395.29 Td (src/app/support/index.ts,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 385.09 Td (MIGRATION_REPORT.md) Tj ET
+319.21 378.69 m 319.21 425.49 l S
+0 g BT /F2 7.8 Tf 323.21 415.69 Td (Runnable Angular 18 Standalone application with templates) Tj ET
+0 g BT /F2 7.8 Tf 323.21 405.49 Td (converted by JsxToAngular and compiler-verified by ngc.) Tj ET
+0 G 0.6 w 28.00 331.89 539.28 46.80 re S
+0 g BT /F4 7.8 Tf 32.00 368.89 Td (4. .NET 10 API) Tj ET
+0 g BT /F4 7.8 Tf 32.00 358.69 Td (\(<out>/dotnet-api/\)) Tj ET
+157.43 331.89 m 157.43 378.69 l S
+0 g BT /F2 7.8 Tf 161.43 368.89 Td (<Name>.Api.csproj, Program.cs, Db.cs,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 358.69 Td (LegacyShims.cs, Ported/*.cs,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 348.49 Td (Repositories/*.cs, schema/*.sql,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 338.29 Td (API_REPORT.md) Tj ET
+319.21 331.89 m 319.21 378.69 l S
+0 g BT /F2 7.8 Tf 323.21 368.89 Td (Runnable .NET 10 Minimal API exposing POST /api/{class}/{method}) Tj ET
+0 g BT /F2 7.8 Tf 323.21 358.69 Td (and /api/db/{table} CRUD endpoints, backed by an auto-seeded) Tj ET
+0 g BT /F2 7.8 Tf 323.21 348.49 Td (SQLite database \(dev.db\).) Tj ET
+0 G 0.6 w 28.00 295.29 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 322.09 Td (5. Contract & Backend) Tj ET
+0 g BT /F4 7.8 Tf 32.00 311.89 Td (Reports) Tj ET
+157.43 295.29 m 157.43 331.89 l S
+0 g BT /F2 7.8 Tf 161.43 322.09 Td (contract.json, data-access.json,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 311.89 Td (BACKEND_ANALYSIS.md,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 301.69 Td (backend-analysis.json) Tj ET
+319.21 295.29 m 319.21 331.89 l S
+0 g BT /F2 7.8 Tf 323.21 322.09 Td (Metadata-only assembly API contracts, discovered SQL) Tj ET
+0 g BT /F2 7.8 Tf 323.21 311.89 Td (table/stored-procedure lists, and backend service migration) Tj ET
+0 g BT /F2 7.8 Tf 323.21 301.69 Td (reports.) Tj ET
+0 G 2 w
+28.00 279.29 m 567.28 279.29 l S
+0 g BT /F4 8.5 Tf 28.00 268.29 Td (CHAPTER 04) Tj ET
+0 g BT /F1 14 Tf 28.00 253.29 Td (4. VISUAL WORKFLOW DIAGRAMS WITH COMMENTS) Tj ET
+0 G 1 w
+28.00 247.29 m 567.28 247.29 l S
+0 g BT /F2 9 Tf 28.00 235.29 Td (The two architectural diagrams below illustrate \(1\) the macro end-to-end data flow from legacy WinForms source files to) Tj ET
+0 g BT /F2 9 Tf 28.00 223.49 Td (verified React, Angular, and .NET 10 API outputs, and \(2\) the micro self-healing loop inside PageTranslator, MethodTranslator,) Tj ET
+0 g BT /F2 9 Tf 28.00 211.69 Td (CompileGate, and LineDemotion.) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (WinForm-MigrationEngine | .NET 10 / Roslyn / IR v0.1.0 / ui-spec v0.3.0 | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 563.53 13.00 Td (3) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 8014 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 4: 4. Visual Workflow Diagrams with Comments) Tj ET
+0 g BT /F3 7.5 Tf 544.78 823.89 Td (Page 4) Tj ET
+0 G 1.2 w 28.00 592.89 539.28 215.00 re S
+0.9 g 0 G 1 w 28.00 791.89 539.28 16.00 re B 0 g
+0 g BT /F1 8.2 Tf 36.00 796.89 Td (FIGURE 4.1: END-TO-END DETERMINISTIC MIGRATION ENGINE PIPELINE \(SOURCE -> IR -> COMPILER GATE -> TARGETS\)) Tj ET
+0 G 1 w 36.00 705.89 115.00 78.00 re S
+0.92 g 0 G 0.8 w 36.00 770.89 115.00 13.00 re B 0 g
+0 g BT /F4 7.2 Tf 40.00 774.39 Td ([1] LEGACY INPUTS) Tj ET
+0 g BT /F3 6.8 Tf 40.00 760.89 Td (* .csproj \(.NET 1.1-8.0\)) Tj ET
+0 g BT /F3 6.8 Tf 40.00 751.39 Td (* .Designer.cs + .cs) Tj ET
+0 g BT /F3 6.8 Tf 40.00 741.89 Td (* Inline Single-File .cs) Tj ET
+0 g BT /F3 6.8 Tf 40.00 732.39 Td (* .resx & ImageList) Tj ET
+0 g BT /F3 6.8 Tf 40.00 722.89 Td (* Referenced .dll) Tj ET
+0 g BT /F3 6.8 Tf 40.00 713.39 Td (* Crystal / RDLC) Tj ET
+0 G 1 w 166.00 705.89 135.00 78.00 re S
+0.92 g 0 G 0.8 w 166.00 770.89 135.00 13.00 re B 0 g
+0 g BT /F4 7.2 Tf 170.00 774.39 Td ([2] SOURCE ENGINE) Tj ET
+0 g BT /F3 6.8 Tf 170.00 760.89 Td (WinFormsProjectAnalyzer) Tj ET
+0 g BT /F3 6.8 Tf 170.00 751.39 Td (1. ControlTreeExtractor) Tj ET
+0 g BT /F3 6.8 Tf 170.00 741.89 Td (2. CodeWiringExtractor) Tj ET
+0 g BT /F3 6.8 Tf 170.00 732.39 Td (3. MemberExtractor) Tj ET
+0 g BT /F3 6.8 Tf 170.00 722.89 Td (4. WorkflowExtractor) Tj ET
+0 g BT /F3 6.8 Tf 170.00 713.39 Td (5. Navigation & Semantics) Tj ET
+0 G 1 w 316.00 705.89 125.00 78.00 re S
+0.92 g 0 G 0.8 w 316.00 770.89 125.00 13.00 re B 0 g
+0 g BT /F4 7.2 Tf 320.00 774.39 Td ([3] IR FOLDER \(/ir\)) Tj ET
+0 g BT /F3 6.8 Tf 320.00 760.89 Td (project.ir.json \(Index\)) Tj ET
+0 g BT /F3 6.8 Tf 320.00 751.39 Td (support.ir.json \(Classes\)) Tj ET
+0 g BT /F3 6.8 Tf 320.00 741.89 Td (resources.ir.json \(PNG\)) Tj ET
+0 g BT /F3 6.8 Tf 320.00 732.39 Td (+ 6 Unit JSON Facets:) Tj ET
+0 g BT /F3 6.8 Tf 320.00 722.89 Td (  complete, controls,) Tj ET
+0 g BT /F3 6.8 Tf 320.00 713.39 Td (  props, layout, code, nav) Tj ET
+0 G 1 w 456.00 705.89 103.00 78.00 re S
+0.92 g 0 G 0.8 w 456.00 770.89 103.00 13.00 re B 0 g
+0 g BT /F4 7.2 Tf 460.00 774.39 Td ([4] SPEC & RULES) Tj ET
+0 g BT /F3 6.8 Tf 460.00 760.89 Td (* controls.json v0.3) Tj ET
+0 g BT /F3 6.8 Tf 460.00 751.39 Td (* fallbacks.json) Tj ET
+0 g BT /F3 6.8 Tf 460.00 741.89 Td (* windows-bypass) Tj ET
+0 g BT /F3 6.8 Tf 460.00 732.39 Td (* server-bound.json) Tj ET
+0 g BT /F3 6.8 Tf 460.00 722.89 Td (* archetypes.json) Tj ET
+0 g BT /F3 6.8 Tf 460.00 713.39 Td (* api-port / schema) Tj ET
+0 G 1.2 w
+151.00 744.89 m 166.00 744.89 l S
+0 g BT /F4 7 Tf 155.00 746.89 Td (->) Tj ET
+301.00 744.89 m 316.00 744.89 l S
+0 g BT /F4 7 Tf 305.00 746.89 Td (->) Tj ET
+441.00 744.89 m 456.00 744.89 l S
+0 g BT /F4 7 Tf 445.00 746.89 Td (<-) Tj ET
+378.00 705.89 m 378.00 693.89 l S
+0.95 g 0 G 1 w 36.00 653.89 523.28 40.00 re B 0 g
+0 g BT /F4 7.5 Tf 42.00 681.89 Td ([5] TARGET CORE & COMPILER GATE \(Migrator.Target.Core + React / Angular / Api\)) Tj ET
+0 g BT /F3 6.9 Tf 42.00 670.89 Td (* Reachability BFS \(--entry, --depth, --units all\)  * LayoutDeriver \(Dock/Location -> Flex Rows/Cols\)  * IconConverter \(PNG\)) Tj ET
+0 g BT /F3 6.9 Tf 42.00 660.89 Td (* PageTranslator & MethodTranslator \(C# AST -> TS\)  * CompileGate \(tsc / ngc / CSharpGate\) + LineDemotion surgical fallback) Tj ET
+0 G 0.9 w 36.00 598.89 170.00 38.00 re S
+0.9 g 0 G 0.8 w 36.00 624.89 170.00 12.00 re B 0 g
+0 g BT /F4 6.8 Tf 40.00 628.09 Td ([6A] REACT \(react-app / viewer / appshell\)) Tj ET
+0 g BT /F3 6.7 Tf 40.00 613.89 Td (* src/pages/*Page.tsx + .code.tsx) Tj ET
+0 g BT /F3 6.7 Tf 40.00 603.89 Td (* @wfm/ui-react + MIGRATION_REPORT.md) Tj ET
+0 G 0.9 w 213.00 598.89 170.00 38.00 re S
+0.9 g 0 G 0.8 w 213.00 624.89 170.00 12.00 re B 0 g
+0 g BT /F4 6.8 Tf 217.00 628.09 Td ([6B] ANGULAR \(angular-app / viewer\)) Tj ET
+0 g BT /F3 6.7 Tf 217.00 613.89 Td (* *-page.component.ts \(Standalone\)) Tj ET
+0 g BT /F3 6.7 Tf 217.00 603.89 Td (* JsxToAngular + @wfm/ui-angular) Tj ET
+0 G 0.9 w 390.00 598.89 169.00 38.00 re S
+0.9 g 0 G 0.8 w 390.00 624.89 169.00 12.00 re B 0 g
+0 g BT /F4 6.8 Tf 394.00 628.09 Td ([6C] .NET 10 API \(dotnet-api / --api\)) Tj ET
+0 g BT /F3 6.7 Tf 394.00 613.89 Td (* Program.cs + Ported/*.cs + CRUD) Tj ET
+0 g BT /F3 6.7 Tf 394.00 603.89 Td (* schema.sqlite.sql + dev.db + Swagger) Tj ET
+0 g BT /F1 8.8 Tf 31.00 584.89 Td (*) Tj ET
+0 g BT /F2 8.8 Tf 41.00 584.89 Td (Comment [1 -> 2] Read-Only Static Extraction: WinFormsProjectAnalyzer pairs split \(.Designer.cs + .cs\) and legacy single-file) Tj ET
+0 g BT /F2 8.8 Tf 41.00 573.69 Td (\(.NET 1.1\) forms, then SourceIrRunner executes 6 ordered Roslyn extractors per unit.) Tj ET
+0 g BT /F1 8.8 Tf 31.00 562.49 Td (*) Tj ET
+0 g BT /F2 8.8 Tf 41.00 562.49 Td (Comment [2 -> 3] Multi-Facet Serialization: IrFileWriter writes <Unit>.complete.ir.json as the single source of truth and) Tj ET
+0 g BT /F2 8.8 Tf 41.00 551.29 Td (computes 5 derived facet files \(controls, properties, layout, code-behind, navigation\) plus support.ir.json, resources.ir.json,) Tj ET
+0 g BT /F2 8.8 Tf 41.00 540.09 Td (and project.ir.json.) Tj ET
+0 g BT /F1 8.8 Tf 31.00 528.89 Td (*) Tj ET
+0 g BT /F2 8.8 Tf 41.00 528.89 Td (Comment [3 & 4 -> 5] Spec-Driven Target Generation: Target engines combine the IR with declarative rules \(controls.json,) Tj ET
+0 g BT /F2 8.8 Tf 41.00 517.69 Td (windows-bypass.json, server-bound.json\) to derive responsive Flexbox layouts, translate C# ASTs to TypeScript, and split) Tj ET
+0 g BT /F2 8.8 Tf 41.00 506.49 Td (server-bound classes.) Tj ET
+0 g BT /F1 8.8 Tf 31.00 495.29 Td (*) Tj ET
+0 g BT /F2 8.8 Tf 41.00 495.29 Td (Comment [5 -> 6A/6B/6C] Compiler-Verified Output: CompileGate runs tsc, ngc, or Roslyn CSharpGate before finalizing output) Tj ET
+0 g BT /F2 8.8 Tf 41.00 484.09 Td (files and writing MIGRATION_REPORT.md and API_REPORT.md.) Tj ET
+0 G 1 w 28.00 381.89 539.28 88.00 re S
+0.9 g 0 G 0.8 w 28.00 454.89 539.28 15.00 re B 0 g
+0 g BT /F1 8 Tf 36.00 459.39 Td (FIGURE 4.2: RULE TRANSLATION & SELF-HEALING COMPILE GATE LOOP \(UP TO 3 DEMOTION PASSES\)) Tj ET
+0 G 0.8 w 36.00 399.89 122.00 48.00 re S
+0.93 g 0 G 0.7 w 36.00 435.89 122.00 12.00 re B 0 g
+0 g BT /F4 7 Tf 40.00 439.09 Td ([A] C# Method AST) Tj ET
+0 g BT /F3 6.8 Tf 40.00 423.89 Td (Roslyn SyntaxTree) Tj ET
+0 g BT /F3 6.8 Tf 40.00 413.89 Td (Handlers & Helpers) Tj ET
+0 g BT /F3 6.8 Tf 40.00 403.89 Td (Support Classes) Tj ET
+0 G 0.8 w 170.00 399.89 126.00 48.00 re S
+0.93 g 0 G 0.7 w 170.00 435.89 126.00 12.00 re B 0 g
+0 g BT /F4 7 Tf 174.00 439.09 Td ([B] MethodTranslator) Tj ET
+0 g BT /F3 6.8 Tf 174.00 423.89 Td (Bypass -> // BYPASSED) Tj ET
+0 g BT /F3 6.8 Tf 174.00 413.89 Td (Controls -> model.*) Tj ET
+0 g BT /F3 6.8 Tf 174.00 403.89 Td (Records StatementSpan) Tj ET
+0 G 0.8 w 308.00 399.89 122.00 48.00 re S
+0.93 g 0 G 0.7 w 308.00 435.89 122.00 12.00 re B 0 g
+0 g BT /F4 7 Tf 312.00 439.09 Td ([C] CompileGate) Tj ET
+0 g BT /F3 6.8 Tf 312.00 423.89 Td (Runs real compiler:) Tj ET
+0 g BT /F3 6.8 Tf 312.00 413.89 Td (tsc --noEmit / ngc) Tj ET
+0 g BT /F3 6.8 Tf 312.00 403.89 Td (or Roslyn CSharpGate) Tj ET
+0 G 0.8 w 442.00 399.89 117.00 48.00 re S
+0.93 g 0 G 0.7 w 442.00 435.89 117.00 12.00 re B 0 g
+0 g BT /F4 7 Tf 446.00 439.09 Td ([D] LineDemotion) Tj ET
+0 g BT /F3 6.8 Tf 446.00 423.89 Td (Maps line -> Span) Tj ET
+0 g BT /F3 6.8 Tf 446.00 413.89 Td (Demotes bad line to) Tj ET
+0 g BT /F3 6.8 Tf 446.00 403.89 Td (// TODO + C# comment) Tj ET
+0 g BT /F4 7.5 Tf 159.00 421.89 Td (->) Tj ET
+0 g BT /F4 7.5 Tf 297.00 421.89 Td (->) Tj ET
+0 g BT /F4 7.5 Tf 431.00 421.89 Td (->) Tj ET
+0 g BT /F3 7 Tf 143.00 387.89 Td (<--- Iterative Re-Verification Loop: Demotes only offending lines & re-runs compiler \(Rounds 1..3\) ---) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (WinForm-MigrationEngine | .NET 10 / Roslyn / IR v0.1.0 / ui-spec v0.3.0 | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 563.53 13.00 Td (4) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 11481 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 5: 5. Project Architecture & Class-by-Class Reference) Tj ET
+0 g BT /F3 7.5 Tf 544.78 823.89 Td (Page 5) Tj ET
+0 G 2 w
+28.00 807.89 m 567.28 807.89 l S
+0 g BT /F4 8.5 Tf 28.00 796.89 Td (CHAPTER 05) Tj ET
+0 g BT /F1 14 Tf 28.00 781.89 Td (5. PROJECT ARCHITECTURE & CLASS-BY-CLASS REFERENCE) Tj ET
+0 G 1 w
+28.00 775.89 m 567.28 775.89 l S
+0 g BT /F2 9 Tf 28.00 763.89 Td (WinFormsMigrator.sln is structured into 7 modular C# projects under src/, 1 Web Workbench host/client under tools/migrator-ui/,) Tj ET
+0 g BT /F2 9 Tf 28.00 752.09 Td (and 5 frontend UI packages under ui-library/. Every project and every class file is documented below.) Tj ET
+0 g BT /F1 10.5 Tf 28.00 733.29 Td (5.1 Project 1: src/Migrator.Cli \(Command-Line Interface\)) Tj ET
+0 G 0.7 w
+28.00 730.29 m 567.28 730.29 l S
+0.9 g 0 G 1 w 28.00 705.29 539.28 15.00 re B 0 g
+0 g BT /F1 7.8 Tf 32.00 709.79 Td (FILE) Tj ET
+157.43 705.29 m 157.43 720.29 l S
+0 g BT /F1 7.8 Tf 161.43 709.79 Td (CLASS / METHOD) Tj ET
+286.85 705.29 m 286.85 720.29 l S
+0 g BT /F1 7.8 Tf 290.85 709.79 Td (DESCRIPTION & USAGE) Tj ET
+0 G 0.6 w 28.00 658.49 539.28 46.80 re S
+0 g BT /F4 7.8 Tf 32.00 695.49 Td (Program.cs) Tj ET
+157.43 658.49 m 157.43 705.29 l S
+0 g BT /F2 7.8 Tf 161.43 695.49 Td (Program \(Run, ListEngines,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 685.29 Td (ExtractIr, Contract, Backend,) Tj ET
+0 g BT /F2 7.8 Tf 161.43 675.09 Td (Migrate\)) Tj ET
+286.85 658.49 m 286.85 705.29 l S
+0 g BT /F2 7.8 Tf 290.85 695.49 Td (Top-level CLI entry point. Parses arguments, locates engines.json and) Tj ET
+0 g BT /F2 7.8 Tf 290.85 685.29 Td (rules/, loads plugins via EngineLoader, runs SourceIrRunner +) Tj ET
+0 g BT /F2 7.8 Tf 290.85 675.09 Td (IrFileWriter, dispatches to IProjectTargetEngine.GenerateProject, and) Tj ET
+0 g BT /F2 7.8 Tf 290.85 664.89 Td (prints migration metrics.) Tj ET
+0 g BT /F1 10.5 Tf 28.00 646.49 Td (5.2 Project 2: src/Migrator.Engine \(Core Contracts, Plugin Host, Pipeline & Projections\)) Tj ET
+0 G 0.7 w
+28.00 643.49 m 567.28 643.49 l S
+0.9 g 0 G 1 w 28.00 618.49 539.28 15.00 re B 0 g
+0 g BT /F1 7.8 Tf 32.00 622.99 Td (FILE) Tj ET
+179.00 618.49 m 179.00 633.49 l S
+0 g BT /F1 7.8 Tf 183.00 622.99 Td (CLASSES / INTERFACES) Tj ET
+319.21 618.49 m 319.21 633.49 l S
+0 g BT /F1 7.8 Tf 323.21 622.99 Td (DESCRIPTION & USAGE) Tj ET
+0 G 0.6 w 28.00 581.89 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 608.69 Td (Assemblies/AssemblyContract.cs) Tj ET
+179.00 581.89 m 179.00 618.49 l S
+0 g BT /F2 7.8 Tf 183.00 608.69 Td (AssemblyContract, ContractType,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 598.49 Td (ContractProperty, ContractMethod,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 588.29 Td (DataAccessHints) Tj ET
+319.21 581.89 m 319.21 618.49 l S
+0 g BT /F2 7.8 Tf 323.21 608.69 Td (Serializable records representing the public API surface of an) Tj ET
+0 g BT /F2 7.8 Tf 323.21 598.49 Td (external .dll \(types, members, enum values\) and discovered SQL) Tj ET
+0 g BT /F2 7.8 Tf 323.21 588.29 Td (table/procedure hints.) Tj ET
+0 G 0.6 w 28.00 545.29 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 572.09 Td (Assemblies/MetadataContractReader.cs) Tj ET
+179.00 545.29 m 179.00 581.89 l S
+0 g BT /F2 7.8 Tf 183.00 572.09 Td (MetadataContractReader) Tj ET
+319.21 545.29 m 319.21 581.89 l S
+0 g BT /F2 7.8 Tf 323.21 572.09 Td (Uses System.Reflection.Metadata \(PEReader\) to read .dll metadata) Tj ET
+0 g BT /F2 7.8 Tf 323.21 561.89 Td (tables and User String \(#US\) SQL literals from disk without) Tj ET
+0 g BT /F2 7.8 Tf 323.21 551.69 Td (loading or executing code.) Tj ET
+0 G 0.6 w 28.00 508.69 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 535.49 Td (Contracts/IEngine.cs &) Tj ET
+0 g BT /F4 7.8 Tf 32.00 525.29 Td (IEngineModule.cs) Tj ET
+179.00 508.69 m 179.00 545.29 l S
+0 g BT /F2 7.8 Tf 183.00 535.49 Td (IEngine, IrSchema, IEngineModule,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 525.29 Td (IEngineRegistry) Tj ET
+319.21 508.69 m 319.21 545.29 l S
+0 g BT /F2 7.8 Tf 323.21 535.49 Td (Core plugin interfaces and host IR schema version constant) Tj ET
+0 g BT /F2 7.8 Tf 323.21 525.29 Td (\(0.1.0\). Every plugin assembly implements) Tj ET
+0 g BT /F2 7.8 Tf 323.21 515.09 Td (IEngineModule.Register\(IEngineRegistry\).) Tj ET
+0 G 0.6 w 28.00 482.29 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 498.89 Td (Contracts/EngineOptions.cs &) Tj ET
+0 g BT /F4 7.8 Tf 32.00 488.69 Td (EngineJson.cs) Tj ET
+179.00 482.29 m 179.00 508.69 l S
+0 g BT /F2 7.8 Tf 183.00 498.89 Td (EngineOptions, EngineJson) Tj ET
+319.21 482.29 m 319.21 508.69 l S
+0 g BT /F2 7.8 Tf 323.21 498.89 Td (Deserializes per-engine options from engines.json and resolves) Tj ET
+0 g BT /F2 7.8 Tf 323.21 488.69 Td (relative paths against the repository root.) Tj ET
+0 G 0.6 w 28.00 415.09 539.28 67.20 re S
+0 g BT /F4 7.8 Tf 32.00 472.49 Td (Contracts/ISourceEngine.cs &) Tj ET
+0 g BT /F4 7.8 Tf 32.00 462.29 Td (Extensions) Tj ET
+179.00 415.09 m 179.00 482.29 l S
+0 g BT /F2 7.8 Tf 183.00 472.49 Td (ISourceEngine,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 462.29 Td (IProjectAwareSourceEngine,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 452.09 Td (ISupportSourceEngine,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 441.89 Td (IResourceSourceEngine,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 431.69 Td (IDependencySourceEngine,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 421.49 Td (IUnsupportedReporter) Tj ET
+319.21 415.09 m 319.21 482.29 l S
+0 g BT /F2 7.8 Tf 323.21 472.49 Td (Interfaces implemented by source engines for unit extraction,) Tj ET
+0 g BT /F2 7.8 Tf 323.21 462.29 Td (project-aware context, support classes \(support.ir.json\),) Tj ET
+0 g BT /F2 7.8 Tf 323.21 452.09 Td (resources \(resources.ir.json\), external DLLs, and unsupported) Tj ET
+0 g BT /F2 7.8 Tf 323.21 441.89 Td (feature detection.) Tj ET
+0 G 0.6 w 28.00 378.49 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 405.29 Td (Contracts/IProjectAnalyzer.cs) Tj ET
+179.00 378.49 m 179.00 415.09 l S
+0 g BT /F2 7.8 Tf 183.00 405.29 Td (IProjectAnalyzer, ProjectAnalysis,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 395.09 Td (SourceUnit, AnalysisOptions) Tj ET
+319.21 378.49 m 319.21 415.09 l S
+0 g BT /F2 7.8 Tf 323.21 405.29 Td (Contract for discovering Forms, UserControls, StartupForm,) Tj ET
+0 g BT /F2 7.8 Tf 323.21 395.09 Td (FrameworkVersion, and referenced class library roots) Tj ET
+0 g BT /F2 7.8 Tf 323.21 384.89 Td (\(AdditionalRoots\).) Tj ET
+0 G 0.6 w 28.00 341.89 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 368.69 Td (Contracts/ITargetEngine.cs &) Tj ET
+0 g BT /F4 7.8 Tf 32.00 358.49 Td (IProjectTargetEngine.cs) Tj ET
+179.00 341.89 m 179.00 378.49 l S
+0 g BT /F2 7.8 Tf 183.00 368.69 Td (ITargetEngine, IProjectTargetEngine,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 358.49 Td (GenerationOptions, GenerationResult,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 348.29 Td (MigrationIssue) Tj ET
+319.21 341.89 m 319.21 378.49 l S
+0 g BT /F2 7.8 Tf 323.21 368.69 Td (Interfaces implemented by target engines \(react-app, angular-app,) Tj ET
+0 g BT /F2 7.8 Tf 323.21 358.49 Td (dotnet-api\) to generate a complete project from an ir/ directory.) Tj ET
+0 G 0.6 w 28.00 274.69 539.28 67.20 re S
+0 g BT /F4 7.8 Tf 32.00 332.09 Td (Hosting/EngineLoader.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 321.89 Td (EnginesConfig.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 311.69 Td (EngineRegistry.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 301.49 Td (PluginLoadContext.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 291.29 Td (SchemaCompatibility.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 281.09 Td (EngineDiagnostic.cs) Tj ET
+179.00 274.69 m 179.00 341.89 l S
+0 g BT /F2 7.8 Tf 183.00 332.09 Td (EngineLoader, EnginesConfig,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 321.89 Td (EngineRegistry, PluginLoadContext,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 311.69 Td (SchemaCompatibility,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 301.49 Td (EngineDiagnostic) Tj ET
+319.21 274.69 m 319.21 341.89 l S
+0 g BT /F2 7.8 Tf 323.21 332.09 Td (Reads engines.json, loads enabled plugin DLLs in isolated) Tj ET
+0 g BT /F2 7.8 Tf 323.21 321.89 Td (AssemblyLoadContext instances, checks SemVer IR schema) Tj ET
+0 g BT /F2 7.8 Tf 323.21 311.69 Td (compatibility, and records diagnostics.) Tj ET
+0 G 0.6 w 28.00 248.29 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 264.89 Td (Navigation/WinNavigation.cs) Tj ET
+179.00 248.29 m 179.00 274.69 l S
+0 g BT /F2 7.8 Tf 183.00 264.89 Td (WinNavigation) Tj ET
+319.21 248.29 m 319.21 274.69 l S
+0 g BT /F2 7.8 Tf 323.21 264.89 Td (Defines metadata keys \(such as constructor argCount and modal) Tj ET
+0 g BT /F2 7.8 Tf 323.21 254.69 Td (flags\) attached to NavigationWorkflow entries.) Tj ET
+0 G 0.6 w 28.00 201.49 539.28 46.80 re S
+0 g BT /F4 7.8 Tf 32.00 238.49 Td (Pipeline/SourceIrRunner.cs &) Tj ET
+0 g BT /F4 7.8 Tf 32.00 228.29 Td (IrFileWriter.cs) Tj ET
+179.00 201.49 m 179.00 248.29 l S
+0 g BT /F2 7.8 Tf 183.00 238.49 Td (SourceIrRunner, UnitIrResult,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 228.29 Td (IrFileWriter, IrWriteSummary) Tj ET
+319.21 201.49 m 319.21 248.29 l S
+0 g BT /F2 7.8 Tf 323.21 238.49 Td (SourceIrRunner runs the extractor pipeline over every UserControl) Tj ET
+0 g BT /F2 7.8 Tf 323.21 228.29 Td (and Form. IrFileWriter writes .complete.ir.json, 5 projections) Tj ET
+0 g BT /F2 7.8 Tf 323.21 218.09 Td (per unit, support.ir.json, resources.ir.json, and) Tj ET
+0 g BT /F2 7.8 Tf 323.21 207.89 Td (project.ir.json.) Tj ET
+0 G 0.6 w 28.00 154.69 539.28 46.80 re S
+0 g BT /F4 7.8 Tf 32.00 191.69 Td (Projections/IIrProjection.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 181.49 Td (CoreProjections.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 171.29 Td (ControlTypes.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 161.09 Td (LayoutFacts.cs, ProjectIr.cs) Tj ET
+179.00 154.69 m 179.00 201.49 l S
+0 g BT /F2 7.8 Tf 183.00 191.69 Td (IIrProjection, ControlsProjection,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 181.49 Td (ControlPropertiesProjection,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 171.29 Td (CodeBehindProjection, LayoutFacts,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 161.09 Td (ProjectIr) Tj ET
+319.21 154.69 m 319.21 201.49 l S
+0 g BT /F2 7.8 Tf 323.21 191.69 Td (Implements the derived IR facet projections \(.controls,) Tj ET
+0 g BT /F2 7.8 Tf 323.21 181.49 Td (.properties, .code-behind\), layout geometry models, and the) Tj ET
+0 g BT /F2 7.8 Tf 323.21 171.29 Td (master project.ir.json schema.) Tj ET
+0 G 0.6 w 28.00 118.09 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 144.89 Td (Support/SupportIr.cs &) Tj ET
+0 g BT /F4 7.8 Tf 32.00 134.69 Td (ResourceIr.cs) Tj ET
+179.00 118.09 m 179.00 154.69 l S
+0 g BT /F2 7.8 Tf 183.00 144.89 Td (SupportIr, SupportClassIr,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 134.69 Td (SupportMethodIr, ResourcesIr,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 124.49 Td (ResourceImageIr) Tj ET
+319.21 118.09 m 319.21 154.69 l S
+0 g BT /F2 7.8 Tf 323.21 144.89 Td (Data models for non-form project classes/enums \(support.ir.json\)) Tj ET
+0 g BT /F2 7.8 Tf 323.21 134.69 Td (and decoded .resx image resources \(resources.ir.json\).) Tj ET
+0 g BT /F1 10.5 Tf 28.00 106.09 Td (5.3 Project 3: src/Migrator.Source.WinForms \(WinForms Roslyn Source Engine\)) Tj ET
+0 G 0.7 w
+28.00 103.09 m 567.28 103.09 l S
+0.9 g 0 G 1 w 28.00 78.09 539.28 15.00 re B 0 g
+0 g BT /F1 7.8 Tf 32.00 82.59 Td (FILE) Tj ET
+179.00 78.09 m 179.00 93.09 l S
+0 g BT /F1 7.8 Tf 183.00 82.59 Td (CLASSES) Tj ET
+319.21 78.09 m 319.21 93.09 l S
+0 g BT /F1 7.8 Tf 323.21 82.59 Td (DESCRIPTION & USAGE) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (WinForm-MigrationEngine | .NET 10 / Roslyn / IR v0.1.0 / ui-spec v0.3.0 | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 563.53 13.00 Td (5) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 11857 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 5: 5. Project Architecture & Class-by-Class Reference) Tj ET
+0 g BT /F3 7.5 Tf 544.78 823.89 Td (Page 6) Tj ET
+0.9 g 0 G 1 w 28.00 792.89 539.28 15.00 re B 0 g
+0 g BT /F1 7.8 Tf 32.00 797.39 Td (FILE) Tj ET
+179.00 792.89 m 179.00 807.89 l S
+0 g BT /F1 7.8 Tf 183.00 797.39 Td (CLASSES) Tj ET
+319.21 792.89 m 319.21 807.89 l S
+0 g BT /F1 7.8 Tf 323.21 797.39 Td (DESCRIPTION & USAGE) Tj ET
+0 G 0.6 w 28.00 746.09 539.28 46.80 re S
+0 g BT /F4 7.8 Tf 32.00 783.09 Td (WinFormsEngineModule.cs &) Tj ET
+0 g BT /F4 7.8 Tf 32.00 772.89 Td (WinFormsSourceEngine.cs) Tj ET
+179.00 746.09 m 179.00 792.89 l S
+0 g BT /F2 7.8 Tf 183.00 783.09 Td (WinFormsEngineModule,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 772.89 Td (WinFormsSourceEngine) Tj ET
+319.21 746.09 m 319.21 792.89 l S
+0 g BT /F2 7.8 Tf 323.21 783.09 Td (Registers the winforms source engine, wires the 6 ordered Roslyn) Tj ET
+0 g BT /F2 7.8 Tf 323.21 772.89 Td (extractors, provides layout/navigation projections, and reports) Tj ET
+0 g BT /F2 7.8 Tf 323.21 762.69 Td (unsupported WinForms patterns \(Graphics, WndProc, DllImport,) Tj ET
+0 g BT /F2 7.8 Tf 323.21 752.49 Td (BackgroundWorker\).) Tj ET
+0 G 0.6 w 28.00 699.29 539.28 46.80 re S
+0 g BT /F4 7.8 Tf 32.00 736.29 Td (WinFormsProjectAnalyzer.cs) Tj ET
+179.00 699.29 m 179.00 746.09 l S
+0 g BT /F2 7.8 Tf 183.00 736.29 Td (WinFormsProjectAnalyzer) Tj ET
+319.21 699.29 m 319.21 746.09 l S
+0 g BT /F2 7.8 Tf 323.21 736.29 Td (Scans .csproj and .cs files; pairs split .Designer.cs files AND) Tj ET
+0 g BT /F2 7.8 Tf 323.21 726.09 Td (detects legacy .NET 1.1 single-file forms with inline) Tj ET
+0 g BT /F2 7.8 Tf 323.21 715.89 Td (InitializeComponent\(\); finds StartupForm via Application.Run;) Tj ET
+0 g BT /F2 7.8 Tf 323.21 705.69 Td (follows ProjectReference links.) Tj ET
+0 G 0.6 w 28.00 662.69 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 689.49 Td (WinFormsDependencyScanner.cs) Tj ET
+179.00 662.69 m 179.00 699.29 l S
+0 g BT /F2 7.8 Tf 183.00 689.49 Td (WinFormsDependencyScanner) Tj ET
+319.21 662.69 m 319.21 699.29 l S
+0 g BT /F2 7.8 Tf 323.21 689.49 Td (Locates external .dll references from .csproj HintPaths and local) Tj ET
+0 g BT /F2 7.8 Tf 323.21 679.29 Td (folders, reading their public contracts via) Tj ET
+0 g BT /F2 7.8 Tf 323.21 669.09 Td (MetadataContractReader.) Tj ET
+0 G 0.6 w 28.00 605.69 539.28 57.00 re S
+0 g BT /F4 7.8 Tf 32.00 652.89 Td (Extraction/WinFormsDesignerParser.cs) Tj ET
+179.00 605.69 m 179.00 662.69 l S
+0 g BT /F2 7.8 Tf 183.00 652.89 Td (WinFormsDesignerParser,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 642.69 Td (ParsedDesigner, DesignerControl) Tj ET
+319.21 605.69 m 319.21 662.69 l S
+0 g BT /F2 7.8 Tf 323.21 652.89 Td (Roslyn AST parser for InitializeComponent\(\). Extracts control) Tj ET
+0 g BT /F2 7.8 Tf 323.21 642.69 Td (instantiations, property assignments \(this.* and base.*\),) Tj ET
+0 g BT /F2 7.8 Tf 323.21 632.49 Td (Controls.Add/AddRange \(including local Control[] arrays and) Tj ET
+0 g BT /F2 7.8 Tf 323.21 622.29 Td (collection aliases\), Menu/TableStyles/GridColumnStyles slots,) Tj ET
+0 g BT /F2 7.8 Tf 323.21 612.09 Td (ImageList bindings, and += event wiring.) Tj ET
+0 G 0.6 w 28.00 558.89 539.28 46.80 re S
+0 g BT /F4 7.8 Tf 32.00 595.89 Td (Extraction/WinFormsTypeResolver.cs) Tj ET
+179.00 558.89 m 179.00 605.69 l S
+0 g BT /F2 7.8 Tf 183.00 595.89 Td (WinFormsTypeResolver) Tj ET
+319.21 558.89 m 319.21 605.69 l S
+0 g BT /F2 7.8 Tf 323.21 595.89 Td (Maps short/unqualified control names and .NET 1.1 types) Tj ET
+0 g BT /F2 7.8 Tf 323.21 585.69 Td (\(DataGrid, MainMenu, MenuItem, StatusBar, ToolBar\) to) Tj ET
+0 g BT /F2 7.8 Tf 323.21 575.49 Td (System.Windows.Forms.*, project UserControl:{Name}, or external) Tj ET
+0 g BT /F2 7.8 Tf 323.21 565.29 Td (DLL base types.) Tj ET
+0 G 0.6 w 28.00 512.09 539.28 46.80 re S
+0 g BT /F4 7.8 Tf 32.00 549.09 Td (Extraction/WinFormsControlTreeExtractor.cs) Tj ET
+179.00 512.09 m 179.00 558.89 l S
+0 g BT /F2 7.8 Tf 183.00 549.09 Td (WinFormsControlTreeExtractor) Tj ET
+319.21 512.09 m 319.21 558.89 l S
+0 g BT /F2 7.8 Tf 323.21 549.09 Td (Extractor 1 \(Order 10\): Builds the hierarchical PageIr.Controls) Tj ET
+0 g BT /F2 7.8 Tf 323.21 538.89 Td (tree, attaches .resx icons, promotes DataGridTableStyle columns) Tj ET
+0 g BT /F2 7.8 Tf 323.21 528.69 Td (to DataGrid.Columns, and infers TextBox base types for custom) Tj ET
+0 g BT /F2 7.8 Tf 323.21 518.49 Td (text controls.) Tj ET
+0 G 0.6 w 28.00 475.49 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 502.29 Td (Extraction/WinFormsCodeWiringExtractor.cs) Tj ET
+179.00 475.49 m 179.00 512.09 l S
+0 g BT /F2 7.8 Tf 183.00 502.29 Td (WinFormsCodeWiringExtractor) Tj ET
+319.21 475.49 m 319.21 512.09 l S
+0 g BT /F2 7.8 Tf 323.21 502.29 Td (Extractor 2 \(Order 15\): Scans constructors and helper methods) Tj ET
+0 g BT /F2 7.8 Tf 323.21 492.09 Td (outside InitializeComponent\(\) for runtime += event wiring,) Tj ET
+0 g BT /F2 7.8 Tf 323.21 481.89 Td (ContextMenuStrip links, and Items.AddRange calls.) Tj ET
+0 G 0.6 w 28.00 438.89 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 465.69 Td (Extraction/WinFormsMemberExtractor.cs) Tj ET
+179.00 438.89 m 179.00 475.49 l S
+0 g BT /F2 7.8 Tf 183.00 465.69 Td (WinFormsMemberExtractor) Tj ET
+319.21 438.89 m 319.21 475.49 l S
+0 g BT /F2 7.8 Tf 323.21 465.69 Td (Extractor 3 \(Order 20\): Extracts code-behind fields, properties,) Tj ET
+0 g BT /F2 7.8 Tf 323.21 455.49 Td (constructors, helper methods, and nested enums/classes into) Tj ET
+0 g BT /F2 7.8 Tf 323.21 445.29 Td (PageIr.CodeBehind.) Tj ET
+0 G 0.6 w 28.00 402.29 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 429.09 Td (Extraction/WinFormsWorkflowExtractor.cs) Tj ET
+179.00 402.29 m 179.00 438.89 l S
+0 g BT /F2 7.8 Tf 183.00 429.09 Td (WinFormsWorkflowExtractor) Tj ET
+319.21 402.29 m 319.21 438.89 l S
+0 g BT /F2 7.8 Tf 323.21 429.09 Td (Extractor 4 \(Order 30\): Pairs wired events with code-behind) Tj ET
+0 g BT /F2 7.8 Tf 323.21 418.89 Td (handler methods to build PageIr.Workflows \(method body,) Tj ET
+0 g BT /F2 7.8 Tf 323.21 408.69 Td (parameters, and CallsMethods call graph\).) Tj ET
+0 G 0.6 w 28.00 365.69 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 392.49 Td (Extraction/WinFormsNavigationExtractor.cs) Tj ET
+179.00 365.69 m 179.00 402.29 l S
+0 g BT /F2 7.8 Tf 183.00 392.49 Td (WinFormsNavigationExtractor) Tj ET
+319.21 365.69 m 319.21 402.29 l S
+0 g BT /F2 7.8 Tf 323.21 392.49 Td (Extractor 5 \(Order 40\): Detects ShowDialog\(\), Show\(\), Close\(\),) Tj ET
+0 g BT /F2 7.8 Tf 323.21 382.29 Td (DialogResult assignments, and MessageBox.Show\(\) \(including local) Tj ET
+0 g BT /F2 7.8 Tf 323.21 372.09 Td (form variables\) to populate PageIr.Navigation.) Tj ET
+0 G 0.6 w 28.00 329.09 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 355.89 Td (Extraction/WinFormsSemanticsExtractor.cs) Tj ET
+0 g BT /F4 7.8 Tf 32.00 345.69 Td (& SemanticKeywords.cs) Tj ET
+179.00 329.09 m 179.00 365.69 l S
+0 g BT /F2 7.8 Tf 183.00 355.89 Td (WinFormsSemanticsExtractor,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 345.69 Td (SemanticKeywords) Tj ET
+319.21 329.09 m 319.21 365.69 l S
+0 g BT /F2 7.8 Tf 323.21 355.89 Td (Extractor 6 \(Order 50\): Classifies handlers by semantic tags) Tj ET
+0 g BT /F2 7.8 Tf 323.21 345.69 Td (\(DataRead, DataWrite, Validation, FileIO\) and extracts SQL/file) Tj ET
+0 g BT /F2 7.8 Tf 323.21 335.49 Td (literals.) Tj ET
+0 G 0.6 w 28.00 302.69 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 319.29 Td (Extraction/WinFormsSupportExtractor.cs) Tj ET
+179.00 302.69 m 179.00 329.09 l S
+0 g BT /F2 7.8 Tf 183.00 319.29 Td (WinFormsSupportExtractor) Tj ET
+319.21 302.69 m 319.21 329.09 l S
+0 g BT /F2 7.8 Tf 323.21 319.29 Td (Extracts all non-form C# classes, structs, and enums across the) Tj ET
+0 g BT /F2 7.8 Tf 323.21 309.09 Td (project and referenced project roots into SupportIr.) Tj ET
+0 G 0.6 w 28.00 266.09 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 292.89 Td (Extraction/WinFormsResourceExtractor.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 282.69 Td (ResxReader.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 272.49 Td (ImageListDecoder.cs) Tj ET
+179.00 266.09 m 179.00 302.69 l S
+0 g BT /F2 7.8 Tf 183.00 292.89 Td (WinFormsResourceExtractor,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 282.69 Td (ResxReader, ImageListDecoder) Tj ET
+319.21 266.09 m 319.21 302.69 l S
+0 g BT /F2 7.8 Tf 323.21 292.89 Td (Parses .resx files, resolves ResXFileRef links, decodes binary) Tj ET
+0 g BT /F2 7.8 Tf 323.21 282.69 Td (ImageListStreamer MSFT streams \(1/4/8/24/32-bpp DIBs\), and) Tj ET
+0 g BT /F2 7.8 Tf 323.21 272.49 Td (outputs PNG data URIs.) Tj ET
+0 G 0.6 w 28.00 239.69 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 256.29 Td (Extraction/CodeBehind.cs &) Tj ET
+0 g BT /F4 7.8 Tf 32.00 246.09 Td (EventWiring.cs) Tj ET
+179.00 239.69 m 179.00 266.09 l S
+0 g BT /F2 7.8 Tf 183.00 256.29 Td (CodeBehind, EventWiring) Tj ET
+319.21 239.69 m 319.21 266.09 l S
+0 g BT /F2 7.8 Tf 323.21 256.29 Td (Shared Roslyn syntax helpers for filtering designer methods and) Tj ET
+0 g BT /F2 7.8 Tf 323.21 246.09 Td (parsing += event subscriptions.) Tj ET
+0 G 0.6 w 28.00 213.29 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 229.89 Td (Projections/WinFormsLayoutProjection.cs) Tj ET
+179.00 213.29 m 179.00 239.69 l S
+0 g BT /F2 7.8 Tf 183.00 229.89 Td (WinFormsLayoutProjection,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 219.69 Td (WinFormsNavigationProjection) Tj ET
+319.21 213.29 m 319.21 239.69 l S
+0 g BT /F2 7.8 Tf 323.21 229.89 Td (Computes <Unit>.layout.ir.json \(pixel geometry, Dock, Anchor,) Tj ET
+0 g BT /F2 7.8 Tf 323.21 219.69 Td (TabIndex, ParentSlot\) and <Unit>.navigation.ir.json.) Tj ET
+0 g BT /F1 10.5 Tf 28.00 201.29 Td (5.4 Project 4: src/Migrator.Source.Backend \(Legacy Backend & WSDL Analyzer\)) Tj ET
+0 G 0.7 w
+28.00 198.29 m 567.28 198.29 l S
+0.9 g 0 G 1 w 28.00 173.29 539.28 15.00 re B 0 g
+0 g BT /F1 7.8 Tf 32.00 177.79 Td (FILE) Tj ET
+179.00 173.29 m 179.00 188.29 l S
+0 g BT /F1 7.8 Tf 183.00 177.79 Td (CLASSES) Tj ET
+319.21 173.29 m 319.21 188.29 l S
+0 g BT /F1 7.8 Tf 323.21 177.79 Td (DESCRIPTION & USAGE) Tj ET
+0 G 0.6 w 28.00 136.69 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 163.49 Td (BackendAnalyzer.cs) Tj ET
+179.00 136.69 m 179.00 173.29 l S
+0 g BT /F2 7.8 Tf 183.00 163.49 Td (BackendAnalyzer) Tj ET
+319.21 136.69 m 319.21 173.29 l S
+0 g BT /F2 7.8 Tf 323.21 163.49 Td (Read-only Roslyn & XML analyzer for legacy class libraries, ASMX) Tj ET
+0 g BT /F2 7.8 Tf 323.21 153.29 Td ([WebMethod] services, WCF [ServiceContract] services, SOAP) Tj ET
+0 g BT /F2 7.8 Tf 323.21 143.09 Td (proxies, WSDL files, facades, and static mutable state.) Tj ET
+0 G 0.6 w 28.00 100.09 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 126.89 Td (BackendModels.cs) Tj ET
+179.00 100.09 m 179.00 136.69 l S
+0 g BT /F2 7.8 Tf 183.00 126.89 Td (BackendAnalysis, BackendRules,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 116.69 Td (ServiceSurface, SoapProxy,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 106.49 Td (WsdlSurface, FacadeCandidate) Tj ET
+319.21 100.09 m 319.21 136.69 l S
+0 g BT /F2 7.8 Tf 323.21 126.89 Td (Data models representing discovered backend services, operations,) Tj ET
+0 g BT /F2 7.8 Tf 323.21 116.69 Td (SOAP proxies, static fields, and categorized rule findings.) Tj ET
+0 G 0.6 w 28.00 83.89 539.28 16.20 re S
+0 g BT /F4 7.8 Tf 32.00 90.29 Td (BackendReport.cs) Tj ET
+179.00 83.89 m 179.00 100.09 l S
+0 g BT /F2 7.8 Tf 183.00 90.29 Td (BackendReport) Tj ET
+319.21 83.89 m 319.21 100.09 l S
+0 g BT /F2 7.8 Tf 323.21 90.29 Td (Serializes backend-analysis.json and formats BACKEND_ANALYSIS.md.) Tj ET
+0 g BT /F1 10.5 Tf 28.00 71.89 Td (5.5 Project 5: src/Migrator.Target.Core \(Shared Target Generation & Translation Core\)) Tj ET
+0 G 0.7 w
+28.00 68.89 m 567.28 68.89 l S
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (WinForm-MigrationEngine | .NET 10 / Roslyn / IR v0.1.0 / ui-spec v0.3.0 | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 563.53 13.00 Td (6) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 13187 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 5: 5. Project Architecture & Class-by-Class Reference) Tj ET
+0 g BT /F3 7.5 Tf 544.78 823.89 Td (Page 7) Tj ET
+0.9 g 0 G 1 w 28.00 792.89 539.28 15.00 re B 0 g
+0 g BT /F1 7.8 Tf 32.00 797.39 Td (FILE) Tj ET
+179.00 792.89 m 179.00 807.89 l S
+0 g BT /F1 7.8 Tf 183.00 797.39 Td (CLASSES) Tj ET
+319.21 792.89 m 319.21 807.89 l S
+0 g BT /F1 7.8 Tf 323.21 797.39 Td (DESCRIPTION & USAGE) Tj ET
+0 G 0.6 w 28.00 756.29 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 783.09 Td (Spec/SpecCatalog.cs) Tj ET
+179.00 756.29 m 179.00 792.89 l S
+0 g BT /F2 7.8 Tf 183.00 783.09 Td (SpecCatalog, ControlSpec, PropSpec,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 772.89 Td (EventSpec, FallbackRule) Tj ET
+319.21 756.29 m 319.21 792.89 l S
+0 g BT /F2 7.8 Tf 323.21 783.09 Td (Loads ui-library/ui-spec/controls.json and fallbacks.json;) Tj ET
+0 g BT /F2 7.8 Tf 323.21 772.89 Td (resolves WinForms types to target UI components \(WfButton,) Tj ET
+0 g BT /F2 7.8 Tf 323.21 762.69 Td (WfDataGrid, etc.\).) Tj ET
+0 G 0.6 w 28.00 709.49 539.28 46.80 re S
+0 g BT /F4 7.8 Tf 32.00 746.49 Td (Ir/IrFolder.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 736.29 Td (LayoutDeriver.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 726.09 Td (IconConverter.cs, Naming.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 715.89 Td (OutputFiles.cs) Tj ET
+179.00 709.49 m 179.00 756.29 l S
+0 g BT /F2 7.8 Tf 183.00 746.49 Td (IrFolder, UnitIr, LayoutDeriver,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 736.29 Td (LayoutPlan, IconConverter, Naming,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 726.09 Td (OutputFiles) Tj ET
+319.21 709.49 m 319.21 756.29 l S
+0 g BT /F2 7.8 Tf 323.21 746.49 Td (IrFolder loads IR and computes BFS reachability. LayoutDeriver) Tj ET
+0 g BT /F2 7.8 Tf 323.21 736.29 Td (converts Dock and 2D Location facts into responsive Flexbox) Tj ET
+0 g BT /F2 7.8 Tf 323.21 726.09 Td (rows/columns. IconConverter writes PNG icons.) Tj ET
+0 G 0.6 w 28.00 632.09 539.28 77.40 re S
+0 g BT /F4 7.8 Tf 32.00 699.69 Td (Generation/ProjectGenerator.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 689.49 Td (PageGenerator.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 679.29 Td (PageAssembly.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 669.09 Td (GeneratedPage.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 658.89 Td (ControlArchetypes.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 648.69 Td (ServerOperations.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 638.49 Td (ITargetBackend.cs) Tj ET
+179.00 632.09 m 179.00 709.49 l S
+0 g BT /F2 7.8 Tf 183.00 699.69 Td (ProjectGenerator, PageGenerator,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 689.49 Td (PageAssembly, GeneratedPage,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 679.29 Td (ControlArchetypes, ServerOperations,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 669.09 Td (ITargetBackend) Tj ET
+319.21 632.09 m 319.21 709.49 l S
+0 g BT /F2 7.8 Tf 323.21 699.69 Td (Shared project generator for React and Angular. PageGenerator) Tj ET
+0 g BT /F2 7.8 Tf 323.21 689.49 Td (emits component trees, columns, menus, and state bindings.) Tj ET
+0 g BT /F2 7.8 Tf 323.21 679.29 Td (ControlArchetypes classifies forms into) Tj ET
+0 g BT /F2 7.8 Tf 323.21 669.09 Td (Form/Grid/Tree/List/Menu/Toolbar archetypes. ServerOperations) Tj ET
+0 g BT /F2 7.8 Tf 323.21 658.89 Td (emits typed frontend REST clients.) Tj ET
+0 G 0.6 w 28.00 575.09 539.28 57.00 re S
+0 g BT /F4 7.8 Tf 32.00 622.29 Td (Translation/PageTranslator.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 612.09 Td (MethodTranslator.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 601.89 Td (MethodTranslator.Containers.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 591.69 Td (SupportTranslator.cs) Tj ET
+179.00 575.09 m 179.00 632.09 l S
+0 g BT /F2 7.8 Tf 183.00 622.29 Td (PageTranslator, MethodTranslator,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 612.09 Td (SupportTranslator) Tj ET
+319.21 575.09 m 319.21 632.09 l S
+0 g BT /F2 7.8 Tf 323.21 622.29 Td (Deterministic Roslyn C#-to-TypeScript translator. Translates) Tj ET
+0 g BT /F2 7.8 Tf 323.21 612.09 Td (control reads/writes \(model.ctrl.*\),) Tj ET
+0 g BT /F2 7.8 Tf 323.21 601.89 Td (DataGrid/TreeView/ListView/ComboBox/TabControl operations,) Tj ET
+0 g BT /F2 7.8 Tf 323.21 591.69 Td (DataSet/DataTable, ShowDialog/MessageBox, and propagates) Tj ET
+0 g BT /F2 7.8 Tf 323.21 581.49 Td (async/await across callers.) Tj ET
+0 G 0.6 w 28.00 487.49 539.28 87.60 re S
+0 g BT /F4 7.8 Tf 32.00 565.29 Td (Translation/CompileGate.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 555.09 Td (LineDemotion.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 544.89 Td (BypassRules.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 534.69 Td (ServerBoundRules.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 524.49 Td (ContainerUsage.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 514.29 Td (ResourceImages.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 504.09 Td (CsharpRuntime.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 493.89 Td (ApiClientRuntime.cs) Tj ET
+179.00 487.49 m 179.00 575.09 l S
+0 g BT /F2 7.8 Tf 183.00 565.29 Td (CompileGate, LineDemotion,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 555.09 Td (BypassRules, ServerBoundRules,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 544.89 Td (ContainerUsage, ResourceImages,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 534.69 Td (CsharpRuntime, ApiClientRuntime) Tj ET
+319.21 487.49 m 319.21 575.09 l S
+0 g BT /F2 7.8 Tf 323.21 565.29 Td (CompileGate runs tsc --noEmit or Angular ngc. LineDemotion maps) Tj ET
+0 g BT /F2 7.8 Tf 323.21 555.09 Td (compiler diagnostics to StatementSpans and demotes failing lines) Tj ET
+0 g BT /F2 7.8 Tf 323.21 544.89 Td (to commented C#. BypassRules & ServerBoundRules load rule JSONs.) Tj ET
+0 G 0.6 w 28.00 440.69 539.28 46.80 re S
+0 g BT /F4 7.8 Tf 32.00 477.69 Td (Contracts/ServiceEmitter.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 467.49 Td (TsTypeMapper.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 457.29 Td (UsageScanner.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 447.09 Td (SecretFilter.cs) Tj ET
+179.00 440.69 m 179.00 487.49 l S
+0 g BT /F2 7.8 Tf 183.00 477.69 Td (ServiceEmitter, TsTypeMapper,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 467.49 Td (UsageScanner, SecretFilter) Tj ET
+319.21 440.69 m 319.21 487.49 l S
+0 g BT /F2 7.8 Tf 323.21 477.69 Td (Generates TypeScript interfaces and mock services from external) Tj ET
+0 g BT /F2 7.8 Tf 323.21 467.49 Td (contract.json files while scrubbing connection strings and) Tj ET
+0 g BT /F2 7.8 Tf 323.21 457.29 Td (secrets.) Tj ET
+0 g BT /F1 10.5 Tf 28.00 428.69 Td (5.6 Projects 6, 7 & 8: Target Engines \(React, Angular & .NET 10 Minimal API\)) Tj ET
+0 G 0.7 w
+28.00 425.69 m 567.28 425.69 l S
+0.9 g 0 G 1 w 28.00 400.69 539.28 15.00 re B 0 g
+0 g BT /F1 7.8 Tf 32.00 405.19 Td (PROJECT / FILE) Tj ET
+179.00 400.69 m 179.00 415.69 l S
+0 g BT /F1 7.8 Tf 183.00 405.19 Td (CLASSES) Tj ET
+319.21 400.69 m 319.21 415.69 l S
+0 g BT /F1 7.8 Tf 323.21 405.19 Td (DESCRIPTION & USAGE) Tj ET
+0 G 0.6 w 28.00 364.09 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 390.89 Td (Migrator.Target.React/ReactTargetEngine.cs) Tj ET
+0 g BT /F4 7.8 Tf 32.00 380.69 Td (& Generation/*) Tj ET
+179.00 364.09 m 179.00 400.69 l S
+0 g BT /F2 7.8 Tf 183.00 390.89 Td (ReactTargetEngine,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 380.69 Td (ReactAppGenerator, AppWriter,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 370.49 Td (ViewerShell, AppShellTemplates) Tj ET
+319.21 364.09 m 319.21 400.69 l S
+0 g BT /F2 7.8 Tf 323.21 390.89 Td (Generates the React 18 + Vite application \(react-app\), Component) Tj ET
+0 g BT /F2 7.8 Tf 323.21 380.69 Td (Viewer \(react-viewer\), or WinForms App Shell \(react-appshell\),) Tj ET
+0 g BT /F2 7.8 Tf 323.21 370.49 Td (including router.ts, Modules.tsx, and ReportsStudio.tsx.) Tj ET
+0 G 0.6 w 28.00 327.49 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 354.29 Td (Migrator.Target.Angular/AngularTargetEngine.cs) Tj ET
+0 g BT /F4 7.8 Tf 32.00 344.09 Td (& Generation/*) Tj ET
+179.00 327.49 m 179.00 364.09 l S
+0 g BT /F2 7.8 Tf 183.00 354.29 Td (AngularTargetEngine, AngularBackend,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 344.09 Td (AngularPageAssembler,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 333.89 Td (AngularAppWriter, JsxToAngular) Tj ET
+319.21 327.49 m 319.21 364.09 l S
+0 g BT /F2 7.8 Tf 323.21 354.29 Td (Generates the Angular 18 Standalone application \(angular-app,) Tj ET
+0 g BT /F2 7.8 Tf 323.21 344.09 Td (angular-viewer, angular-appshell\). JsxToAngular transforms the) Tj ET
+0 g BT /F2 7.8 Tf 323.21 333.89 Td (canonical JSX tree into Angular template syntax.) Tj ET
+0 G 0.6 w 28.00 280.69 539.28 46.80 re S
+0 g BT /F4 7.8 Tf 32.00 317.69 Td (Migrator.Target.Api/ApiTargetEngine.cs,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 307.49 Td (ApiPortRules.cs, Generation/*,) Tj ET
+0 g BT /F4 7.8 Tf 32.00 297.29 Td (Schema/*) Tj ET
+179.00 280.69 m 179.00 327.49 l S
+0 g BT /F2 7.8 Tf 183.00 317.69 Td (ApiTargetEngine,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 307.49 Td (ApiProjectGenerator, ClassPorter,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 297.29 Td (RepositoryGenerator, CSharpGate,) Tj ET
+0 g BT /F2 7.8 Tf 183.00 287.09 Td (SqlSchemaExtractor, SchemaWriters) Tj ET
+319.21 280.69 m 319.21 327.49 l S
+0 g BT /F2 7.8 Tf 323.21 317.69 Td (Generates the .NET 10 Minimal API backend \(dotnet-api\).) Tj ET
+0 g BT /F2 7.8 Tf 323.21 307.49 Td (ClassPorter ports server-bound C# classes; SqlSchemaExtractor) Tj ET
+0 g BT /F2 7.8 Tf 323.21 297.29 Td (infers SQL/SQLite DDL and seed data from SQL strings; CSharpGate) Tj ET
+0 g BT /F2 7.8 Tf 323.21 287.09 Td (verifies compilation with Roslyn.) Tj ET
+0 g BT /F1 10.5 Tf 28.00 268.69 Td (5.7 UI Library Packages \(ui-library/*\) & Web Workbench \(tools/migrator-ui\)) Tj ET
+0 G 0.7 w
+28.00 265.69 m 567.28 265.69 l S
+0.9 g 0 G 1 w 28.00 240.69 539.28 15.00 re B 0 g
+0 g BT /F1 7.8 Tf 32.00 245.19 Td (PACKAGE / DIRECTORY) Tj ET
+168.21 240.69 m 168.21 255.69 l S
+0 g BT /F1 7.8 Tf 172.21 245.19 Td (FILES) Tj ET
+319.21 240.69 m 319.21 255.69 l S
+0 g BT /F1 7.8 Tf 323.21 245.19 Td (DESCRIPTION & USAGE) Tj ET
+0 G 0.6 w 28.00 214.29 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 230.89 Td (ui-library/ui-spec) Tj ET
+168.21 214.29 m 168.21 240.69 l S
+0 g BT /F2 7.8 Tf 172.21 230.89 Td (controls.json, fallbacks.json,) Tj ET
+0 g BT /F2 7.8 Tf 172.21 220.69 Td (tokens.css) Tj ET
+319.21 214.29 m 319.21 240.69 l S
+0 g BT /F2 7.8 Tf 323.21 230.89 Td (Contract specification for 40+ WinForms controls and CSS theme) Tj ET
+0 g BT /F2 7.8 Tf 323.21 220.69 Td (variables.) Tj ET
+0 G 0.6 w 28.00 177.69 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 204.49 Td (ui-library/ui-core) Tj ET
+0 g BT /F4 7.8 Tf 32.00 194.29 Td (\(@wfm/ui-core\)) Tj ET
+168.21 177.69 m 168.21 214.29 l S
+0 g BT /F2 7.8 Tf 172.21 204.49 Td (grid.ts, tree.ts, list.ts, checked.ts,) Tj ET
+0 g BT /F2 7.8 Tf 172.21 194.29 Td (imageList.ts, inputRule.ts, mask.ts,) Tj ET
+0 g BT /F2 7.8 Tf 172.21 184.09 Td (mnemonic.ts, report.ts, wf.css) Tj ET
+319.21 177.69 m 319.21 214.29 l S
+0 g BT /F2 7.8 Tf 323.21 204.49 Td (Framework-free TypeScript runtime helpers for grids, trees,) Tj ET
+0 g BT /F2 7.8 Tf 323.21 194.29 Td (lists, masks, mnemonics, and standalone/embedded HTML report) Tj ET
+0 g BT /F2 7.8 Tf 323.21 184.09 Td (rendering.) Tj ET
+0 G 0.6 w 28.00 141.09 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 167.89 Td (ui-library/data \(@wfm/data\)) Tj ET
+168.21 141.09 m 168.21 177.69 l S
+0 g BT /F2 7.8 Tf 172.21 167.89 Td (data-set.ts, data-table.ts,) Tj ET
+0 g BT /F2 7.8 Tf 172.21 157.69 Td (data-row.ts, data-column.ts,) Tj ET
+0 g BT /F2 7.8 Tf 172.21 147.49 Td (data-view.ts) Tj ET
+319.21 141.09 m 319.21 177.69 l S
+0 g BT /F2 7.8 Tf 323.21 167.89 Td (In-memory browser implementation of ADO.NET DataSet, DataTable,) Tj ET
+0 g BT /F2 7.8 Tf 323.21 157.69 Td (DataRow, DataColumn, and DataView.) Tj ET
+0 G 0.6 w 28.00 84.09 539.28 57.00 re S
+0 g BT /F4 7.8 Tf 32.00 131.29 Td (ui-library/ui-react) Tj ET
+0 g BT /F4 7.8 Tf 32.00 121.09 Td (\(@wfm/ui-react\)) Tj ET
+168.21 84.09 m 168.21 141.09 l S
+0 g BT /F2 7.8 Tf 172.21 131.29 Td (model.ts \(useWfModel\), mnemonic.tsx,) Tj ET
+0 g BT /F2 7.8 Tf 172.21 121.09 Td (components/{Controls, Inputs, DataGrid,) Tj ET
+0 g BT /F2 7.8 Tf 172.21 110.89 Td (Menus, Containers, Tabs, TreeView,) Tj ET
+0 g BT /F2 7.8 Tf 172.21 100.69 Td (ListView, TextAndLists, Standard,) Tj ET
+0 g BT /F2 7.8 Tf 172.21 90.49 Td (Dialog, Dynamic, Reports}.tsx) Tj ET
+319.21 84.09 m 319.21 141.09 l S
+0 g BT /F2 7.8 Tf 323.21 131.29 Td (React 18 component library. useWfModel wraps state in a deep ES6) Tj ET
+0 g BT /F2 7.8 Tf 323.21 121.09 Td (Proxy so imperative C# mutations \(model.txt.value = x\) trigger) Tj ET
+0 g BT /F2 7.8 Tf 323.21 110.89 Td (React re-renders; Dialog.tsx provides modal popup windows.) Tj ET
+0 G 0.6 w 28.00 47.49 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 74.29 Td (ui-library/ui-angular) Tj ET
+0 g BT /F4 7.8 Tf 32.00 64.09 Td (\(@wfm/ui-angular\)) Tj ET
+168.21 47.49 m 168.21 84.09 l S
+0 g BT /F2 7.8 Tf 172.21 74.29 Td (basic.ts, containers.ts, data-grid.ts,) Tj ET
+0 g BT /F2 7.8 Tf 172.21 64.09 Td (data-views.ts, dialog.ts, dynamic.ts,) Tj ET
+0 g BT /F2 7.8 Tf 172.21 53.89 Td (menus.ts, standard.ts, tabs.ts) Tj ET
+319.21 47.49 m 319.21 84.09 l S
+0 g BT /F2 7.8 Tf 323.21 74.29 Td (Angular 18 Standalone component implementations of every) Tj ET
+0 g BT /F2 7.8 Tf 323.21 64.09 Td (@wfm/ui-spec control.) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (WinForm-MigrationEngine | .NET 10 / Roslyn / IR v0.1.0 / ui-spec v0.3.0 | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 563.53 13.00 Td (7) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 1300 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 5: 5. Project Architecture & Class-by-Class Reference) Tj ET
+0 g BT /F3 7.5 Tf 544.78 823.89 Td (Page 8) Tj ET
+0.9 g 0 G 1 w 28.00 792.89 539.28 15.00 re B 0 g
+0 g BT /F1 7.8 Tf 32.00 797.39 Td (PACKAGE / DIRECTORY) Tj ET
+168.21 792.89 m 168.21 807.89 l S
+0 g BT /F1 7.8 Tf 172.21 797.39 Td (FILES) Tj ET
+319.21 792.89 m 319.21 807.89 l S
+0 g BT /F1 7.8 Tf 323.21 797.39 Td (DESCRIPTION & USAGE) Tj ET
+0 G 0.6 w 28.00 756.29 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 783.09 Td (tools/migrator-ui) Tj ET
+168.21 756.29 m 168.21 792.89 l S
+0 g BT /F2 7.8 Tf 172.21 783.09 Td (start.ps1, host/Program.cs,) Tj ET
+0 g BT /F2 7.8 Tf 172.21 772.89 Td (host/Runs.cs, web/src/{App.tsx,) Tj ET
+0 g BT /F2 7.8 Tf 172.21 762.69 Td (FolderPicker.tsx, api.ts}) Tj ET
+319.21 756.29 m 319.21 792.89 l S
+0 g BT /F2 7.8 Tf 323.21 783.09 Td (Graphical Web Workbench for configuring runs, streaming live CLI) Tj ET
+0 g BT /F2 7.8 Tf 323.21 772.89 Td (output, viewing reports, and launching generated apps.) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (WinForm-MigrationEngine | .NET 10 / Roslyn / IR v0.1.0 / ui-spec v0.3.0 | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 563.53 13.00 Td (8) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 10139 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 6: 6. Overview of Command-Line Operations Performed) Tj ET
+0 g BT /F3 7.5 Tf 544.78 823.89 Td (Page 9) Tj ET
+0 G 2 w
+28.00 807.89 m 567.28 807.89 l S
+0 g BT /F4 8.5 Tf 28.00 796.89 Td (CHAPTER 06) Tj ET
+0 g BT /F1 14 Tf 28.00 781.89 Td (6. OVERVIEW OF COMMAND-LINE OPERATIONS PERFORMED) Tj ET
+0 G 1 w
+28.00 775.89 m 567.28 775.89 l S
+0 g BT /F2 9 Tf 28.00 763.89 Td (The CLI executable \(migrator.exe\) provides five composable subcommands covering plugin inspection, static IR extraction, binary) Tj ET
+0 g BT /F2 9 Tf 28.00 752.09 Td (assembly contract extraction, backend service surveying, and full-stack project migration.) Tj ET
+0.9 g 0 G 1 w 28.00 722.29 539.28 15.00 re B 0 g
+0 g BT /F1 7.8 Tf 32.00 726.79 Td (COMMAND) Tj ET
+103.50 722.29 m 103.50 737.29 l S
+0 g BT /F1 7.8 Tf 107.50 726.79 Td (SYNTAX) Tj ET
+286.85 722.29 m 286.85 737.29 l S
+0 g BT /F1 7.8 Tf 290.85 726.79 Td (OPERATION PERFORMED & OUTPUT ARTIFACTS) Tj ET
+0 G 0.6 w 28.00 685.69 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 712.49 Td (engines) Tj ET
+103.50 685.69 m 103.50 722.29 l S
+0 g BT /F2 7.8 Tf 107.50 712.49 Td (migrator engines [--config <engines.json>]) Tj ET
+286.85 685.69 m 286.85 722.29 l S
+0 g BT /F2 7.8 Tf 290.85 712.49 Td (Loads engines.json, initializes all enabled source and target plugin) Tj ET
+0 g BT /F2 7.8 Tf 290.85 702.29 Td (assemblies, verifies IR schema compatibility \(0.1.0\), and lists registered) Tj ET
+0 g BT /F2 7.8 Tf 290.85 692.09 Td (extractors and target generators.) Tj ET
+0 G 0.6 w 28.00 638.89 539.28 46.80 re S
+0 g BT /F4 7.8 Tf 32.00 675.89 Td (ir) Tj ET
+103.50 638.89 m 103.50 685.69 l S
+0 g BT /F2 7.8 Tf 107.50 675.89 Td (migrator ir --source <dir> --out <dir>) Tj ET
+0 g BT /F2 7.8 Tf 107.50 665.69 Td ([--engine <id>] [--no-external-projects]) Tj ET
+286.85 638.89 m 286.85 685.69 l S
+0 g BT /F2 7.8 Tf 290.85 675.89 Td (Executes Stage 1 \(Extraction Only\). Parses all Forms, UserControls,) Tj ET
+0 g BT /F2 7.8 Tf 290.85 665.69 Td (support classes, .resx icons, and external DLL metadata, writing 6 IR JSON) Tj ET
+0 g BT /F2 7.8 Tf 290.85 655.49 Td (files per unit under <out>/ir/<Unit>/ plus project.ir.json,) Tj ET
+0 g BT /F2 7.8 Tf 290.85 645.29 Td (support.ir.json, and resources.ir.json.) Tj ET
+0 G 0.6 w 28.00 592.09 539.28 46.80 re S
+0 g BT /F4 7.8 Tf 32.00 629.09 Td (contract) Tj ET
+103.50 592.09 m 103.50 638.89 l S
+0 g BT /F2 7.8 Tf 107.50 629.09 Td (migrator contract --assembly <dll> --out <dir>) Tj ET
+286.85 592.09 m 286.85 638.89 l S
+0 g BT /F2 7.8 Tf 290.85 629.09 Td (Reads a compiled .NET assembly \(.dll\) via System.Reflection.Metadata) Tj ET
+0 g BT /F2 7.8 Tf 290.85 618.89 Td (without loading or executing code. Writes <out>/<Name>/contract.json) Tj ET
+0 g BT /F2 7.8 Tf 290.85 608.69 Td (\(public types/methods/enums\) and data-access.json \(SQL table/procedure) Tj ET
+0 g BT /F2 7.8 Tf 290.85 598.49 Td (names\).) Tj ET
+0 G 0.6 w 28.00 555.49 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 582.29 Td (backend) Tj ET
+103.50 555.49 m 103.50 592.09 l S
+0 g BT /F2 7.8 Tf 107.50 582.29 Td (migrator backend --source <dir>... [--wsdl) Tj ET
+0 g BT /F2 7.8 Tf 107.50 572.09 Td (<dir>...] --out <dir> [--rules <file>]) Tj ET
+286.85 555.49 m 286.85 592.09 l S
+0 g BT /F2 7.8 Tf 290.85 582.29 Td (Performs a read-only Roslyn & XML survey of .NET Framework backend class) Tj ET
+0 g BT /F2 7.8 Tf 290.85 572.09 Td (libraries, ASMX/WCF services, SOAP proxies, and WSDLs. Writes) Tj ET
+0 g BT /F2 7.8 Tf 290.85 561.89 Td (BACKEND_ANALYSIS.md and backend-analysis.json.) Tj ET
+0 G 0.6 w 28.00 508.69 539.28 46.80 re S
+0 g BT /F4 7.8 Tf 32.00 545.69 Td (migrate) Tj ET
+103.50 508.69 m 103.50 555.49 l S
+0 g BT /F2 7.8 Tf 107.50 545.69 Td (migrator migrate --source <dir> --out <dir>) Tj ET
+0 g BT /F2 7.8 Tf 107.50 535.49 Td ([options]) Tj ET
+286.85 508.69 m 286.85 555.49 l S
+0 g BT /F2 7.8 Tf 290.85 545.69 Td (Runs the full pipeline: extracts IR to <out>/ir, then runs the selected) Tj ET
+0 g BT /F2 7.8 Tf 290.85 535.49 Td (target engine \(react-app, angular-app, or dotnet-api\) with optional rule) Tj ET
+0 g BT /F2 7.8 Tf 290.85 525.29 Td (translation \(--translate rules\), compiler verification \(--compile-gate\),) Tj ET
+0 g BT /F2 7.8 Tf 290.85 515.09 Td (and API generation \(--api\).) Tj ET
+0 g BT /F1 9.3 Tf 28.00 498.69 Td (6.1 Standard Exit Codes) Tj ET
+0 g BT /F1 8.8 Tf 31.00 488.69 Td (*) Tj ET
+0 g BT /F2 8.8 Tf 41.00 488.69 Td (Exit Code 0: Complete success with zero unit extraction or generation failures.) Tj ET
+0 g BT /F1 8.8 Tf 31.00 477.49 Td (*) Tj ET
+0 g BT /F2 8.8 Tf 41.00 477.49 Td (Exit Code 1: Fatal usage, path, or configuration error \(missing required flags, missing engines.json, unreadable source) Tj ET
+0 g BT /F2 8.8 Tf 41.00 466.29 Td (directory\).) Tj ET
+0 g BT /F1 8.8 Tf 31.00 455.09 Td (*) Tj ET
+0 g BT /F2 8.8 Tf 41.00 455.09 Td (Exit Code 2: Completed with partial unit diagnostics \(one or more individual forms failed extraction/generation while the rest) Tj ET
+0 g BT /F2 8.8 Tf 41.00 443.89 Td (of the project succeeded\).) Tj ET
+0 G 2 w
+28.00 421.69 m 567.28 421.69 l S
+0 g BT /F4 8.5 Tf 28.00 410.69 Td (CHAPTER 07) Tj ET
+0 g BT /F1 14 Tf 28.00 395.69 Td (7. HOW THE MIGRATION ENGINE WORKS \(7-STAGE PIPELINE\)) Tj ET
+0 G 1 w
+28.00 389.69 m 567.28 389.69 l S
+0 g BT /F2 9 Tf 28.00 377.69 Td (WinForm-MigrationEngine transforms legacy WinForms applications through seven deterministic stages:) Tj ET
+0 g BT /F1 8.8 Tf 31.00 362.89 Td (*) Tj ET
+0 g BT /F2 8.8 Tf 41.00 362.89 Td (Stage 1 - Project Discovery & Single/Split File Pairing \(WinFormsProjectAnalyzer\): Parses .csproj files, follows) Tj ET
+0 g BT /F2 8.8 Tf 41.00 351.69 Td (<ProjectReference> links to sibling class libraries, pairs modern split forms \(Form.cs + Form.Designer.cs\), AND detects legacy) Tj ET
+0 g BT /F2 8.8 Tf 41.00 340.49 Td (.NET 1.1 single-file forms where InitializeComponent\(\) and event handlers reside in the same .cs file. Identifies the startup) Tj ET
+0 g BT /F2 8.8 Tf 41.00 329.29 Td (form via Application.Run\(new ...\).) Tj ET
+0 g BT /F1 8.8 Tf 31.00 318.09 Td (*) Tj ET
+0 g BT /F2 8.8 Tf 41.00 318.09 Td (Stage 2 - Ordered Roslyn AST Extraction \(SourceIrRunner\): Runs 6 extractors per unit: \(1\) WinFormsControlTreeExtractor parses) Tj ET
+0 g BT /F2 8.8 Tf 41.00 306.89 Td (InitializeComponent\(\) \(including local Control[] arrays, collection aliases, MenuItems, and DataGridTableStyle columns\), \(2\)) Tj ET
+0 g BT /F2 8.8 Tf 41.00 295.69 Td (WinFormsCodeWiringExtractor captures runtime += wiring, \(3\) WinFormsMemberExtractor captures fields/properties/methods, \(4\)) Tj ET
+0 g BT /F2 8.8 Tf 41.00 284.49 Td (WinFormsWorkflowExtractor pairs events with C# method bodies and call graphs, \(5\) WinFormsNavigationExtractor detects) Tj ET
+0 g BT /F2 8.8 Tf 41.00 273.29 Td (ShowDialog/Show/Close/MessageBox, and \(6\) WinFormsSemanticsExtractor tags SQL/IO semantics.) Tj ET
+0 g BT /F1 8.8 Tf 31.00 262.09 Td (*) Tj ET
+0 g BT /F2 8.8 Tf 41.00 262.09 Td (Stage 3 - Multi-Facet IR Serialization \(IrFileWriter\): Writes <Unit>.complete.ir.json and runs 5 projections \(.controls,) Tj ET
+0 g BT /F2 8.8 Tf 41.00 250.89 Td (.properties, .layout, .code-behind, .navigation\), plus project-wide support.ir.json \(non-form classes\), resources.ir.json) Tj ET
+0 g BT /F2 8.8 Tf 41.00 239.69 Td (\(decoded PNGs\), and project.ir.json.) Tj ET
+0 g BT /F1 8.8 Tf 31.00 228.49 Td (*) Tj ET
+0 g BT /F2 8.8 Tf 41.00 228.49 Td (Stage 4 - Reachability BFS & Semantic Layout Derivation \(IrFolder & LayoutDeriver\): Computes BFS navigation hops from the) Tj ET
+0 g BT /F2 8.8 Tf 41.00 217.29 Td (startup form \(or includes all units with --units all\). LayoutDeriver converts WinForms Dock and 2D \(X, Y\) coordinates into) Tj ET
+0 g BT /F2 8.8 Tf 41.00 206.09 Td (responsive Flexbox dock bands and Y-clustered horizontal rows \(.wfm-row\) without hardcoded pixel positioning.) Tj ET
+0 g BT /F1 8.8 Tf 31.00 194.89 Td (*) Tj ET
+0 g BT /F2 8.8 Tf 41.00 194.89 Td (Stage 5 - View & Code-Behind Split Generation \(PageGenerator\): Generates a clean declarative view file \(<Name>Page.tsx\) and a) Tj ET
+0 g BT /F2 8.8 Tf 41.00 183.69 Td (companion code-behind hook file \(<Name>Page.code.tsx\) wired to useWfModel \(reactive ES6 Proxy over React state\) and useWfDialog) Tj ET
+0 g BT /F2 8.8 Tf 41.00 172.49 Td (\(modal popup window service\).) Tj ET
+0 g BT /F1 8.8 Tf 31.00 161.29 Td (*) Tj ET
+0 g BT /F2 8.8 Tf 41.00 161.29 Td (Stage 6 - Deterministic C#-to-TypeScript Rule Translation \(PageTranslator & MethodTranslator\): When --translate rules is) Tj ET
+0 g BT /F2 8.8 Tf 41.00 150.09 Td (passed, Roslyn translates C# statements, control property access \(txt.Text -> model.txt.value\), DataGrid/TreeView/ListView) Tj ET
+0 g BT /F2 8.8 Tf 41.00 138.89 Td (operations, DataSet/DataTable manipulations, and modal dialogs into TypeScript, automatically propagating async/await across) Tj ET
+0 g BT /F2 8.8 Tf 41.00 127.69 Td (the call graph and bypassing Windows-only APIs \(SendKeys, Cursor\) via rules/windows-bypass.json.) Tj ET
+0 g BT /F1 8.8 Tf 31.00 116.49 Td (*) Tj ET
+0 g BT /F2 8.8 Tf 41.00 116.49 Td (Stage 7 - Self-Healing Compile Gate & Backend API Porting \(CompileGate, LineDemotion & ApiProjectGenerator\): CompileGate runs) Tj ET
+0 g BT /F2 8.8 Tf 41.00 105.29 Td (tsc --noEmit \(or Angular ngc\). If any translated line produces a compiler error, LineDemotion maps the error line back to its) Tj ET
+0 g BT /F2 8.8 Tf 41.00 94.09 Td (StatementSpan, demotes only that statement to commented C# with // TODO, and re-verifies \(up to 3 rounds\). Server-bound classes) Tj ET
+0 g BT /F2 8.8 Tf 41.00 82.89 Td (\(matching rules/server-bound.json\) are ported into a .NET 10 Minimal API project \(dotnet-api\) verified by Roslyn CSharpGate,) Tj ET
+0 g BT /F2 8.8 Tf 41.00 71.69 Td (complete with inferred SQL/SQLite schemas \(SqlSchemaExtractor\).) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (WinForm-MigrationEngine | .NET 10 / Roslyn / IR v0.1.0 / ui-spec v0.3.0 | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 563.53 13.00 Td (9) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 23 0 R >>
+endobj
+25 0 obj
+<< /Length 7412 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 8: 8. Usage Guide of the Engine) Tj ET
+0 g BT /F3 7.5 Tf 541.03 823.89 Td (Page 10) Tj ET
+0 G 2 w
+28.00 807.89 m 567.28 807.89 l S
+0 g BT /F4 8.5 Tf 28.00 796.89 Td (CHAPTER 08) Tj ET
+0 g BT /F1 14 Tf 28.00 781.89 Td (8. USAGE GUIDE OF THE ENGINE) Tj ET
+0 G 1 w
+28.00 775.89 m 567.28 775.89 l S
+0 g BT /F1 10.5 Tf 28.00 759.89 Td (8.1 Building the Solution & Checking Loaded Engines) Tj ET
+0 G 0.7 w
+28.00 756.89 m 567.28 756.89 l S
+0.96 g 0 G 0.8 w 28.00 689.89 539.28 61.00 re B 0 g
+0 g BT /F3 7.8 Tf 34.00 740.89 Td (# Build all projects in WinFormsMigrator.sln) Tj ET
+0 g BT /F3 7.8 Tf 34.00 730.69 Td (dotnet build WinFormsMigrator.sln) Tj ET
+0 g BT /F3 7.8 Tf 34.00 720.49 Td () Tj ET
+0 g BT /F3 7.8 Tf 34.00 710.29 Td (# Verify that winforms, react-app, angular-app, and dotnet-api load from engines.json) Tj ET
+0 g BT /F3 7.8 Tf 34.00 700.09 Td (dotnet run --project src/Migrator.Cli -- engines) Tj ET
+0 g BT /F1 10.5 Tf 28.00 677.89 Td (8.2 End-to-End Migration Recipes) Tj ET
+0 G 0.7 w
+28.00 674.89 m 567.28 674.89 l S
+0 g BT /F1 9.3 Tf 28.00 662.89 Td (Recipe A: Full React Migration with Rule Translation & Compile Gate \(Recommended\)) Tj ET
+0.96 g 0 G 0.8 w 28.00 606.09 539.28 50.80 re B 0 g
+0 g BT /F3 7.8 Tf 34.00 646.89 Td (dotnet run --project src/Migrator.Cli -- migrate \\) Tj ET
+0 g BT /F3 7.8 Tf 34.00 636.69 Td (  --source "C:\\Path\\To\\LegacyWinFormsProject" \\) Tj ET
+0 g BT /F3 7.8 Tf 34.00 626.49 Td (  --out "C:\\Path\\To\\Output" \\) Tj ET
+0 g BT /F3 7.8 Tf 34.00 616.29 Td (  --target react-app --translate rules --compile-gate --depth all --units all) Tj ET
+0 g BT /F1 9.3 Tf 28.00 596.09 Td (Recipe B: Full-Stack Migration \(React App + .NET 10 Minimal API + Auto-Seeded SQLite Database\)) Tj ET
+0.96 g 0 G 0.8 w 28.00 539.29 539.28 50.80 re B 0 g
+0 g BT /F3 7.8 Tf 34.00 580.09 Td (dotnet run --project src/Migrator.Cli -- migrate \\) Tj ET
+0 g BT /F3 7.8 Tf 34.00 569.89 Td (  --source "C:\\Path\\To\\LegacyWinFormsProject" \\) Tj ET
+0 g BT /F3 7.8 Tf 34.00 559.69 Td (  --out "C:\\Path\\To\\Output" \\) Tj ET
+0 g BT /F3 7.8 Tf 34.00 549.49 Td (  --target react-app --translate rules --compile-gate --depth all --units all --api --db-provider oledb) Tj ET
+0 g BT /F1 9.3 Tf 28.00 529.29 Td (Recipe C: Classic WinForms Application Shell \(--appshell\) or Component Viewer \(--preview\)) Tj ET
+0.96 g 0 G 0.8 w 28.00 462.29 539.28 61.00 re B 0 g
+0 g BT /F3 7.8 Tf 34.00 513.29 Td (# Generate WinForms-style App Shell into <out>/react-appshell) Tj ET
+0 g BT /F3 7.8 Tf 34.00 503.09 Td (dotnet run --project src/Migrator.Cli -- migrate --source "C:\\Path\\To\\App" --out "C:\\Path\\To\\Out" --appshell) Tj ET
+0 g BT /F3 7.8 Tf 34.00 492.89 Td () Tj ET
+0 g BT /F3 7.8 Tf 34.00 482.69 Td (# Generate Component Viewer into <out>/react-viewer) Tj ET
+0 g BT /F3 7.8 Tf 34.00 472.49 Td (dotnet run --project src/Migrator.Cli -- migrate --source "C:\\Path\\To\\App" --out "C:\\Path\\To\\Out" --preview) Tj ET
+0 g BT /F1 9.3 Tf 28.00 452.29 Td (Recipe D: Running the Generated Frontend & Backend Applications) Tj ET
+0.96 g 0 G 0.8 w 28.00 364.89 539.28 81.40 re B 0 g
+0 g BT /F3 7.8 Tf 34.00 436.29 Td (# Start the generated React Vite dev server \(http://127.0.0.1:5173\)) Tj ET
+0 g BT /F3 7.8 Tf 34.00 426.09 Td (cd "C:\\Path\\To\\Output\\react-app") Tj ET
+0 g BT /F3 7.8 Tf 34.00 415.89 Td (npm install && npm run dev) Tj ET
+0 g BT /F3 7.8 Tf 34.00 405.69 Td () Tj ET
+0 g BT /F3 7.8 Tf 34.00 395.49 Td (# Start the generated .NET 10 Minimal API server \(Swagger UI at http://localhost:5080/swagger\)) Tj ET
+0 g BT /F3 7.8 Tf 34.00 385.29 Td (cd "C:\\Path\\To\\Output\\dotnet-api") Tj ET
+0 g BT /F3 7.8 Tf 34.00 375.09 Td (dotnet run) Tj ET
+0 g BT /F1 9.3 Tf 28.00 354.89 Td (Recipe E: Launching the Graphical Web Workbench \(tools/migrator-ui\)) Tj ET
+0.96 g 0 G 0.8 w 28.00 318.49 539.28 30.40 re B 0 g
+0 g BT /F3 7.8 Tf 34.00 338.89 Td (# Builds the Workbench UI, starts MigratorUi.Host on port 5280, and opens the browser) Tj ET
+0 g BT /F3 7.8 Tf 34.00 328.69 Td (pwsh tools/migrator-ui/start.ps1 -Port 5280) Tj ET
+0 G 2 w
+28.00 302.49 m 567.28 302.49 l S
+0 g BT /F4 8.5 Tf 28.00 291.49 Td (CHAPTER 09) Tj ET
+0 g BT /F1 14 Tf 28.00 276.49 Td (9. WHAT IS IR \(INTERMEDIATE REPRESENTATION\)?) Tj ET
+0 G 1 w
+28.00 270.49 m 567.28 270.49 l S
+0 g BT /F2 9 Tf 28.00 258.49 Td (The Intermediate Representation \(IR, Schema Version 0.1.0\) is the technology-neutral JSON contract written to <out>/ir/ that) Tj ET
+0 g BT /F2 9 Tf 28.00 246.69 Td (decouples source extraction from target code generation. It consists of a master project index \(project.ir.json\), two) Tj ET
+0 g BT /F2 9 Tf 28.00 234.89 Td (project-wide support files \(support.ir.json and resources.ir.json\), and six facet files inside each unit folder) Tj ET
+0 g BT /F2 9 Tf 28.00 223.09 Td (\(<out>/ir/<UnitName>/\).) Tj ET
+0.9 g 0 G 1 w 28.00 193.29 539.28 15.00 re B 0 g
+0 g BT /F1 7.8 Tf 32.00 197.79 Td (IR FILE PATH) Tj ET
+179.00 193.29 m 179.00 208.29 l S
+0 g BT /F1 7.8 Tf 183.00 197.79 Td (ROOT C# MODEL) Tj ET
+297.64 193.29 m 297.64 208.29 l S
+0 g BT /F1 7.8 Tf 301.64 197.79 Td (CONTENTS & ROLE IN GENERATION) Tj ET
+0 G 0.6 w 28.00 146.49 539.28 46.80 re S
+0 g BT /F4 7.8 Tf 32.00 183.49 Td (ir/project.ir.json) Tj ET
+179.00 146.49 m 179.00 193.29 l S
+0 g BT /F2 7.8 Tf 183.00 183.49 Td (ProjectIr) Tj ET
+297.64 146.49 m 297.64 193.29 l S
+0 g BT /F2 7.8 Tf 301.64 183.49 Td (Master index: SchemaVersion \("0.1.0"\), Source metadata \(Technology,) Tj ET
+0 g BT /F2 7.8 Tf 301.64 173.29 Td (FrameworkVersion, RootPath, StartupForm, AdditionalRoots\), Forms &) Tj ET
+0 g BT /F2 7.8 Tf 301.64 163.09 Td (UserControls inventory, Shared.ExternalAssemblies \(DLL contracts\),) Tj ET
+0 g BT /F2 7.8 Tf 301.64 152.89 Td (Shared.Unsupported list, and Failures.) Tj ET
+0 G 0.6 w 28.00 109.89 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 136.69 Td (ir/support.ir.json) Tj ET
+179.00 109.89 m 179.00 146.49 l S
+0 g BT /F2 7.8 Tf 183.00 136.69 Td (SupportIr) Tj ET
+297.64 109.89 m 297.64 146.49 l S
+0 g BT /F2 7.8 Tf 301.64 136.69 Td (Every non-form C# class, struct, and enum in the project and referenced) Tj ET
+0 g BT /F2 7.8 Tf 301.64 126.49 Td (class library roots, with fields, properties, constructors, and full C#) Tj ET
+0 g BT /F2 7.8 Tf 301.64 116.29 Td (method bodies.) Tj ET
+0 G 0.6 w 28.00 83.49 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 100.09 Td (ir/resources.ir.json) Tj ET
+179.00 83.49 m 179.00 109.89 l S
+0 g BT /F2 7.8 Tf 183.00 100.09 Td (ResourcesIr) Tj ET
+297.64 83.49 m 297.64 109.89 l S
+0 g BT /F2 7.8 Tf 301.64 100.09 Td (Project-wide .resx bitmaps and icons decoded into PNG data URIs for) Tj ET
+0 g BT /F2 7.8 Tf 301.64 89.89 Td (runtime image lookup.) Tj ET
+0 G 0.6 w 28.00 57.09 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 73.69 Td (ir/<Unit>/<Unit>.complete.ir.json) Tj ET
+179.00 57.09 m 179.00 83.49 l S
+0 g BT /F2 7.8 Tf 183.00 73.69 Td (PageIr) Tj ET
+297.64 57.09 m 297.64 83.49 l S
+0 g BT /F2 7.8 Tf 301.64 73.69 Td (Single source of truth for one Form or UserControl, combining Controls,) Tj ET
+0 g BT /F2 7.8 Tf 301.64 63.49 Td (CodeBehind, Workflows, Navigation, and Semantics.) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (WinForm-MigrationEngine | .NET 10 / Roslyn / IR v0.1.0 / ui-spec v0.3.0 | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 559.78 13.00 Td (10) Tj ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 25 0 R >>
+endobj
+27 0 obj
+<< /Length 3260 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 9: 9. What is IR \(Intermediate Representation\)?) Tj ET
+0 g BT /F3 7.5 Tf 541.03 823.89 Td (Page 11) Tj ET
+0.9 g 0 G 1 w 28.00 792.89 539.28 15.00 re B 0 g
+0 g BT /F1 7.8 Tf 32.00 797.39 Td (IR FILE PATH) Tj ET
+179.00 792.89 m 179.00 807.89 l S
+0 g BT /F1 7.8 Tf 183.00 797.39 Td (ROOT C# MODEL) Tj ET
+297.64 792.89 m 297.64 807.89 l S
+0 g BT /F1 7.8 Tf 301.64 797.39 Td (CONTENTS & ROLE IN GENERATION) Tj ET
+0 G 0.6 w 28.00 766.49 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 783.09 Td (ir/<Unit>/<Unit>.controls.ir.json) Tj ET
+179.00 766.49 m 179.00 792.89 l S
+0 g BT /F2 7.8 Tf 183.00 783.09 Td (ControlsIr) Tj ET
+297.64 766.49 m 297.64 792.89 l S
+0 g BT /F2 7.8 Tf 301.64 783.09 Td (Projection 1 \(Structural\): Recursive control tree containing only Id,) Tj ET
+0 g BT /F2 7.8 Tf 301.64 772.89 Td (ControlType, ResolvedType, LineNumber, and Children.) Tj ET
+0 G 0.6 w 28.00 729.89 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 756.69 Td (ir/<Unit>/<Unit>.properties.ir.json) Tj ET
+179.00 729.89 m 179.00 766.49 l S
+0 g BT /F2 7.8 Tf 183.00 756.69 Td (ControlPropertiesIr) Tj ET
+297.64 729.89 m 297.64 766.49 l S
+0 g BT /F2 7.8 Tf 301.64 756.69 Td (Projection 2 \(Visual/Behavioral Props\): Non-layout designer properties) Tj ET
+0 g BT /F2 7.8 Tf 301.64 746.49 Td (per control path \(Text, Enabled, Visible, ReadOnly, MaxLength,) Tj ET
+0 g BT /F2 7.8 Tf 301.64 736.29 Td (HeaderText, DataPropertyName, _iconDataUri\).) Tj ET
+0 G 0.6 w 28.00 703.49 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 720.09 Td (ir/<Unit>/<Unit>.layout.ir.json) Tj ET
+179.00 703.49 m 179.00 729.89 l S
+0 g BT /F2 7.8 Tf 183.00 720.09 Td (LayoutFacts) Tj ET
+297.64 703.49 m 297.64 729.89 l S
+0 g BT /F2 7.8 Tf 301.64 720.09 Td (Projection 3 \(Geometry\): Per-control ControlLayout facts \(Location,) Tj ET
+0 g BT /F2 7.8 Tf 301.64 709.89 Td (Size, Dock, Anchor, TabIndex, AutoSize, Padding, Margin, ParentSlot\).) Tj ET
+0 G 0.6 w 28.00 666.89 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 693.69 Td (ir/<Unit>/<Unit>.code-behind.ir.json) Tj ET
+179.00 666.89 m 179.00 703.49 l S
+0 g BT /F2 7.8 Tf 183.00 693.69 Td (CodeBehindIr) Tj ET
+297.64 666.89 m 297.64 703.49 l S
+0 g BT /F2 7.8 Tf 301.64 693.69 Td (Projection 4 \(Logic\): Class Members \(fields, properties, constructors,) Tj ET
+0 g BT /F2 7.8 Tf 301.64 683.49 Td (helper methods\) and wired EventHandlers with C# bodies and CallsMethods) Tj ET
+0 g BT /F2 7.8 Tf 301.64 673.29 Td (edges.) Tj ET
+0 G 0.6 w 28.00 630.29 539.28 36.60 re S
+0 g BT /F4 7.8 Tf 32.00 657.09 Td (ir/<Unit>/<Unit>.navigation.ir.json) Tj ET
+179.00 630.29 m 179.00 666.89 l S
+0 g BT /F2 7.8 Tf 183.00 657.09 Td (NavigationIr) Tj ET
+297.64 630.29 m 297.64 666.89 l S
+0 g BT /F2 7.8 Tf 301.64 657.09 Td (Projection 5 \(Navigation Graph\): Outgoing transitions \(ShowDialog,) Tj ET
+0 g BT /F2 7.8 Tf 301.64 646.89 Td (Show, Close, MessageBox\) with TriggerControl, TargetPage, and) Tj ET
+0 g BT /F2 7.8 Tf 301.64 636.69 Td (constructor argCount metadata.) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (WinForm-MigrationEngine | .NET 10 / Roslyn / IR v0.1.0 / ui-spec v0.3.0 | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 559.78 13.00 Td (11) Tj ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 27 0 R >>
+endobj
+29 0 obj
+<< /Length 14526 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 10: 10. What is App Shell & Command-Line Parameters Reference) Tj ET
+0 g BT /F3 7.5 Tf 541.03 823.89 Td (Page 12) Tj ET
+0 G 2 w
+28.00 807.89 m 567.28 807.89 l S
+0 g BT /F4 8.5 Tf 28.00 796.89 Td (CHAPTER 10) Tj ET
+0 g BT /F1 14 Tf 28.00 781.89 Td (10. WHAT IS APP SHELL & COMMAND-LINE PARAMETERS REFERENCE) Tj ET
+0 G 1 w
+28.00 775.89 m 567.28 775.89 l S
+0 g BT /F1 10.5 Tf 28.00 759.89 Td (10.1 App Shell \(--appshell\) vs. Component Viewer \(--preview\) vs. Standard App) Tj ET
+0 G 0.7 w
+28.00 756.89 m 567.28 756.89 l S
+0 g BT /F2 9 Tf 28.00 746.89 Td (When generating a React or Angular frontend, the engine offers three shell architectures depending on whether you are) Tj ET
+0 g BT /F2 9 Tf 28.00 735.09 Td (performing visual UI sign-off or running the full interactive application:) Tj ET
+0.9 g 0 G 1 w 28.00 705.29 539.28 15.00 re B 0 g
+0 g BT /F1 7.8 Tf 32.00 709.79 Td (ASPECT) Tj ET
+125.07 705.29 m 125.07 720.29 l S
+0 g BT /F1 7.8 Tf 129.07 709.79 Td (STANDARD APP \(DEFAULT\)) Tj ET
+276.07 705.29 m 276.07 720.29 l S
+0 g BT /F1 7.8 Tf 280.07 709.79 Td (COMPONENT VIEWER \(--PREVIEW\)) Tj ET
+421.67 705.29 m 421.67 720.29 l S
+0 g BT /F1 7.8 Tf 425.67 709.79 Td (WINFORMS APP SHELL \(--APPSHELL\)) Tj ET
+0 G 0.6 w 28.00 678.89 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 695.49 Td (Output Folder) Tj ET
+125.07 678.89 m 125.07 705.29 l S
+0 g BT /F2 7.8 Tf 129.07 695.49 Td (<out>/react-app \(or angular-app\)) Tj ET
+276.07 678.89 m 276.07 705.29 l S
+0 g BT /F2 7.8 Tf 280.07 695.49 Td (<out>/react-viewer \(or) Tj ET
+0 g BT /F2 7.8 Tf 280.07 685.29 Td (angular-viewer\)) Tj ET
+421.67 678.89 m 421.67 705.29 l S
+0 g BT /F2 7.8 Tf 425.67 695.49 Td (<out>/react-appshell \(or) Tj ET
+0 g BT /F2 7.8 Tf 425.67 685.29 Td (angular-appshell\)) Tj ET
+0 G 0.6 w 28.00 652.49 539.28 26.40 re S
+0 g BT /F4 7.8 Tf 32.00 669.09 Td (Units Included) Tj ET
+125.07 652.49 m 125.07 678.89 l S
+0 g BT /F2 7.8 Tf 129.07 669.09 Td (Startup form + reachable forms up to) Tj ET
+0 g BT /F2 7.8 Tf 129.07 658.89 Td (--depth \(or all with --units all\).) Tj ET
+276.07 652.49 m 276.07 678.89 l S
+0 g BT /F2 7.8 Tf 280.07 669.09 Td (Every Form & UserControl in the) Tj ET
+0 g BT /F2 7.8 Tf 280.07 658.89 Td (project \(forces AllUnits = true\).) Tj ET
+421.67 652.49 m 421.67 678.89 l S
+0 g BT /F2 7.8 Tf 425.67 669.09 Td (Every Form & UserControl in the) Tj ET
+0 g BT /F2 7.8 Tf 425.67 658.89 Td (project \(forces AllUnits = true\).) Tj ET
+0 G 0.6 w 28.00 595.49 539.28 57.00 re S
+0 g BT /F4 7.8 Tf 32.00 642.69 Td (Shell UI &) Tj ET
+0 g BT /F4 7.8 Tf 32.00 632.49 Td (Navigation) Tj ET
+125.07 595.49 m 125.07 652.49 l S
+0 g BT /F2 7.8 Tf 129.07 642.69 Td (Renders StartupForm at /; links to all) Tj ET
+0 g BT /F2 7.8 Tf 129.07 632.49 Td (pages at /pages, /modules, and) Tj ET
+0 g BT /F2 7.8 Tf 129.07 622.29 Td (/reports; opens ShowDialog\(\) targets as) Tj ET
+0 g BT /F2 7.8 Tf 129.07 612.09 Td (modal popups.) Tj ET
+276.07 595.49 m 276.07 652.49 l S
+0 g BT /F2 7.8 Tf 280.07 642.69 Td (Developer workbench sidebar with) Tj ET
+0 g BT /F2 7.8 Tf 280.07 632.49 Td (search filter, light/grey/dark canvas) Tj ET
+0 g BT /F2 7.8 Tf 280.07 622.29 Td (toggle, design-size frame toggle, and) Tj ET
+0 g BT /F2 7.8 Tf 280.07 612.09 Td (arrow-key stepping.) Tj ET
+421.67 595.49 m 421.67 652.49 l S
+0 g BT /F2 7.8 Tf 425.67 642.69 Td (Classic Windows Forms host window) Tj ET
+0 g BT /F2 7.8 Tf 425.67 632.49 Td (with blue title bar, resizable left) Tj ET
+0 g BT /F2 7.8 Tf 425.67 622.29 Td (tree navigation pane, draggable) Tj ET
+0 g BT /F2 7.8 Tf 425.67 612.09 Td (splitter, child form title bar, and) Tj ET
+0 g BT /F2 7.8 Tf 425.67 601.89 Td (status bar.) Tj ET
+0 G 0.6 w 28.00 548.69 539.28 46.80 re S
+0 g BT /F4 7.8 Tf 32.00 585.69 Td (Event & Handler) Tj ET
+0 g BT /F4 7.8 Tf 32.00 575.49 Td (Wiring) Tj ET
+125.07 548.69 m 125.07 595.49 l S
+0 g BT /F2 7.8 Tf 129.07 585.69 Td (Full .code.tsx state model) Tj ET
+0 g BT /F2 7.8 Tf 129.07 575.49 Td (\(useWfModel\), modal dialogs) Tj ET
+0 g BT /F2 7.8 Tf 129.07 565.29 Td (\(useWfDialog\), and translated C#) Tj ET
+0 g BT /F2 7.8 Tf 129.07 555.09 Td (methods.) Tj ET
+276.07 548.69 m 276.07 595.49 l S
+0 g BT /F2 7.8 Tf 280.07 585.69 Td (Visual-only pages \(no handler) Tj ET
+0 g BT /F2 7.8 Tf 280.07 575.49 Td (execution\) so every form renders) Tj ET
+0 g BT /F2 7.8 Tf 280.07 565.29 Td (cleanly in isolation.) Tj ET
+421.67 548.69 m 421.67 595.49 l S
+0 g BT /F2 7.8 Tf 425.67 585.69 Td (Visual-only pages framed inside a) Tj ET
+0 g BT /F2 7.8 Tf 425.67 575.49 Td (classic WinForms desktop window for) Tj ET
+0 g BT /F2 7.8 Tf 425.67 565.29 Td (stakeholder UAT review.) Tj ET
+0 g BT /F1 10.5 Tf 28.00 536.69 Td (10.2 Complete Command-Line Parameters Reference Table) Tj ET
+0 G 0.7 w
+28.00 533.69 m 567.28 533.69 l S
+0.9 g 0 G 1 w 28.00 508.69 539.28 15.00 re B 0 g
+0 g BT /F1 7.3 Tf 32.00 513.19 Td (PARAMETER / FLAG) Tj ET
+157.43 508.69 m 157.43 523.69 l S
+0 g BT /F1 7.3 Tf 161.43 513.19 Td (COMMANDS) Tj ET
+232.93 508.69 m 232.93 523.69 l S
+0 g BT /F1 7.3 Tf 236.93 513.19 Td (DEFAULT / ALLOWED VALUES) Tj ET
+340.78 508.69 m 340.78 523.69 l S
+0 g BT /F1 7.3 Tf 344.78 513.19 Td (DESCRIPTION & BEHAVIOR) Tj ET
+0 G 0.6 w 28.00 483.29 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 499.39 Td (--source <dir>) Tj ET
+157.43 483.29 m 157.43 508.69 l S
+0 g BT /F2 7.3 Tf 161.43 499.39 Td (ir, migrate,) Tj ET
+0 g BT /F2 7.3 Tf 161.43 489.69 Td (backend) Tj ET
+232.93 483.29 m 232.93 508.69 l S
+0 g BT /F2 7.3 Tf 236.93 499.39 Td (Path \(Required; repeatable) Tj ET
+0 g BT /F2 7.3 Tf 236.93 489.69 Td (for backend\)) Tj ET
+340.78 483.29 m 340.78 508.69 l S
+0 g BT /F2 7.3 Tf 344.78 499.39 Td (Path to the legacy WinForms project directory \(or backend class) Tj ET
+0 g BT /F2 7.3 Tf 344.78 489.69 Td (library directory\).) Tj ET
+0 G 0.6 w 28.00 457.89 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 473.99 Td (--out <dir>) Tj ET
+157.43 457.89 m 157.43 483.29 l S
+0 g BT /F2 7.3 Tf 161.43 473.99 Td (ir, migrate,) Tj ET
+0 g BT /F2 7.3 Tf 161.43 464.29 Td (contract, backend) Tj ET
+232.93 457.89 m 232.93 483.29 l S
+0 g BT /F2 7.3 Tf 236.93 473.99 Td (Path \(Required\)) Tj ET
+340.78 457.89 m 340.78 483.29 l S
+0 g BT /F2 7.3 Tf 344.78 473.99 Td (Output root folder where ir/, react-app/, angular-app/,) Tj ET
+0 g BT /F2 7.3 Tf 344.78 464.29 Td (dotnet-api/, or reports are written.) Tj ET
+0 G 0.6 w 28.00 432.49 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 448.59 Td (--target <id>) Tj ET
+157.43 432.49 m 157.43 457.89 l S
+0 g BT /F2 7.3 Tf 161.43 448.59 Td (migrate) Tj ET
+232.93 432.49 m 232.93 457.89 l S
+0 g BT /F2 7.3 Tf 236.93 448.59 Td (react-app \(default\) |) Tj ET
+0 g BT /F2 7.3 Tf 236.93 438.89 Td (angular-app | dotnet-api) Tj ET
+340.78 432.49 m 340.78 457.89 l S
+0 g BT /F2 7.3 Tf 344.78 448.59 Td (Selects the target generator plugin from engines.json.) Tj ET
+0 G 0.6 w 28.00 407.09 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 423.19 Td (--entry <form>) Tj ET
+157.43 407.09 m 157.43 432.49 l S
+0 g BT /F2 7.3 Tf 161.43 423.19 Td (migrate) Tj ET
+232.93 407.09 m 232.93 432.49 l S
+0 g BT /F2 7.3 Tf 236.93 423.19 Td (Auto-detected from Program.cs) Tj ET
+340.78 407.09 m 340.78 432.49 l S
+0 g BT /F2 7.3 Tf 344.78 423.19 Td (Overrides the startup form \(Hop 0\) rendered at / and used as) Tj ET
+0 g BT /F2 7.3 Tf 344.78 413.49 Td (the BFS root.) Tj ET
+0 G 0.6 w 28.00 381.69 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 397.79 Td (--depth <n|all>) Tj ET
+157.43 381.69 m 157.43 407.09 l S
+0 g BT /F2 7.3 Tf 161.43 397.79 Td (migrate) Tj ET
+232.93 381.69 m 232.93 407.09 l S
+0 g BT /F2 7.3 Tf 236.93 397.79 Td (1 \(default\) | integer n | all) Tj ET
+340.78 381.69 m 340.78 407.09 l S
+0 g BT /F2 7.3 Tf 344.78 397.79 Td (Number of ShowDialog\(\)/Show\(\) navigation hops from the entry) Tj ET
+0 g BT /F2 7.3 Tf 344.78 388.09 Td (form to generate.) Tj ET
+0 G 0.6 w 28.00 356.29 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 372.39 Td (--units all) Tj ET
+157.43 356.29 m 157.43 381.69 l S
+0 g BT /F2 7.3 Tf 161.43 372.39 Td (migrate) Tj ET
+232.93 356.29 m 232.93 381.69 l S
+0 g BT /F2 7.3 Tf 236.93 372.39 Td (all \(optional\)) Tj ET
+340.78 356.29 m 340.78 381.69 l S
+0 g BT /F2 7.3 Tf 344.78 372.39 Td (Generates all Forms and UserControls in the project, including) Tj ET
+0 g BT /F2 7.3 Tf 344.78 362.69 Td (unreachable dynamic forms \(Hop 99\).) Tj ET
+0 G 0.6 w 28.00 330.89 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 346.99 Td (--translate <mode>) Tj ET
+157.43 330.89 m 157.43 356.29 l S
+0 g BT /F2 7.3 Tf 161.43 346.99 Td (migrate) Tj ET
+232.93 330.89 m 232.93 356.29 l S
+0 g BT /F2 7.3 Tf 236.93 346.99 Td (none \(default\) | rules | llm) Tj ET
+340.78 330.89 m 340.78 356.29 l S
+0 g BT /F2 7.3 Tf 344.78 346.99 Td (Controls C# method translation. rules runs deterministic Roslyn) Tj ET
+0 g BT /F2 7.3 Tf 344.78 337.29 Td (C#-to-TypeScript translation.) Tj ET
+0 G 0.6 w 28.00 305.49 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 321.59 Td (--compile-gate) Tj ET
+157.43 305.49 m 157.43 330.89 l S
+0 g BT /F2 7.3 Tf 161.43 321.59 Td (migrate) Tj ET
+232.93 305.49 m 232.93 330.89 l S
+0 g BT /F2 7.3 Tf 236.93 321.59 Td (Boolean flag) Tj ET
+340.78 305.49 m 340.78 330.89 l S
+0 g BT /F2 7.3 Tf 344.78 321.59 Td (Runs tsc --noEmit \(or ngc\) and demotes failing translated lines) Tj ET
+0 g BT /F2 7.3 Tf 344.78 311.89 Td (back to commented C# via LineDemotion.) Tj ET
+0 G 0.6 w 28.00 280.09 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 296.19 Td (--no-compile-gate) Tj ET
+157.43 280.09 m 157.43 305.49 l S
+0 g BT /F2 7.3 Tf 161.43 296.19 Td (migrate) Tj ET
+232.93 280.09 m 232.93 305.49 l S
+0 g BT /F2 7.3 Tf 236.93 296.19 Td (Boolean flag) Tj ET
+340.78 280.09 m 340.78 305.49 l S
+0 g BT /F2 7.3 Tf 344.78 296.19 Td (Explicitly skips the TypeScript/Angular compile gate even if) Tj ET
+0 g BT /F2 7.3 Tf 344.78 286.49 Td (node_modules is installed.) Tj ET
+0 G 0.6 w 28.00 254.69 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 270.79 Td (--appshell) Tj ET
+157.43 254.69 m 157.43 280.09 l S
+0 g BT /F2 7.3 Tf 161.43 270.79 Td (migrate) Tj ET
+232.93 254.69 m 232.93 280.09 l S
+0 g BT /F2 7.3 Tf 236.93 270.79 Td (Boolean flag) Tj ET
+340.78 254.69 m 340.78 280.09 l S
+0 g BT /F2 7.3 Tf 344.78 270.79 Td (Wraps all generated units in the WinForms-styled desktop) Tj ET
+0 g BT /F2 7.3 Tf 344.78 261.09 Td (Application Shell \(<target>-appshell\).) Tj ET
+0 G 0.6 w 28.00 229.29 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 245.39 Td (--preview) Tj ET
+157.43 229.29 m 157.43 254.69 l S
+0 g BT /F2 7.3 Tf 161.43 245.39 Td (migrate) Tj ET
+232.93 229.29 m 232.93 254.69 l S
+0 g BT /F2 7.3 Tf 236.93 245.39 Td (Boolean flag) Tj ET
+340.78 229.29 m 340.78 254.69 l S
+0 g BT /F2 7.3 Tf 344.78 245.39 Td (Wraps all generated units in the Component Viewer shell) Tj ET
+0 g BT /F2 7.3 Tf 344.78 235.69 Td (\(<target>-viewer\).) Tj ET
+0 G 0.6 w 28.00 203.89 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 219.99 Td (--catalog) Tj ET
+157.43 203.89 m 157.43 229.29 l S
+0 g BT /F2 7.3 Tf 161.43 219.99 Td (migrate) Tj ET
+232.93 203.89 m 232.93 229.29 l S
+0 g BT /F2 7.3 Tf 236.93 219.99 Td (Boolean flag) Tj ET
+340.78 203.89 m 340.78 229.29 l S
+0 g BT /F2 7.3 Tf 344.78 219.99 Td (Generates unreferenced units and creates the /modules archetype) Tj ET
+0 g BT /F2 7.3 Tf 344.78 210.29 Td (catalog page \(Modules.tsx\).) Tj ET
+0 G 0.6 w 28.00 178.49 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 194.59 Td (--api) Tj ET
+157.43 178.49 m 157.43 203.89 l S
+0 g BT /F2 7.3 Tf 161.43 194.59 Td (migrate) Tj ET
+232.93 178.49 m 232.93 203.89 l S
+0 g BT /F2 7.3 Tf 236.93 194.59 Td (Boolean flag) Tj ET
+340.78 178.49 m 340.78 203.89 l S
+0 g BT /F2 7.3 Tf 344.78 194.59 Td (Generates the companion dotnet-api backend for server-bound) Tj ET
+0 g BT /F2 7.3 Tf 344.78 184.89 Td (classes alongside the web app.) Tj ET
+0 G 0.6 w 28.00 153.09 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 169.19 Td (--db-provider <p>) Tj ET
+157.43 153.09 m 157.43 178.49 l S
+0 g BT /F2 7.3 Tf 161.43 169.19 Td (migrate) Tj ET
+232.93 153.09 m 232.93 178.49 l S
+0 g BT /F2 7.3 Tf 236.93 169.19 Td (sqlclient | oledb) Tj ET
+0 g BT /F2 7.3 Tf 236.93 159.49 Td (\(auto-detected\)) Tj ET
+340.78 153.09 m 340.78 178.49 l S
+0 g BT /F2 7.3 Tf 344.78 169.19 Td (Sets the production ADO.NET provider for dotnet-api \(SQLite) Tj ET
+0 g BT /F2 7.3 Tf 344.78 159.49 Td (dev.db is always included for local dev\).) Tj ET
+0 G 0.6 w 28.00 127.69 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 143.79 Td (--archetypes <path>) Tj ET
+157.43 127.69 m 157.43 153.09 l S
+0 g BT /F2 7.3 Tf 161.43 143.79 Td (migrate) Tj ET
+232.93 127.69 m 232.93 153.09 l S
+0 g BT /F2 7.3 Tf 236.93 143.79 Td (rules/control-archetypes.json) Tj ET
+340.78 127.69 m 340.78 153.09 l S
+0 g BT /F2 7.3 Tf 344.78 143.79 Td (Path to custom JSON rules classifying units into Form, Grid,) Tj ET
+0 g BT /F2 7.3 Tf 344.78 134.09 Td (Tree, List, Menu, or Toolbar archetypes.) Tj ET
+0 G 0.6 w 28.00 102.29 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 118.39 Td (--contract <json>) Tj ET
+157.43 102.29 m 157.43 127.69 l S
+0 g BT /F2 7.3 Tf 161.43 118.39 Td (migrate) Tj ET
+232.93 102.29 m 232.93 127.69 l S
+0 g BT /F2 7.3 Tf 236.93 118.39 Td (Path \(repeatable\)) Tj ET
+340.78 102.29 m 340.78 127.69 l S
+0 g BT /F2 7.3 Tf 344.78 118.39 Td (External assembly contract.json files to emit as TypeScript) Tj ET
+0 g BT /F2 7.3 Tf 344.78 108.69 Td (interfaces and mock services in src/contracts/.) Tj ET
+0 G 0.6 w 28.00 76.89 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 92.99 Td (--contract-scope <s>) Tj ET
+157.43 76.89 m 157.43 102.29 l S
+0 g BT /F2 7.3 Tf 161.43 92.99 Td (migrate) Tj ET
+232.93 76.89 m 232.93 102.29 l S
+0 g BT /F2 7.3 Tf 236.93 92.99 Td (used \(default\) | all) Tj ET
+340.78 76.89 m 340.78 102.29 l S
+0 g BT /F2 7.3 Tf 344.78 92.99 Td (Emits TypeScript types only for referenced contract types) Tj ET
+0 g BT /F2 7.3 Tf 344.78 83.29 Td (\(used\) or every type in the DLL \(all\).) Tj ET
+0 G 0.6 w 28.00 51.49 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 67.59 Td (--images <dir>) Tj ET
+157.43 51.49 m 157.43 76.89 l S
+0 g BT /F2 7.3 Tf 161.43 67.59 Td (migrate) Tj ET
+232.93 51.49 m 232.93 76.89 l S
+0 g BT /F2 7.3 Tf 236.93 67.59 Td (Path \(optional\)) Tj ET
+340.78 51.49 m 340.78 76.89 l S
+0 g BT /F2 7.3 Tf 344.78 67.59 Td (Copies runtime image files referenced by filename in) Tj ET
+0 g BT /F2 7.3 Tf 344.78 57.89 Td (code-behind into public/images/.) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (WinForm-MigrationEngine | .NET 10 / Roslyn / IR v0.1.0 / ui-spec v0.3.0 | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 559.78 13.00 Td (12) Tj ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 29 0 R >>
+endobj
+31 0 obj
+<< /Length 3612 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 10: 10. What is App Shell & Command-Line Parameters Reference) Tj ET
+0 g BT /F3 7.5 Tf 541.03 823.89 Td (Page 13) Tj ET
+0.9 g 0 G 1 w 28.00 792.89 539.28 15.00 re B 0 g
+0 g BT /F1 7.3 Tf 32.00 797.39 Td (PARAMETER / FLAG) Tj ET
+157.43 792.89 m 157.43 807.89 l S
+0 g BT /F1 7.3 Tf 161.43 797.39 Td (COMMANDS) Tj ET
+232.93 792.89 m 232.93 807.89 l S
+0 g BT /F1 7.3 Tf 236.93 797.39 Td (DEFAULT / ALLOWED VALUES) Tj ET
+340.78 792.89 m 340.78 807.89 l S
+0 g BT /F1 7.3 Tf 344.78 797.39 Td (DESCRIPTION & BEHAVIOR) Tj ET
+0 G 0.6 w 28.00 767.49 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 783.59 Td (--no-external-projects) Tj ET
+157.43 767.49 m 157.43 792.89 l S
+0 g BT /F2 7.3 Tf 161.43 783.59 Td (ir, migrate) Tj ET
+232.93 767.49 m 232.93 792.89 l S
+0 g BT /F2 7.3 Tf 236.93 783.59 Td (Boolean flag) Tj ET
+340.78 767.49 m 340.78 792.89 l S
+0 g BT /F2 7.3 Tf 344.78 783.59 Td (Do not follow <ProjectReference> links outside the --source) Tj ET
+0 g BT /F2 7.3 Tf 344.78 773.89 Td (directory.) Tj ET
+0 G 0.6 w 28.00 751.79 539.28 15.70 re S
+0 g BT /F4 7.3 Tf 32.00 758.19 Td (--engine <id>) Tj ET
+157.43 751.79 m 157.43 767.49 l S
+0 g BT /F2 7.3 Tf 161.43 758.19 Td (ir) Tj ET
+232.93 751.79 m 232.93 767.49 l S
+0 g BT /F2 7.3 Tf 236.93 758.19 Td (winforms \(default\)) Tj ET
+340.78 751.79 m 340.78 767.49 l S
+0 g BT /F2 7.3 Tf 344.78 758.19 Td (Selects the source engine ID to run during migrator ir.) Tj ET
+0 G 0.6 w 28.00 726.39 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 742.49 Td (--assembly <dll>) Tj ET
+157.43 726.39 m 157.43 751.79 l S
+0 g BT /F2 7.3 Tf 161.43 742.49 Td (contract) Tj ET
+232.93 726.39 m 232.93 751.79 l S
+0 g BT /F2 7.3 Tf 236.93 742.49 Td (Path to .dll \(Required\)) Tj ET
+340.78 726.39 m 340.78 751.79 l S
+0 g BT /F2 7.3 Tf 344.78 742.49 Td (Path to the compiled .NET assembly inspected by) Tj ET
+0 g BT /F2 7.3 Tf 344.78 732.79 Td (MetadataContractReader.) Tj ET
+0 G 0.6 w 28.00 700.99 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 717.09 Td (--wsdl <dir>) Tj ET
+157.43 700.99 m 157.43 726.39 l S
+0 g BT /F2 7.3 Tf 161.43 717.09 Td (backend) Tj ET
+232.93 700.99 m 232.93 726.39 l S
+0 g BT /F2 7.3 Tf 236.93 717.09 Td (Path \(repeatable\)) Tj ET
+340.78 700.99 m 340.78 726.39 l S
+0 g BT /F2 7.3 Tf 344.78 717.09 Td (Directories scanned for .wsdl / .xsd files during migrator) Tj ET
+0 g BT /F2 7.3 Tf 344.78 707.39 Td (backend.) Tj ET
+0 G 0.6 w 28.00 675.59 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 691.69 Td (--rules <path>) Tj ET
+157.43 675.59 m 157.43 700.99 l S
+0 g BT /F2 7.3 Tf 161.43 691.69 Td (backend) Tj ET
+232.93 675.59 m 232.93 700.99 l S
+0 g BT /F2 7.3 Tf 236.93 691.69 Td (rules/backend-patterns.json) Tj ET
+340.78 675.59 m 340.78 700.99 l S
+0 g BT /F2 7.3 Tf 344.78 691.69 Td (Overrides the backend pattern rules JSON file for migrator) Tj ET
+0 g BT /F2 7.3 Tf 344.78 681.99 Td (backend.) Tj ET
+0 G 0.6 w 28.00 650.19 539.28 25.40 re S
+0 g BT /F4 7.3 Tf 32.00 666.29 Td (--config <path>) Tj ET
+157.43 650.19 m 157.43 675.59 l S
+0 g BT /F2 7.3 Tf 161.43 666.29 Td (engines, ir,) Tj ET
+0 g BT /F2 7.3 Tf 161.43 656.59 Td (migrate) Tj ET
+232.93 650.19 m 232.93 675.59 l S
+0 g BT /F2 7.3 Tf 236.93 666.29 Td (Auto-discovered engines.json) Tj ET
+340.78 650.19 m 340.78 675.59 l S
+0 g BT /F2 7.3 Tf 344.78 666.29 Td (Explicit path to engines.json plugin configuration file.) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (WinForm-MigrationEngine | .NET 10 / Roslyn / IR v0.1.0 / ui-spec v0.3.0 | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 559.78 13.00 Td (13) Tj ET
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 31 0 R >>
+endobj
+xref
+0 33
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000200 00000 n 
+0000000298 00000 n 
+0000000397 00000 n 
+0000000492 00000 n 
+0000000592 00000 n 
+0000006845 00000 n 
+0000007007 00000 n 
+0000019348 00000 n 
+0000019511 00000 n 
+0000028882 00000 n 
+0000029046 00000 n 
+0000037113 00000 n 
+0000037277 00000 n 
+0000048812 00000 n 
+0000048976 00000 n 
+0000060887 00000 n 
+0000061051 00000 n 
+0000074292 00000 n 
+0000074456 00000 n 
+0000075809 00000 n 
+0000075973 00000 n 
+0000086166 00000 n 
+0000086330 00000 n 
+0000093795 00000 n 
+0000093959 00000 n 
+0000097272 00000 n 
+0000097436 00000 n 
+0000112016 00000 n 
+0000112180 00000 n 
+0000115845 00000 n 
+trailer
+<< /Size 33 /Root 1 0 R >>
+startxref
+116009
+%%EOF

@@ -1,0 +1,2922 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R 40 0 R 42 0 R 44 0 R 46 0 R 48 0 R 50 0 R 52 0 R] /Count 23 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Length 6720 >>
+stream
+0 G 2 w 28.00 38.00 539.28 775.89 re S
+0 G 0.7 w 31.00 41.00 533.28 769.89 re S
+0 g BT /F4 8.5 Tf 78.34 785.89 Td (UI COMPONENT LIBRARY REFERENCE MANUAL  |  BLACK & WHITE PRINT EDITION \(NARROW MARGINS\)) Tj ET
+46.00 777.89 m 549.28 777.89 l S
+0 g BT /F1 20 Tf 92.44 751.89 Td (WINFORMS MIGRATION UI LIBRARY \(@WFM/*\)) Tj ET
+0 g BT /F2 10.8 Tf 83.80 734.89 Td (Comprehensive Developer Guide & API Reference for React, Angular, and JavaScript / HTML5) Tj ET
+0.95 g 0 G 0.9 w 46.00 646.89 503.28 76.00 re B 0 g
+0 g BT /F1 9.2 Tf 54.00 706.89 Td (EXECUTIVE OVERVIEW) Tj ET
+54.00 703.89 m 541.28 703.89 l S
+0 g BT /F2 8.4 Tf 54.00 692.89 Td (The @wfm/* UI Library ecosystem is the framework-neutral component and runtime layer of WinForm-MigrationEngine. Governed) Tj ET
+0 g BT /F2 8.4 Tf 54.00 682.49 Td (by a declarative specification \(@wfm/ui-spec v0.4.0\), it provides 35 WinForms-equivalent visual controls, modal dialog) Tj ET
+0 g BT /F2 8.4 Tf 54.00 672.09 Td (services, a microtask-batched ES6 Proxy state model \(useWfModel\), imperative collection helpers \(@wfm/ui-core\), an HTML5) Tj ET
+0 g BT /F2 8.4 Tf 54.00 661.69 Td (report engine, and an in-memory ADO.NET layer \(@wf-controls/data\) across React 18, Angular Standalone, and Vanilla) Tj ET
+0 g BT /F2 8.4 Tf 54.00 651.29 Td (JavaScript/HTML5.) Tj ET
+0 g BT /F1 10.2 Tf 46.00 632.89 Td (COMPLETE BOOK CONTENTS \(9 CHAPTERS\)) Tj ET
+46.00 628.89 m 549.28 628.89 l S
+0 g BT /F4 8.2 Tf 50.00 616.89 Td (Chapter 01) Tj ET
+0 g BT /F1 8.6 Tf 110.00 616.89 Td (1. UI Library Architecture: React, Angular & JavaScript/HTML) Tj ET
+0 g BT /F2 7.9 Tf 110.00 606.39 Td (   Layered design of @wfm/ui-spec, @wfm/ui-core, @wfm/ui-react, @wfm/ui-angular & @wf-controls/data) Tj ET
+0 g BT /F4 8.2 Tf 50.00 593.39 Td (Chapter 02) Tj ET
+0 g BT /F1 8.6 Tf 110.00 593.39 Td (2. Controls Included & Complete Mapping to WinForms Controls) Tj ET
+0 g BT /F2 7.9 Tf 110.00 582.89 Td (   All 35 components, WinForms 1.1-4.8 source types, and fallbacks.json regex rules) Tj ET
+0 g BT /F4 8.2 Tf 50.00 569.89 Td (Chapter 03) Tj ET
+0 g BT /F1 8.6 Tf 110.00 569.89 Td (3. Complete Properties Reference of All Controls) Tj ET
+0 g BT /F2 7.9 Tf 110.00 559.39 Td (   Every property, type, WinForms source property \(from\), and value transform) Tj ET
+0 g BT /F4 8.2 Tf 50.00 546.39 Td (Chapter 04) Tj ET
+0 g BT /F1 8.6 Tf 110.00 546.39 Td (4. Methods, State Helpers & Runtime APIs of Controls) Tj ET
+0 g BT /F2 7.9 Tf 110.00 535.89 Td (   useWfModel, WfDialogService, Grid/Tree/List/ImageList/Mask/Report & ADO.NET methods) Tj ET
+0 g BT /F4 8.2 Tf 50.00 522.89 Td (Chapter 05) Tj ET
+0 g BT /F1 8.6 Tf 110.00 522.89 Td (5. Complete Events Reference Across React, Angular & DOM) Tj ET
+0 g BT /F2 7.9 Tf 110.00 512.39 Td (   Canonical event names, WinForms event origins, React callbacks & Angular outputs) Tj ET
+0 g BT /F4 8.2 Tf 50.00 499.39 Td (Chapter 06) Tj ET
+0 g BT /F1 8.6 Tf 110.00 499.39 Td (6. Installation, Project Setup & Adding References) Tj ET
+0 g BT /F2 7.9 Tf 110.00 488.89 Td (   Step-by-step setup for React + Vite, Angular Standalone, and Vanilla JS / HTML) Tj ET
+0 g BT /F4 8.2 Tf 50.00 475.89 Td (Chapter 07) Tj ET
+0 g BT /F1 8.6 Tf 110.00 475.89 Td (7. Practical Examples: Properties, Methods & Events) Tj ET
+0 g BT /F2 7.9 Tf 110.00 465.39 Td (   Focused code snippets demonstrating data grids, tree views, masks, dialogs & DataTables) Tj ET
+0 g BT /F4 8.2 Tf 50.00 452.39 Td (Chapter 08) Tj ET
+0 g BT /F1 8.6 Tf 110.00 452.39 Td (8. Complete End-to-End Sample Code: React, Angular & JS/HTML) Tj ET
+0 g BT /F2 7.9 Tf 110.00 441.89 Td (   Full working Customer & Order Management screen implemented in all 3 stacks) Tj ET
+0.9 g 0 G 1 w 28.00 407.89 539.28 15.00 re B 0 g
+0 g BT /F1 7.4 Tf 31.50 412.39 Td (PACKAGE NAME) Tj ET
+146.64 407.89 m 146.64 422.89 l S
+0 g BT /F1 7.4 Tf 150.14 412.39 Td (FOLDER PATH) Tj ET
+276.07 407.89 m 276.07 422.89 l S
+0 g BT /F1 7.4 Tf 279.57 412.39 Td (TARGET STACK) Tj ET
+362.35 407.89 m 362.35 422.89 l S
+0 g BT /F1 7.4 Tf 365.85 412.39 Td (ROLE & KEY EXPORTS) Tj ET
+0 G 0.6 w 28.00 382.99 539.28 24.90 re S
+0 g BT /F4 7.4 Tf 31.50 398.69 Td (@wfm/ui-spec) Tj ET
+146.64 382.99 m 146.64 407.89 l S
+0 g BT /F4 7.4 Tf 150.14 398.69 Td (ui-library/ui-spec) Tj ET
+276.07 382.99 m 276.07 407.89 l S
+0 g BT /F2 7.4 Tf 279.57 398.69 Td (All \(JSON + CSS\)) Tj ET
+362.35 382.99 m 362.35 407.89 l S
+0 g BT /F2 7.4 Tf 365.85 398.69 Td (controls.json, fallbacks.json, tokens.css \(--wf-*) Tj ET
+0 g BT /F2 7.4 Tf 365.85 388.99 Td (variables\)) Tj ET
+0 G 0.6 w 28.00 358.09 539.28 24.90 re S
+0 g BT /F4 7.4 Tf 31.50 373.79 Td (@wfm/ui-core) Tj ET
+146.64 358.09 m 146.64 382.99 l S
+0 g BT /F4 7.4 Tf 150.14 373.79 Td (ui-library/ui-core) Tj ET
+276.07 358.09 m 276.07 382.99 l S
+0 g BT /F2 7.4 Tf 279.57 373.79 Td (JS / TS / All) Tj ET
+362.35 358.09 m 362.35 382.99 l S
+0 g BT /F2 7.4 Tf 365.85 373.79 Td (Grid, Tree, List, Checked, ImageList, Mask, InputRule,) Tj ET
+0 g BT /F2 7.4 Tf 365.85 364.09 Td (Mnemonic, Report HTML) Tj ET
+0 G 0.6 w 28.00 333.19 539.28 24.90 re S
+0 g BT /F4 7.4 Tf 31.50 348.89 Td (@wf-controls/data) Tj ET
+146.64 333.19 m 146.64 358.09 l S
+0 g BT /F4 7.4 Tf 150.14 348.89 Td (ui-library/data) Tj ET
+276.07 333.19 m 276.07 358.09 l S
+0 g BT /F2 7.4 Tf 279.57 348.89 Td (JS / TS / All) Tj ET
+362.35 333.19 m 362.35 358.09 l S
+0 g BT /F2 7.4 Tf 365.85 348.89 Td (Browser ADO.NET: DataSet, DataTable, DataRow,) Tj ET
+0 g BT /F2 7.4 Tf 365.85 339.19 Td (DataColumn, DataView, DataRelation) Tj ET
+0 G 0.6 w 28.00 308.29 539.28 24.90 re S
+0 g BT /F4 7.4 Tf 31.50 323.99 Td (@wfm/ui-react) Tj ET
+146.64 308.29 m 146.64 333.19 l S
+0 g BT /F4 7.4 Tf 150.14 323.99 Td (ui-library/ui-react) Tj ET
+276.07 308.29 m 276.07 333.19 l S
+0 g BT /F2 7.4 Tf 279.57 323.99 Td (React 18 + Vite) Tj ET
+362.35 308.29 m 362.35 333.19 l S
+0 g BT /F2 7.4 Tf 365.85 323.99 Td (35 <Wf*> JSX components, useWfModel proxy hook,) Tj ET
+0 g BT /F2 7.4 Tf 365.85 314.29 Td (WfDialogProvider & useWfDialog) Tj ET
+0 G 0.6 w 28.00 283.39 539.28 24.90 re S
+0 g BT /F4 7.4 Tf 31.50 299.09 Td (@wfm/ui-angular) Tj ET
+146.64 283.39 m 146.64 308.29 l S
+0 g BT /F4 7.4 Tf 150.14 299.09 Td (ui-library/ui-angular) Tj ET
+276.07 283.39 m 276.07 308.29 l S
+0 g BT /F2 7.4 Tf 279.57 299.09 Td (Angular Standalone) Tj ET
+362.35 283.39 m 362.35 308.29 l S
+0 g BT /F2 7.4 Tf 365.85 299.09 Td (35 <wf-*> standalone components, Angular Signals inputs,) Tj ET
+0 g BT /F2 7.4 Tf 365.85 289.39 Td (\(wf*\) outputs, WfDialogService) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 563.53 13.00 Td (1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 10680 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 1: 1. UI Library Architecture: React, Angular & JavaScript/HTML) Tj ET
+0 g BT /F3 7.5 Tf 544.78 823.89 Td (Page 2) Tj ET
+0 G 2 w
+28.00 807.89 m 567.28 807.89 l S
+0 g BT /F4 8.5 Tf 28.00 796.89 Td (CHAPTER 01) Tj ET
+0 g BT /F1 14 Tf 28.00 781.89 Td (1. UI LIBRARY ARCHITECTURE: REACT, ANGULAR & JAVASCRIPT/HTML) Tj ET
+0 G 1 w
+28.00 775.89 m 567.28 775.89 l S
+0 g BT /F2 9 Tf 28.00 763.89 Td (The UI Library in ui-library/ is completely independent of the C# migration engine and of any Intermediate Representation \(IR\).) Tj ET
+0 g BT /F2 9 Tf 28.00 752.29 Td (The C# generator reads only ui-library/ui-spec/controls.json and fallbacks.json as declarative data, while the generated web) Tj ET
+0 g BT /F2 9 Tf 28.00 740.69 Td (applications link directly against the UI library packages.) Tj ET
+0 G 1.2 w 28.00 561.09 539.28 165.00 re S
+0.9 g 0 G 1 w 28.00 711.09 539.28 15.00 re B 0 g
+0 g BT /F1 8 Tf 36.00 715.59 Td (FIGURE 1.1: @WFM/* MULTI-TARGET UI LIBRARY LAYERED ARCHITECTURE \(REACT, ANGULAR & JS/HTML\)) Tj ET
+0.94 g 0 G 0.9 w 38.00 674.09 255.00 30.00 re B 0 g
+0 g BT /F4 7.3 Tf 44.00 693.09 Td (@wfm/ui-spec \(controls.json + fallbacks.json\)) Tj ET
+0 g BT /F3 6.8 Tf 44.00 682.09 Td (35 Canonical Controls, Props, Events & WinForms Mappings) Tj ET
+0.94 g 0 G 0.9 w 303.00 674.09 254.00 30.00 re B 0 g
+0 g BT /F4 7.3 Tf 309.00 693.09 Td (Design Tokens & Base CSS \(tokens.css + wf.css\)) Tj ET
+0 g BT /F3 6.8 Tf 309.00 682.09 Td (--wf-* CSS Custom Properties \(Light/Dark + WinForms Themes\)) Tj ET
+0 G 1 w 38.00 628.09 325.00 36.00 re S
+0.91 g 0 G 0.8 w 38.00 652.09 325.00 12.00 re B 0 g
+0 g BT /F4 7.2 Tf 44.00 655.09 Td (@wfm/ui-core \(Pure TypeScript / JavaScript & HTML Helpers\)) Tj ET
+0 g BT /F3 6.8 Tf 44.00 642.09 Td (grid.ts | tree.ts | list.ts | checked.ts | imageList.ts | mask.ts) Tj ET
+0 g BT /F3 6.8 Tf 44.00 632.09 Td (inputRule.ts | mnemonic.ts | report.ts \(HTML5 Report Renderer\)) Tj ET
+0 G 1 w 373.00 628.09 184.00 36.00 re S
+0.91 g 0 G 0.8 w 373.00 652.09 184.00 12.00 re B 0 g
+0 g BT /F4 7.2 Tf 379.00 655.09 Td (@wf-controls/data \(ADO.NET in JS\)) Tj ET
+0 g BT /F3 6.8 Tf 379.00 642.09 Td (DataSet | DataTable | DataRow) Tj ET
+0 g BT /F3 6.8 Tf 379.00 632.09 Td (DataColumn | DataView | DataRelation) Tj ET
+0 G 0.9 w 38.00 569.09 168.00 48.00 re S
+0.9 g 0 G 0.8 w 38.00 605.09 168.00 12.00 re B 0 g
+0 g BT /F4 6.9 Tf 42.00 608.29 Td ([1] REACT 18 \(@wfm/ui-react\)) Tj ET
+0 g BT /F3 6.7 Tf 42.00 593.09 Td (* <WfButton>, <WfDataGrid>, ...) Tj ET
+0 g BT /F3 6.7 Tf 42.00 583.09 Td (* Events: onClick, onValueChange) Tj ET
+0 g BT /F3 6.7 Tf 42.00 573.09 Td (* State: useWfModel + useWfDialog) Tj ET
+0 G 0.9 w 214.00 569.09 168.00 48.00 re S
+0.9 g 0 G 0.8 w 214.00 605.09 168.00 12.00 re B 0 g
+0 g BT /F4 6.9 Tf 218.00 608.29 Td ([2] ANGULAR 21 \(@wfm/ui-angular\)) Tj ET
+0 g BT /F3 6.7 Tf 218.00 593.09 Td (* <wf-button>, <wf-data-grid>, ...) Tj ET
+0 g BT /F3 6.7 Tf 218.00 583.09 Td (* Outputs: \(wfClick\), \(wfValueChange\)) Tj ET
+0 g BT /F3 6.7 Tf 218.00 573.09 Td (* Signals + WfDialogService) Tj ET
+0 G 0.9 w 390.00 569.09 167.00 48.00 re S
+0.9 g 0 G 0.8 w 390.00 605.09 167.00 12.00 re B 0 g
+0 g BT /F4 6.9 Tf 394.00 608.29 Td ([3] VANILLA JS / HTML5) Tj ET
+0 g BT /F3 6.7 Tf 394.00 593.09 Td (* wf.css + Native DOM \(.wf-*\)) Tj ET
+0 g BT /F3 6.7 Tf 394.00 583.09 Td (* @wfm/ui-core + @wf-controls/data) Tj ET
+0 g BT /F3 6.7 Tf 394.00 573.09 Td (* wfRenderStandaloneReportHtml\(\)) Tj ET
+0 g BT /F1 10.5 Tf 28.00 549.09 Td (1.1 How the Three Frontend Stacks Share One Contract) Tj ET
+0 G 0.7 w
+28.00 546.09 m 567.28 546.09 l S
+0.9 g 0 G 1 w 28.00 521.09 539.28 15.00 re B 0 g
+0 g BT /F1 7.4 Tf 31.50 525.59 Td (DIMENSION) Tj ET
+125.07 521.09 m 125.07 536.09 l S
+0 g BT /F1 7.4 Tf 128.57 525.59 Td (REACT \(@WFM/UI-REACT\)) Tj ET
+276.07 521.09 m 276.07 536.09 l S
+0 g BT /F1 7.4 Tf 279.57 525.59 Td (ANGULAR \(@WFM/UI-ANGULAR\)) Tj ET
+427.07 521.09 m 427.07 536.09 l S
+0 g BT /F1 7.4 Tf 430.57 525.59 Td (JAVASCRIPT / HTML5 \(@WFM/UI-CORE + WF.CSS\)) Tj ET
+0 G 0.6 w 28.00 467.09 539.28 54.00 re S
+0 g BT /F4 7.4 Tf 31.50 511.89 Td (Component Naming) Tj ET
+125.07 467.09 m 125.07 521.09 l S
+0 g BT /F2 7.4 Tf 128.57 511.89 Td (PascalCase JSX tags matching) Tj ET
+0 g BT /F2 7.4 Tf 128.57 502.19 Td (controls.json: <WfForm>, <WfButton>,) Tj ET
+0 g BT /F2 7.4 Tf 128.57 492.49 Td (<WfDataGrid>, <WfTreeView>.) Tj ET
+276.07 467.09 m 276.07 521.09 l S
+0 g BT /F2 7.4 Tf 279.57 511.89 Td (kebab-case selectors matching) Tj ET
+0 g BT /F2 7.4 Tf 279.57 502.19 Td (controls.json: <wf-form>, <wf-button>,) Tj ET
+0 g BT /F2 7.4 Tf 279.57 492.49 Td (<wf-data-grid>, <wf-tree-view>.) Tj ET
+427.07 467.09 m 427.07 521.09 l S
+0 g BT /F2 7.4 Tf 430.57 511.89 Td (Native HTML semantic elements) Tj ET
+0 g BT /F2 7.4 Tf 430.57 502.19 Td (\(<section class="wf-form">, <button) Tj ET
+0 g BT /F2 7.4 Tf 430.57 492.49 Td (class="wf-button">, <table) Tj ET
+0 g BT /F2 7.4 Tf 430.57 482.79 Td (class="wf-datagrid">\) styled by) Tj ET
+0 g BT /F2 7.4 Tf 430.57 473.09 Td (wf.css.) Tj ET
+0 G 0.6 w 28.00 432.49 539.28 34.60 re S
+0 g BT /F4 7.4 Tf 31.50 457.89 Td (Property Binding) Tj ET
+125.07 432.49 m 125.07 467.09 l S
+0 g BT /F2 7.4 Tf 128.57 457.89 Td (Standard JSX props: <WfTextBox) Tj ET
+0 g BT /F2 7.4 Tf 128.57 448.19 Td (value={vm.txt.value} readOnly) Tj ET
+0 g BT /F2 7.4 Tf 128.57 438.49 Td (maxLength={20} />.) Tj ET
+276.07 432.49 m 276.07 467.09 l S
+0 g BT /F2 7.4 Tf 279.57 457.89 Td (Angular Signal inputs: <wf-text-box) Tj ET
+0 g BT /F2 7.4 Tf 279.57 448.19 Td ([value]="vm.txt.value" [readOnly]="true") Tj ET
+0 g BT /F2 7.4 Tf 279.57 438.49 Td ([maxLength]="20" />.) Tj ET
+427.07 432.49 m 427.07 467.09 l S
+0 g BT /F2 7.4 Tf 430.57 457.89 Td (DOM attributes/properties +) Tj ET
+0 g BT /F2 7.4 Tf 430.57 448.19 Td (@wfm/ui-core helpers \(wfFilterInput,) Tj ET
+0 g BT /F2 7.4 Tf 430.57 438.49 Td (applyMask, parseMnemonic\).) Tj ET
+0 G 0.6 w 28.00 388.19 539.28 44.30 re S
+0 g BT /F4 7.4 Tf 31.50 423.29 Td (Event Binding) Tj ET
+125.07 388.19 m 125.07 432.49 l S
+0 g BT /F2 7.4 Tf 128.57 423.29 Td (on + Canonical Event Name \(camelCase\):) Tj ET
+0 g BT /F2 7.4 Tf 128.57 413.59 Td (onClick, onValueChange,) Tj ET
+0 g BT /F2 7.4 Tf 128.57 403.89 Td (onSelectionChange, onRowSelect,) Tj ET
+0 g BT /F2 7.4 Tf 128.57 394.19 Td (onCellEdit.) Tj ET
+276.07 388.19 m 276.07 432.49 l S
+0 g BT /F2 7.4 Tf 279.57 423.29 Td (wf + Canonical Event Name) Tj ET
+0 g BT /F2 7.4 Tf 279.57 413.59 Td (\(OutputEmitterRef\): \(wfClick\),) Tj ET
+0 g BT /F2 7.4 Tf 279.57 403.89 Td (\(wfValueChange\), \(wfSelectionChange\),) Tj ET
+0 g BT /F2 7.4 Tf 279.57 394.19 Td (\(wfRowSelect\).) Tj ET
+427.07 388.19 m 427.07 432.49 l S
+0 g BT /F2 7.4 Tf 430.57 423.29 Td (Native DOM addEventListener\("click" |) Tj ET
+0 g BT /F2 7.4 Tf 430.57 413.59 Td ("input" | "change"\) paired with) Tj ET
+0 g BT /F2 7.4 Tf 430.57 403.89 Td (@wfm/ui-core state mutators.) Tj ET
+0 G 0.6 w 28.00 353.59 539.28 34.60 re S
+0 g BT /F4 7.4 Tf 31.50 378.99 Td (Imperative State) Tj ET
+0 g BT /F4 7.4 Tf 31.50 369.29 Td (Model) Tj ET
+125.07 353.59 m 125.07 388.19 l S
+0 g BT /F2 7.4 Tf 128.57 378.99 Td (useWfModel\(initial\) returns a deep ES6) Tj ET
+0 g BT /F2 7.4 Tf 128.57 369.29 Td (Proxy; writes batch re-renders via) Tj ET
+0 g BT /F2 7.4 Tf 128.57 359.59 Td (queueMicrotask.) Tj ET
+276.07 353.59 m 276.07 388.19 l S
+0 g BT /F2 7.4 Tf 279.57 378.99 Td (Plain mutable component view-model object) Tj ET
+0 g BT /F2 7.4 Tf 279.57 369.29 Td (\(vm\) or Angular Signals; change detection) Tj ET
+0 g BT /F2 7.4 Tf 279.57 359.59 Td (updates templates.) Tj ET
+427.07 353.59 m 427.07 388.19 l S
+0 g BT /F2 7.4 Tf 430.57 378.99 Td (Plain JavaScript objects mutated via) Tj ET
+0 g BT /F2 7.4 Tf 430.57 369.29 Td (wfGridAddRow, wfTreeNode, wfListItem,) Tj ET
+0 g BT /F2 7.4 Tf 430.57 359.59 Td (DataTable, etc.) Tj ET
+0 G 0.6 w 28.00 309.29 539.28 44.30 re S
+0 g BT /F4 7.4 Tf 31.50 344.39 Td (Modal Dialogs) Tj ET
+125.07 309.29 m 125.07 353.59 l S
+0 g BT /F2 7.4 Tf 128.57 344.39 Td (<WfDialogProvider> + const dialog =) Tj ET
+0 g BT /F2 7.4 Tf 128.57 334.69 Td (useWfDialog\(\) \(alert, confirm, message,) Tj ET
+0 g BT /F2 7.4 Tf 128.57 324.99 Td (show, close\).) Tj ET
+276.07 309.29 m 276.07 353.59 l S
+0 g BT /F2 7.4 Tf 279.57 344.39 Td (Injectable WfDialogService +) Tj ET
+0 g BT /F2 7.4 Tf 279.57 334.69 Td (WF_DIALOG_CLOSE token on native <dialog>) Tj ET
+0 g BT /F2 7.4 Tf 279.57 324.99 Td (elements.) Tj ET
+427.07 309.29 m 427.07 353.59 l S
+0 g BT /F2 7.4 Tf 430.57 344.39 Td (Native HTML5 <dialog) Tj ET
+0 g BT /F2 7.4 Tf 430.57 334.69 Td (class="wf-dialog"> with showModal\(\)) Tj ET
+0 g BT /F2 7.4 Tf 430.57 324.99 Td (and .wf-dialog-title / .wf-dialog-body) Tj ET
+0 g BT /F2 7.4 Tf 430.57 315.29 Td (classes.) Tj ET
+0 g BT /F1 10.5 Tf 28.00 298.29 Td (1.2 Built-in Value Transforms & Accessibility Guarantees) Tj ET
+0 G 0.7 w
+28.00 295.29 m 567.28 295.29 l S
+0 g BT /F1 8.6 Tf 31.00 285.29 Td (*) Tj ET
+0 g BT /F2 8.6 Tf 41.00 285.29 Td (Mnemonic Transform \("mnemonic"\): WinForms strings containing an ampersand accelerator such as "E&xit" or "&Save" are parsed by) Tj ET
+0 g BT /F2 8.6 Tf 41.00 274.29 Td (parseMnemonic\(\) into label "Exit", accessKey "x", and an underlined <u>x</u> character \("&&" renders a literal "&"\).) Tj ET
+0 g BT /F1 8.6 Tf 31.00 263.29 Td (*) Tj ET
+0 g BT /F2 8.6 Tf 41.00 263.29 Td (Boolean Inversion Transform \("invert"\): WinForms Enabled=false is automatically inverted into web-standard disabled={true}.) Tj ET
+0 g BT /F1 8.6 Tf 31.00 252.29 Td (*) Tj ET
+0 g BT /F2 8.6 Tf 41.00 252.29 Td (Controlled vs. Uncontrolled Dual Mode: Every input component \(<WfTextBox>, <WfCheckBox>, <WfComboBox>, <WfDateTimePicker>,) Tj ET
+0 g BT /F2 8.6 Tf 41.00 241.29 Td (<WfNumericUpDown>\) operates as a controlled component when its change handler \(onValueChange / onCheckedChange\) or model binding) Tj ET
+0 g BT /F2 8.6 Tf 41.00 230.29 Td (is supplied, and falls back to internal state when used uncontrolled.) Tj ET
+0 g BT /F1 8.6 Tf 31.00 219.29 Td (*) Tj ET
+0 g BT /F2 8.6 Tf 41.00 219.29 Td (Design Tokens \(tokens.css\): All visual styling flows through CSS custom properties \(--wf-font-family, --wf-color-bg,) Tj ET
+0 g BT /F2 8.6 Tf 41.00 208.29 Td (--wf-color-surface, --wf-color-accent, --wf-control-height: 26px, --wf-radius: 3px\) with automatic prefers-color-scheme: dark) Tj ET
+0 g BT /F2 8.6 Tf 41.00 197.29 Td (support.) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 563.53 13.00 Td (2) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 13268 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 2: 2. Controls Included & Mapping to WinForms Controls) Tj ET
+0 g BT /F3 7.5 Tf 544.78 823.89 Td (Page 3) Tj ET
+0 G 2 w
+28.00 807.89 m 567.28 807.89 l S
+0 g BT /F4 8.5 Tf 28.00 796.89 Td (CHAPTER 02) Tj ET
+0 g BT /F1 14 Tf 28.00 781.89 Td (2. CONTROLS INCLUDED & MAPPING TO WINFORMS CONTROLS) Tj ET
+0 G 1 w
+28.00 775.89 m 567.28 775.89 l S
+0 g BT /F2 9 Tf 28.00 763.89 Td (The UI library includes 35 canonical components/services defined in ui-library/ui-spec/controls.json \(plus WfReportViewer and) Tj ET
+0 g BT /F2 9 Tf 28.00 752.29 Td (WfReportDesigner for SSRS/Crystal Reports\). The table below lists every component, its React tag, its Angular selector, its) Tj ET
+0 g BT /F2 9 Tf 28.00 740.69 Td (HTML/CSS class, and the exact System.Windows.Forms.* types \(both modern .NET and .NET 1.1\) that map to it.) Tj ET
+0 g BT /F1 10.5 Tf 28.00 722.09 Td (2.1 Complete WinForms-to-UI-Library Control Mapping Table) Tj ET
+0 G 0.7 w
+28.00 719.09 m 567.28 719.09 l S
+0.9 g 0 G 1 w 28.00 694.09 539.28 15.00 re B 0 g
+0 g BT /F1 7.1 Tf 31.50 698.59 Td (UI COMPONENT) Tj ET
+125.07 694.09 m 125.07 709.09 l S
+0 g BT /F1 7.1 Tf 128.57 698.59 Td (REACT TAG / ANGULAR SELECTOR) Tj ET
+259.89 694.09 m 259.89 709.09 l S
+0 g BT /F1 7.1 Tf 263.39 698.59 Td (MAPPED WINFORMS TYPES \(SYSTEM.WINDOWS.FORMS.*\)) Tj ET
+437.85 694.09 m 437.85 709.09 l S
+0 g BT /F1 7.1 Tf 441.35 698.59 Td (CATEGORY & ROLE) Tj ET
+0 G 0.6 w 28.00 660.39 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 685.19 Td (WfForm) Tj ET
+125.07 660.39 m 125.07 694.09 l S
+0 g BT /F4 7.1 Tf 128.57 685.19 Td (<WfForm> / <wf-form>) Tj ET
+259.89 660.39 m 259.89 694.09 l S
+0 g BT /F2 7.1 Tf 263.39 685.19 Td (Form) Tj ET
+437.85 660.39 m 437.85 694.09 l S
+0 g BT /F2 7.1 Tf 441.35 685.19 Td (Top-level form container with title) Tj ET
+0 g BT /F2 7.1 Tf 441.35 675.79 Td (bar, AcceptButton \(Enter\), and) Tj ET
+0 g BT /F2 7.1 Tf 441.35 666.39 Td (CancelButton \(Esc\).) Tj ET
+0 G 0.6 w 28.00 636.09 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 651.49 Td (WfMenuBar) Tj ET
+125.07 636.09 m 125.07 660.39 l S
+0 g BT /F4 7.1 Tf 128.57 651.49 Td (<WfMenuBar> / <wf-menu-bar>) Tj ET
+259.89 636.09 m 259.89 660.39 l S
+0 g BT /F2 7.1 Tf 263.39 651.49 Td (MenuStrip, MainMenu \(.NET 1.1\)) Tj ET
+437.85 636.09 m 437.85 660.39 l S
+0 g BT /F2 7.1 Tf 441.35 651.49 Td (Horizontal top-level menu bar) Tj ET
+0 g BT /F2 7.1 Tf 441.35 642.09 Td (\(role="menubar"\).) Tj ET
+0 G 0.6 w 28.00 602.39 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 627.19 Td (WfMenuItem) Tj ET
+125.07 602.39 m 125.07 636.09 l S
+0 g BT /F4 7.1 Tf 128.57 627.19 Td (<WfMenuItem> / <wf-menu-item>) Tj ET
+259.89 602.39 m 259.89 636.09 l S
+0 g BT /F2 7.1 Tf 263.39 627.19 Td (ToolStripMenuItem, MenuItem \(.NET 1.1\)) Tj ET
+437.85 602.39 m 437.85 636.09 l S
+0 g BT /F2 7.1 Tf 441.35 627.19 Td (Nested menu item with mnemonic,) Tj ET
+0 g BT /F2 7.1 Tf 441.35 617.79 Td (shortcut badge, check mark, icon,) Tj ET
+0 g BT /F2 7.1 Tf 441.35 608.39 Td (and submenu popup.) Tj ET
+0 G 0.6 w 28.00 578.09 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 593.49 Td (WfSeparator) Tj ET
+125.07 578.09 m 125.07 602.39 l S
+0 g BT /F4 7.1 Tf 128.57 593.49 Td (<WfSeparator> / <wf-separator>) Tj ET
+259.89 578.09 m 259.89 602.39 l S
+0 g BT /F2 7.1 Tf 263.39 593.49 Td (ToolStripSeparator, MenuItem\("-"\)) Tj ET
+437.85 578.09 m 437.85 602.39 l S
+0 g BT /F2 7.1 Tf 441.35 593.49 Td (Horizontal or vertical menu/toolbar) Tj ET
+0 g BT /F2 7.1 Tf 441.35 584.09 Td (divider line \(role="separator"\).) Tj ET
+0 G 0.6 w 28.00 553.79 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 569.19 Td (WfToolbar) Tj ET
+125.07 553.79 m 125.07 578.09 l S
+0 g BT /F4 7.1 Tf 128.57 569.19 Td (<WfToolbar> / <wf-toolbar>) Tj ET
+259.89 553.79 m 259.89 578.09 l S
+0 g BT /F2 7.1 Tf 263.39 569.19 Td (ToolStrip, ToolBar \(.NET 1.1\)) Tj ET
+437.85 553.79 m 437.85 578.09 l S
+0 g BT /F2 7.1 Tf 441.35 569.19 Td (Horizontal command toolbar container) Tj ET
+0 g BT /F2 7.1 Tf 441.35 559.79 Td (\(role="toolbar"\).) Tj ET
+0 G 0.6 w 28.00 520.09 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 544.89 Td (WfToolbarButton) Tj ET
+125.07 520.09 m 125.07 553.79 l S
+0 g BT /F4 7.1 Tf 128.57 544.89 Td (<WfToolbarButton> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 535.49 Td (<wf-toolbar-button>) Tj ET
+259.89 520.09 m 259.89 553.79 l S
+0 g BT /F2 7.1 Tf 263.39 544.89 Td (ToolStripButton, ToolBarButton \(.NET 1.1\)) Tj ET
+437.85 520.09 m 437.85 553.79 l S
+0 g BT /F2 7.1 Tf 441.35 544.89 Td (Toolbar command button supporting) Tj ET
+0 g BT /F2 7.1 Tf 441.35 535.49 Td (icon, text, or imageAndText display) Tj ET
+0 g BT /F2 7.1 Tf 441.35 526.09 Td (styles.) Tj ET
+0 G 0.6 w 28.00 486.39 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 511.19 Td (WfDropDownButton) Tj ET
+125.07 486.39 m 125.07 520.09 l S
+0 g BT /F4 7.1 Tf 128.57 511.19 Td (<WfDropDownButton> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 501.79 Td (<wf-drop-down-button>) Tj ET
+259.89 486.39 m 259.89 520.09 l S
+0 g BT /F2 7.1 Tf 263.39 511.19 Td (ToolStripDropDownButton, ToolStripSplitButton) Tj ET
+437.85 486.39 m 437.85 520.09 l S
+0 g BT /F2 7.1 Tf 441.35 511.19 Td (Toolbar button that opens a dropdown) Tj ET
+0 g BT /F2 7.1 Tf 441.35 501.79 Td (menu of WfMenuItem children \(with) Tj ET
+0 g BT /F2 7.1 Tf 441.35 492.39 Td (optional split arrow\).) Tj ET
+0 G 0.6 w 28.00 452.69 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 477.49 Td (WfContextMenu) Tj ET
+125.07 452.69 m 125.07 486.39 l S
+0 g BT /F4 7.1 Tf 128.57 477.49 Td (<WfContextMenu> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 468.09 Td (<wf-context-menu>) Tj ET
+259.89 452.69 m 259.89 486.39 l S
+0 g BT /F2 7.1 Tf 263.39 477.49 Td (ContextMenuStrip, ContextMenu \(.NET 1.1\)) Tj ET
+437.85 452.69 m 437.85 486.39 l S
+0 g BT /F2 7.1 Tf 441.35 477.49 Td (Right-click context menu wrapper) Tj ET
+0 g BT /F2 7.1 Tf 441.35 468.09 Td (opening WfMenuItem children at) Tj ET
+0 g BT /F2 7.1 Tf 441.35 458.69 Td (pointer coordinates.) Tj ET
+0 G 0.6 w 28.00 428.39 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 443.79 Td (WfStatusBar) Tj ET
+125.07 428.39 m 125.07 452.69 l S
+0 g BT /F4 7.1 Tf 128.57 443.79 Td (<WfStatusBar> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 434.39 Td (<wf-status-bar>) Tj ET
+259.89 428.39 m 259.89 452.69 l S
+0 g BT /F2 7.1 Tf 263.39 443.79 Td (StatusStrip, StatusBar \(.NET 1.1\)) Tj ET
+437.85 428.39 m 437.85 452.69 l S
+0 g BT /F2 7.1 Tf 441.35 443.79 Td (Bottom status bar container) Tj ET
+0 g BT /F2 7.1 Tf 441.35 434.39 Td (\(role="status"\).) Tj ET
+0 G 0.6 w 28.00 394.69 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 419.49 Td (WfPanel) Tj ET
+125.07 394.69 m 125.07 428.39 l S
+0 g BT /F4 7.1 Tf 128.57 419.49 Td (<WfPanel> / <wf-panel>) Tj ET
+259.89 394.69 m 259.89 428.39 l S
+0 g BT /F2 7.1 Tf 263.39 419.49 Td (Panel, FlowLayoutPanel, UserControl) Tj ET
+437.85 394.69 m 437.85 428.39 l S
+0 g BT /F2 7.1 Tf 441.35 419.49 Td (General layout container region;) Tj ET
+0 g BT /F2 7.1 Tf 441.35 410.09 Td (unmounts children when) Tj ET
+0 g BT /F2 7.1 Tf 441.35 400.69 Td (visible=false.) Tj ET
+0 G 0.6 w 28.00 360.99 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 385.79 Td (WfGroupBox) Tj ET
+125.07 360.99 m 125.07 394.69 l S
+0 g BT /F4 7.1 Tf 128.57 385.79 Td (<WfGroupBox> / <wf-group-box>) Tj ET
+259.89 360.99 m 259.89 394.69 l S
+0 g BT /F2 7.1 Tf 263.39 385.79 Td (GroupBox) Tj ET
+437.85 360.99 m 437.85 394.69 l S
+0 g BT /F2 7.1 Tf 441.35 385.79 Td (HTML <fieldset> with <legend> title;) Tj ET
+0 g BT /F2 7.1 Tf 441.35 376.39 Td (disabled=true disables all child) Tj ET
+0 g BT /F2 7.1 Tf 441.35 366.99 Td (controls.) Tj ET
+0 G 0.6 w 28.00 327.29 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 352.09 Td (WfSplit) Tj ET
+125.07 327.29 m 125.07 360.99 l S
+0 g BT /F4 7.1 Tf 128.57 352.09 Td (<WfSplit> / <wf-split>) Tj ET
+259.89 327.29 m 259.89 360.99 l S
+0 g BT /F2 7.1 Tf 263.39 352.09 Td (SplitContainer) Tj ET
+437.85 327.29 m 437.85 360.99 l S
+0 g BT /F2 7.1 Tf 441.35 352.09 Td (Two-pane horizontal or vertical) Tj ET
+0 g BT /F2 7.1 Tf 441.35 342.69 Td (split container with) Tj ET
+0 g BT /F2 7.1 Tf 441.35 333.29 Td (SplitterDistance sizing.) Tj ET
+0 G 0.6 w 28.00 302.99 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 318.39 Td (WfSplitPane) Tj ET
+125.07 302.99 m 125.07 327.29 l S
+0 g BT /F4 7.1 Tf 128.57 318.39 Td (<WfSplitPane> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 308.99 Td (<wf-split-pane>) Tj ET
+259.89 302.99 m 259.89 327.29 l S
+0 g BT /F2 7.1 Tf 263.39 318.39 Td (SplitterPanel \(Panel1 / Panel2 slots\)) Tj ET
+437.85 302.99 m 437.85 327.29 l S
+0 g BT /F2 7.1 Tf 441.35 318.39 Td (Individual child pane inside a) Tj ET
+0 g BT /F2 7.1 Tf 441.35 308.99 Td (<WfSplit> container.) Tj ET
+0 G 0.6 w 28.00 269.29 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 294.09 Td (WfTabs) Tj ET
+125.07 269.29 m 125.07 302.99 l S
+0 g BT /F4 7.1 Tf 128.57 294.09 Td (<WfTabs> / <wf-tabs>) Tj ET
+259.89 269.29 m 259.89 302.99 l S
+0 g BT /F2 7.1 Tf 263.39 294.09 Td (TabControl) Tj ET
+437.85 269.29 m 437.85 302.99 l S
+0 g BT /F2 7.1 Tf 441.35 294.09 Td (Tabbed deck container with keyboard) Tj ET
+0 g BT /F2 7.1 Tf 441.35 284.69 Td (navigation \(Arrow Left/Right, Home,) Tj ET
+0 g BT /F2 7.1 Tf 441.35 275.29 Td (End\).) Tj ET
+0 G 0.6 w 28.00 235.59 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 260.39 Td (WfTabPage) Tj ET
+125.07 235.59 m 125.07 269.29 l S
+0 g BT /F4 7.1 Tf 128.57 260.39 Td (<WfTabPage> / <wf-tab-page>) Tj ET
+259.89 235.59 m 259.89 269.29 l S
+0 g BT /F2 7.1 Tf 263.39 260.39 Td (TabPage) Tj ET
+437.85 235.59 m 437.85 269.29 l S
+0 g BT /F2 7.1 Tf 441.35 260.39 Td (Single tab page inside <WfTabs>) Tj ET
+0 g BT /F2 7.1 Tf 441.35 250.99 Td (supporting title, icon, disabled,) Tj ET
+0 g BT /F2 7.1 Tf 441.35 241.59 Td (and visible flags.) Tj ET
+0 G 0.6 w 28.00 201.89 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 226.69 Td (WfDynamicHost) Tj ET
+125.07 201.89 m 125.07 235.59 l S
+0 g BT /F4 7.1 Tf 128.57 226.69 Td (<WfDynamicHost> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 217.29 Td (<wf-dynamic-host>) Tj ET
+259.89 201.89 m 259.89 235.59 l S
+0 g BT /F2 7.1 Tf 263.39 226.69 Td (\(Runtime Panel.Controls.Add\)) Tj ET
+437.85 201.89 m 437.85 235.59 l S
+0 g BT /F2 7.1 Tf 441.35 226.69 Td (Renders UserControls added) Tj ET
+0 g BT /F2 7.1 Tf 441.35 217.29 Td (dynamically in C# code via) Tj ET
+0 g BT /F2 7.1 Tf 441.35 207.89 Td (wfDynamicControl\(\).) Tj ET
+0 G 0.6 w 28.00 168.19 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 192.99 Td (WfLabel) Tj ET
+125.07 168.19 m 125.07 201.89 l S
+0 g BT /F4 7.1 Tf 128.57 192.99 Td (<WfLabel> / <wf-label>) Tj ET
+259.89 168.19 m 259.89 201.89 l S
+0 g BT /F2 7.1 Tf 263.39 192.99 Td (Label, ToolStripLabel, ToolStripStatusLabel,) Tj ET
+0 g BT /F2 7.1 Tf 263.39 183.59 Td (StatusBarPanel) Tj ET
+437.85 168.19 m 437.85 201.89 l S
+0 g BT /F2 7.1 Tf 441.35 192.99 Td (Text caption with mnemonic underline) Tj ET
+0 g BT /F2 7.1 Tf 441.35 183.59 Td (and optional htmlFor input) Tj ET
+0 g BT /F2 7.1 Tf 441.35 174.19 Td (association.) Tj ET
+0 G 0.6 w 28.00 143.89 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 159.29 Td (WfButton) Tj ET
+125.07 143.89 m 125.07 168.19 l S
+0 g BT /F4 7.1 Tf 128.57 159.29 Td (<WfButton> / <wf-button>) Tj ET
+259.89 143.89 m 259.89 168.19 l S
+0 g BT /F2 7.1 Tf 263.39 159.29 Td (Button) Tj ET
+437.85 143.89 m 437.85 168.19 l S
+0 g BT /F2 7.1 Tf 441.35 159.29 Td (Push button with mnemonic accessKey) Tj ET
+0 g BT /F2 7.1 Tf 441.35 149.89 Td (and default/primary visual variants.) Tj ET
+0 G 0.6 w 28.00 110.19 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 134.99 Td (WfLinkLabel) Tj ET
+125.07 110.19 m 125.07 143.89 l S
+0 g BT /F4 7.1 Tf 128.57 134.99 Td (<WfLinkLabel> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 125.59 Td (<wf-link-label>) Tj ET
+259.89 110.19 m 259.89 143.89 l S
+0 g BT /F2 7.1 Tf 263.39 134.99 Td (LinkLabel) Tj ET
+437.85 110.19 m 437.85 143.89 l S
+0 g BT /F2 7.1 Tf 441.35 134.99 Td (Keyboard-accessible hyperlink) Tj ET
+0 g BT /F2 7.1 Tf 441.35 125.59 Td (control firing click/linkClicked) Tj ET
+0 g BT /F2 7.1 Tf 441.35 116.19 Td (handlers.) Tj ET
+0 G 0.6 w 28.00 76.49 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 101.29 Td (WfTextBox) Tj ET
+125.07 76.49 m 125.07 110.19 l S
+0 g BT /F4 7.1 Tf 128.57 101.29 Td (<WfTextBox> / <wf-text-box>) Tj ET
+259.89 76.49 m 259.89 110.19 l S
+0 g BT /F2 7.1 Tf 263.39 101.29 Td (TextBox, EcoSoft.TxtBox, NumericBox) Tj ET
+437.85 76.49 m 437.85 110.19 l S
+0 g BT /F2 7.1 Tf 441.35 101.29 Td (Single-line, multiline \(<textarea>\),) Tj ET
+0 g BT /F2 7.1 Tf 441.35 91.89 Td (or password input with inputRule) Tj ET
+0 g BT /F2 7.1 Tf 441.35 82.49 Td (\("letters"|"number"\).) Tj ET
+0 G 0.6 w 28.00 42.79 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 67.59 Td (WfMaskedTextBox) Tj ET
+125.07 42.79 m 125.07 76.49 l S
+0 g BT /F4 7.1 Tf 128.57 67.59 Td (<WfMaskedTextBox> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 58.19 Td (<wf-masked-text-box>) Tj ET
+259.89 42.79 m 259.89 76.49 l S
+0 g BT /F2 7.1 Tf 263.39 67.59 Td (MaskedTextBox) Tj ET
+437.85 42.79 m 437.85 76.49 l S
+0 g BT /F2 7.1 Tf 441.35 67.59 Td (Formatted text input enforcing) Tj ET
+0 g BT /F2 7.1 Tf 441.35 58.19 Td (WinForms mask slots \(0, 9, #, L, ?,) Tj ET
+0 g BT /F2 7.1 Tf 441.35 48.79 Td (A, a, &, C\).) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 563.53 13.00 Td (3) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 13895 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 2: 2. Controls Included & Mapping to WinForms Controls) Tj ET
+0 g BT /F3 7.5 Tf 544.78 823.89 Td (Page 4) Tj ET
+0.9 g 0 G 1 w 28.00 792.89 539.28 15.00 re B 0 g
+0 g BT /F1 7.1 Tf 31.50 797.39 Td (UI COMPONENT) Tj ET
+125.07 792.89 m 125.07 807.89 l S
+0 g BT /F1 7.1 Tf 128.57 797.39 Td (REACT TAG / ANGULAR SELECTOR) Tj ET
+259.89 792.89 m 259.89 807.89 l S
+0 g BT /F1 7.1 Tf 263.39 797.39 Td (MAPPED WINFORMS TYPES \(SYSTEM.WINDOWS.FORMS.*\)) Tj ET
+437.85 792.89 m 437.85 807.89 l S
+0 g BT /F1 7.1 Tf 441.35 797.39 Td (CATEGORY & ROLE) Tj ET
+0 G 0.6 w 28.00 768.59 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 783.99 Td (WfRichTextBox) Tj ET
+125.07 768.59 m 125.07 792.89 l S
+0 g BT /F4 7.1 Tf 128.57 783.99 Td (<WfRichTextBox> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 774.59 Td (<wf-rich-text-box>) Tj ET
+259.89 768.59 m 259.89 792.89 l S
+0 g BT /F2 7.1 Tf 263.39 783.99 Td (RichTextBox) Tj ET
+437.85 768.59 m 437.85 792.89 l S
+0 g BT /F2 7.1 Tf 441.35 783.99 Td (Multi-line plain-text editor area) Tj ET
+0 g BT /F2 7.1 Tf 441.35 774.59 Td (\(<textarea class="wf-richtextbox">\).) Tj ET
+0 G 0.6 w 28.00 734.89 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 759.69 Td (WfComboBox) Tj ET
+125.07 734.89 m 125.07 768.59 l S
+0 g BT /F4 7.1 Tf 128.57 759.69 Td (<WfComboBox> / <wf-combo-box>) Tj ET
+259.89 734.89 m 259.89 768.59 l S
+0 g BT /F2 7.1 Tf 263.39 759.69 Td (ComboBox, ToolStripComboBox) Tj ET
+437.85 734.89 m 437.85 768.59 l S
+0 g BT /F2 7.1 Tf 441.35 759.69 Td (Single-column native <select> OR) Tj ET
+0 g BT /F2 7.1 Tf 441.35 750.29 Td (multi-column lookup grid dropdown) Tj ET
+0 g BT /F2 7.1 Tf 441.35 740.89 Td (\(when columns prop is passed\).) Tj ET
+0 G 0.6 w 28.00 710.59 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 725.99 Td (WfListBox) Tj ET
+125.07 710.59 m 125.07 734.89 l S
+0 g BT /F4 7.1 Tf 128.57 725.99 Td (<WfListBox> / <wf-list-box>) Tj ET
+259.89 710.59 m 259.89 734.89 l S
+0 g BT /F2 7.1 Tf 263.39 725.99 Td (ListBox) Tj ET
+437.85 710.59 m 437.85 734.89 l S
+0 g BT /F2 7.1 Tf 441.35 725.99 Td (Always-open scrollable selection) Tj ET
+0 g BT /F2 7.1 Tf 441.35 716.59 Td (list \(<select size>\).) Tj ET
+0 G 0.6 w 28.00 676.89 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 701.69 Td (WfCheckedListBox) Tj ET
+125.07 676.89 m 125.07 710.59 l S
+0 g BT /F4 7.1 Tf 128.57 701.69 Td (<WfCheckedListBox> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 692.29 Td (<wf-checked-list-box>) Tj ET
+259.89 676.89 m 259.89 710.59 l S
+0 g BT /F2 7.1 Tf 263.39 701.69 Td (CheckedListBox) Tj ET
+437.85 676.89 m 437.85 710.59 l S
+0 g BT /F2 7.1 Tf 441.35 701.69 Td (Scrollable list where every item has) Tj ET
+0 g BT /F2 7.1 Tf 441.35 692.29 Td (a checkbox and checkedIndices array) Tj ET
+0 g BT /F2 7.1 Tf 441.35 682.89 Td (binding.) Tj ET
+0 G 0.6 w 28.00 652.59 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 667.99 Td (WfCheckBox) Tj ET
+125.07 652.59 m 125.07 676.89 l S
+0 g BT /F4 7.1 Tf 128.57 667.99 Td (<WfCheckBox> / <wf-check-box>) Tj ET
+259.89 652.59 m 259.89 676.89 l S
+0 g BT /F2 7.1 Tf 263.39 667.99 Td (CheckBox) Tj ET
+437.85 652.59 m 437.85 676.89 l S
+0 g BT /F2 7.1 Tf 441.35 667.99 Td (Boolean checkbox input with mnemonic) Tj ET
+0 g BT /F2 7.1 Tf 441.35 658.59 Td (label.) Tj ET
+0 G 0.6 w 28.00 618.89 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 643.69 Td (WfRadioButton) Tj ET
+125.07 618.89 m 125.07 652.59 l S
+0 g BT /F4 7.1 Tf 128.57 643.69 Td (<WfRadioButton> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 634.29 Td (<wf-radio-button>) Tj ET
+259.89 618.89 m 259.89 652.59 l S
+0 g BT /F2 7.1 Tf 263.39 643.69 Td (RadioButton) Tj ET
+437.85 618.89 m 437.85 652.59 l S
+0 g BT /F2 7.1 Tf 441.35 643.69 Td (Mutually exclusive radio button) Tj ET
+0 g BT /F2 7.1 Tf 441.35 634.29 Td (scoped automatically to its parent) Tj ET
+0 g BT /F2 7.1 Tf 441.35 624.89 Td (container group.) Tj ET
+0 G 0.6 w 28.00 585.19 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 609.99 Td (WfDateTimePicker) Tj ET
+125.07 585.19 m 125.07 618.89 l S
+0 g BT /F4 7.1 Tf 128.57 609.99 Td (<WfDateTimePicker> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 600.59 Td (<wf-date-time-picker>) Tj ET
+259.89 585.19 m 259.89 618.89 l S
+0 g BT /F2 7.1 Tf 263.39 609.99 Td (DateTimePicker) Tj ET
+437.85 585.19 m 437.85 618.89 l S
+0 g BT /F2 7.1 Tf 441.35 609.99 Td (Native date, datetime-local, or time) Tj ET
+0 g BT /F2 7.1 Tf 441.35 600.59 Td (picker with ISO value and) Tj ET
+0 g BT /F2 7.1 Tf 441.35 591.19 Td (minDate/maxDate bounds.) Tj ET
+0 G 0.6 w 28.00 551.49 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 576.29 Td (WfMonthCalendar) Tj ET
+125.07 551.49 m 125.07 585.19 l S
+0 g BT /F4 7.1 Tf 128.57 576.29 Td (<WfMonthCalendar> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 566.89 Td (<wf-month-calendar>) Tj ET
+259.89 551.49 m 259.89 585.19 l S
+0 g BT /F2 7.1 Tf 263.39 576.29 Td (MonthCalendar) Tj ET
+437.85 551.49 m 437.85 585.19 l S
+0 g BT /F2 7.1 Tf 441.35 576.29 Td (Interactive monthly day-grid) Tj ET
+0 g BT /F2 7.1 Tf 441.35 566.89 Td (calendar with month navigation) Tj ET
+0 g BT /F2 7.1 Tf 441.35 557.49 Td (buttons.) Tj ET
+0 G 0.6 w 28.00 527.19 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 542.59 Td (WfNumericUpDown) Tj ET
+125.07 527.19 m 125.07 551.49 l S
+0 g BT /F4 7.1 Tf 128.57 542.59 Td (<WfNumericUpDown> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 533.19 Td (<wf-numeric-up-down>) Tj ET
+259.89 527.19 m 259.89 551.49 l S
+0 g BT /F2 7.1 Tf 263.39 542.59 Td (NumericUpDown) Tj ET
+437.85 527.19 m 437.85 551.49 l S
+0 g BT /F2 7.1 Tf 441.35 542.59 Td (Numeric spinbutton input with min,) Tj ET
+0 g BT /F2 7.1 Tf 441.35 533.19 Td (max, step \(Increment\), and decimals.) Tj ET
+0 G 0.6 w 28.00 493.49 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 518.29 Td (WfDomainUpDown) Tj ET
+125.07 493.49 m 125.07 527.19 l S
+0 g BT /F4 7.1 Tf 128.57 518.29 Td (<WfDomainUpDown> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 508.89 Td (<wf-domain-up-down>) Tj ET
+259.89 493.49 m 259.89 527.19 l S
+0 g BT /F2 7.1 Tf 263.39 518.29 Td (DomainUpDown) Tj ET
+437.85 493.49 m 437.85 527.19 l S
+0 g BT /F2 7.1 Tf 441.35 518.29 Td (Spinbutton cycling through an) Tj ET
+0 g BT /F2 7.1 Tf 441.35 508.89 Td (ordered string[] list via Up/Down) Tj ET
+0 g BT /F2 7.1 Tf 441.35 499.49 Td (buttons or Arrow keys.) Tj ET
+0 G 0.6 w 28.00 459.79 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 484.59 Td (WfTrackBar) Tj ET
+125.07 459.79 m 125.07 493.49 l S
+0 g BT /F4 7.1 Tf 128.57 484.59 Td (<WfTrackBar> / <wf-track-bar>) Tj ET
+259.89 459.79 m 259.89 493.49 l S
+0 g BT /F2 7.1 Tf 263.39 484.59 Td (TrackBar) Tj ET
+437.85 459.79 m 437.85 493.49 l S
+0 g BT /F2 7.1 Tf 441.35 484.59 Td (Range slider \(<input type="range">\)) Tj ET
+0 g BT /F2 7.1 Tf 441.35 475.19 Td (with min, max, step, and) Tj ET
+0 g BT /F2 7.1 Tf 441.35 465.79 Td (horizontal/vertical orientation.) Tj ET
+0 G 0.6 w 28.00 435.49 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 450.89 Td (WfScrollBar) Tj ET
+125.07 435.49 m 125.07 459.79 l S
+0 g BT /F4 7.1 Tf 128.57 450.89 Td (<WfScrollBar> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 441.49 Td (<wf-scroll-bar>) Tj ET
+259.89 435.49 m 259.89 459.79 l S
+0 g BT /F2 7.1 Tf 263.39 450.89 Td (HScrollBar, VScrollBar) Tj ET
+437.85 435.49 m 437.85 459.79 l S
+0 g BT /F2 7.1 Tf 441.35 450.89 Td (Standalone horizontal or vertical) Tj ET
+0 g BT /F2 7.1 Tf 441.35 441.49 Td (scrollbar control.) Tj ET
+0 G 0.6 w 28.00 401.79 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 426.59 Td (WfProgress) Tj ET
+125.07 401.79 m 125.07 435.49 l S
+0 g BT /F4 7.1 Tf 128.57 426.59 Td (<WfProgress> / <wf-progress>) Tj ET
+259.89 401.79 m 259.89 435.49 l S
+0 g BT /F2 7.1 Tf 263.39 426.59 Td (ProgressBar, ToolStripProgressBar) Tj ET
+437.85 401.79 m 437.85 435.49 l S
+0 g BT /F2 7.1 Tf 441.35 426.59 Td (Progress bar indicator) Tj ET
+0 g BT /F2 7.1 Tf 441.35 417.19 Td (\(role="progressbar"\) with value and) Tj ET
+0 g BT /F2 7.1 Tf 441.35 407.79 Td (max.) Tj ET
+0 G 0.6 w 28.00 368.09 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 392.89 Td (WfPictureBox) Tj ET
+125.07 368.09 m 125.07 401.79 l S
+0 g BT /F4 7.1 Tf 128.57 392.89 Td (<WfPictureBox> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 383.49 Td (<wf-picture-box>) Tj ET
+259.89 368.09 m 259.89 401.79 l S
+0 g BT /F2 7.1 Tf 263.39 392.89 Td (PictureBox) Tj ET
+437.85 368.09 m 437.85 401.79 l S
+0 g BT /F2 7.1 Tf 441.35 392.89 Td (Image display control supporting) Tj ET
+0 g BT /F2 7.1 Tf 441.35 383.49 Td (SizeMode fit \(contain, fill, none,) Tj ET
+0 g BT /F2 7.1 Tf 441.35 374.09 Td (cover\).) Tj ET
+0 G 0.6 w 28.00 334.39 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 359.19 Td (WfColorPicker) Tj ET
+125.07 334.39 m 125.07 368.09 l S
+0 g BT /F4 7.1 Tf 128.57 359.19 Td (<WfColorPicker> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 349.79 Td (<wf-color-picker>) Tj ET
+259.89 334.39 m 259.89 368.09 l S
+0 g BT /F2 7.1 Tf 263.39 359.19 Td (WinFormsMigrator.Virtual.ColorPicker) Tj ET
+437.85 334.39 m 437.85 368.09 l S
+0 g BT /F2 7.1 Tf 441.35 359.19 Td (Native color input \(#rrggbb\) mapped) Tj ET
+0 g BT /F2 7.1 Tf 441.35 349.79 Td (from third-party) Tj ET
+0 g BT /F2 7.1 Tf 441.35 340.39 Td (ColorEdit/ColorPicker controls.) Tj ET
+0 G 0.6 w 28.00 310.09 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 325.49 Td (WfFontPicker) Tj ET
+125.07 310.09 m 125.07 334.39 l S
+0 g BT /F4 7.1 Tf 128.57 325.49 Td (<WfFontPicker> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 316.09 Td (<wf-font-picker>) Tj ET
+259.89 310.09 m 259.89 334.39 l S
+0 g BT /F2 7.1 Tf 263.39 325.49 Td (WinFormsMigrator.Virtual.FontPicker) Tj ET
+437.85 310.09 m 437.85 334.39 l S
+0 g BT /F2 7.1 Tf 441.35 325.49 Td (Font family selector dropdown with) Tj ET
+0 g BT /F2 7.1 Tf 441.35 316.09 Td (live typography preview line.) Tj ET
+0 G 0.6 w 28.00 276.39 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 301.19 Td (WfDataGrid) Tj ET
+125.07 276.39 m 125.07 310.09 l S
+0 g BT /F4 7.1 Tf 128.57 301.19 Td (<WfDataGrid> / <wf-data-grid>) Tj ET
+259.89 276.39 m 259.89 310.09 l S
+0 g BT /F2 7.1 Tf 263.39 301.19 Td (DataGridView, DataGrid \(.NET 1.1\)) Tj ET
+437.85 276.39 m 437.85 310.09 l S
+0 g BT /F2 7.1 Tf 441.35 301.19 Td (Full-featured data grid: sorting,) Tj ET
+0 g BT /F2 7.1 Tf 441.35 291.79 Td (paging, column resizing, inline cell) Tj ET
+0 g BT /F2 7.1 Tf 441.35 282.39 Td (editing, row/cell events.) Tj ET
+0 G 0.6 w 28.00 242.69 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 267.49 Td (WfListView) Tj ET
+125.07 242.69 m 125.07 276.39 l S
+0 g BT /F4 7.1 Tf 128.57 267.49 Td (<WfListView> / <wf-list-view>) Tj ET
+259.89 242.69 m 259.89 276.39 l S
+0 g BT /F2 7.1 Tf 263.39 267.49 Td (ListView) Tj ET
+437.85 242.69 m 437.85 276.39 l S
+0 g BT /F2 7.1 Tf 441.35 267.49 Td (Details-view multi-column list with) Tj ET
+0 g BT /F2 7.1 Tf 441.35 258.09 Td (subItems, checkboxes, ImageList) Tj ET
+0 g BT /F2 7.1 Tf 441.35 248.69 Td (icons, and Ctrl/Shift selection.) Tj ET
+0 G 0.6 w 28.00 208.99 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 233.79 Td (WfTreeView) Tj ET
+125.07 208.99 m 125.07 242.69 l S
+0 g BT /F4 7.1 Tf 128.57 233.79 Td (<WfTreeView> / <wf-tree-view>) Tj ET
+259.89 208.99 m 259.89 242.69 l S
+0 g BT /F2 7.1 Tf 263.39 233.79 Td (TreeView) Tj ET
+437.85 208.99 m 437.85 242.69 l S
+0 g BT /F2 7.1 Tf 441.35 233.79 Td (Hierarchical tree view with) Tj ET
+0 g BT /F2 7.1 Tf 441.35 224.39 Td (expand/collapse, lazy loading,) Tj ET
+0 g BT /F2 7.1 Tf 441.35 214.99 Td (checkboxes, and ImageList icons.) Tj ET
+0 G 0.6 w 28.00 175.29 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 200.09 Td (WfReportViewer /) Tj ET
+0 g BT /F4 7.1 Tf 31.50 190.69 Td (Designer) Tj ET
+125.07 175.29 m 125.07 208.99 l S
+0 g BT /F4 7.1 Tf 128.57 200.09 Td (<WfReportViewer> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 190.69 Td (<WfReportDesigner>) Tj ET
+259.89 175.29 m 259.89 208.99 l S
+0 g BT /F2 7.1 Tf 263.39 200.09 Td (CrystalReportViewer, ReportViewer) Tj ET
+437.85 175.29 m 437.85 208.99 l S
+0 g BT /F2 7.1 Tf 441.35 200.09 Td (Interactive HTML5 report viewer) Tj ET
+0 g BT /F2 7.1 Tf 441.35 190.69 Td (\(parameters, print, CSV/HTML export\)) Tj ET
+0 g BT /F2 7.1 Tf 441.35 181.29 Td (and visual band designer.) Tj ET
+0 G 0.6 w 28.00 141.59 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 166.39 Td (WfUnsupported) Tj ET
+125.07 141.59 m 125.07 175.29 l S
+0 g BT /F4 7.1 Tf 128.57 166.39 Td (<WfUnsupported> /) Tj ET
+0 g BT /F4 7.1 Tf 128.57 156.99 Td (<wf-unsupported>) Tj ET
+259.89 141.59 m 259.89 175.29 l S
+0 g BT /F2 7.1 Tf 263.39 166.39 Td (\(Unmapped Controls\)) Tj ET
+437.85 141.59 m 437.85 175.29 l S
+0 g BT /F2 7.1 Tf 441.35 166.39 Td (Visible diagnostic warning box) Tj ET
+0 g BT /F2 7.1 Tf 441.35 156.99 Td (showing original control type and) Tj ET
+0 g BT /F2 7.1 Tf 441.35 147.59 Td (migration note.) Tj ET
+0 g BT /F1 10.5 Tf 28.00 130.59 Td (2.2 Automatic Third-Party & Custom Control Fallbacks \(fallbacks.json\)) Tj ET
+0 G 0.7 w
+28.00 127.59 m 567.28 127.59 l S
+0 g BT /F2 9 Tf 28.00 117.59 Td (When a legacy WinForms project uses third-party controls \(such as DevExpress, ComponentOne, Infragistics, or custom EcoSoft) Tj ET
+0 g BT /F2 9 Tf 28.00 105.99 Td (controls\) that are not in controls.json, SpecCatalog evaluates ui-library/ui-spec/fallbacks.json against the control type name) Tj ET
+0 g BT /F2 9 Tf 28.00 94.39 Td (and instance name:) Tj ET
+0.9 g 0 G 1 w 28.00 64.79 539.28 15.00 re B 0 g
+0 g BT /F1 7.2 Tf 31.50 69.29 Td (REGEX NAME/TYPE PATTERN IN FALLBACKS.JSON) Tj ET
+232.93 64.79 m 232.93 79.79 l S
+0 g BT /F1 7.2 Tf 236.43 69.29 Td (TARGET COMPONENT) Tj ET
+351.57 64.79 m 351.57 79.79 l S
+0 g BT /F1 7.2 Tf 355.07 69.29 Td (INJECTED ATTRIBUTES / BEHAVIOR) Tj ET
+0 G 0.6 w 28.00 49.79 539.28 15.00 re S
+0 g BT /F4 7.2 Tf 31.50 55.79 Td (System.Windows.Forms.ToolStripTextBox) Tj ET
+232.93 49.79 m 232.93 64.79 l S
+0 g BT /F4 7.2 Tf 236.43 55.79 Td (WfTextBox) Tj ET
+351.57 49.79 m 351.57 64.79 l S
+0 g BT /F2 7.2 Tf 355.07 55.79 Td (Renders toolbar text box as a standard WfTextBox.) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 563.53 13.00 Td (4) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 5352 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 2: 2. Controls Included & Mapping to WinForms Controls) Tj ET
+0 g BT /F3 7.5 Tf 544.78 823.89 Td (Page 5) Tj ET
+0.9 g 0 G 1 w 28.00 792.89 539.28 15.00 re B 0 g
+0 g BT /F1 7.2 Tf 31.50 797.39 Td (REGEX NAME/TYPE PATTERN IN FALLBACKS.JSON) Tj ET
+232.93 792.89 m 232.93 807.89 l S
+0 g BT /F1 7.2 Tf 236.43 797.39 Td (TARGET COMPONENT) Tj ET
+351.57 792.89 m 351.57 807.89 l S
+0 g BT /F1 7.2 Tf 355.07 797.39 Td (INJECTED ATTRIBUTES / BEHAVIOR) Tj ET
+0 G 0.6 w 28.00 777.89 539.28 15.00 re S
+0 g BT /F4 7.2 Tf 31.50 783.89 Td (DateTime\(Edit|Picker|Box\)$) Tj ET
+232.93 777.89 m 232.93 792.89 l S
+0 g BT /F4 7.2 Tf 236.43 783.89 Td (WfDateTimePicker) Tj ET
+351.57 777.89 m 351.57 792.89 l S
+0 g BT /F2 7.2 Tf 355.07 783.89 Td (Sets DateKind = "datetime".) Tj ET
+0 G 0.6 w 28.00 762.89 539.28 15.00 re S
+0 g BT /F4 7.2 Tf 31.50 768.89 Td (Time\(Edit|Picker|Box\)$) Tj ET
+232.93 762.89 m 232.93 777.89 l S
+0 g BT /F4 7.2 Tf 236.43 768.89 Td (WfDateTimePicker) Tj ET
+351.57 762.89 m 351.57 777.89 l S
+0 g BT /F2 7.2 Tf 355.07 768.89 Td (Sets DateKind = "time".) Tj ET
+0 G 0.6 w 28.00 747.89 539.28 15.00 re S
+0 g BT /F4 7.2 Tf 31.50 753.89 Td (Date\(Edit|Picker|Box\)$) Tj ET
+232.93 747.89 m 232.93 762.89 l S
+0 g BT /F4 7.2 Tf 236.43 753.89 Td (WfDateTimePicker) Tj ET
+351.57 747.89 m 351.57 762.89 l S
+0 g BT /F2 7.2 Tf 355.07 753.89 Td (Sets DateKind = "date".) Tj ET
+0 G 0.6 w 28.00 723.39 539.28 24.50 re S
+0 g BT /F4 7.2 Tf 31.50 738.89 Td (\(Numeric|Number|Currency|Decimal|Integer\)\(Box|Edit|Text\)?$) Tj ET
+232.93 723.39 m 232.93 747.89 l S
+0 g BT /F4 7.2 Tf 236.43 738.89 Td (WfTextBox) Tj ET
+351.57 723.39 m 351.57 747.89 l S
+0 g BT /F2 7.2 Tf 355.07 738.89 Td (Sets InputRule = "number" \(accepts digits, optional decimal) Tj ET
+0 g BT /F2 7.2 Tf 355.07 729.39 Td (point and leading minus\).) Tj ET
+0 G 0.6 w 28.00 698.89 539.28 24.50 re S
+0 g BT /F4 7.2 Tf 31.50 714.39 Td (^\(Txt|Alpha|Letters?\)\(Box|Edit|Text\)?$|TextOnly$) Tj ET
+232.93 698.89 m 232.93 723.39 l S
+0 g BT /F4 7.2 Tf 236.43 714.39 Td (WfTextBox) Tj ET
+351.57 698.89 m 351.57 723.39 l S
+0 g BT /F2 7.2 Tf 355.07 714.39 Td (Sets InputRule = "letters" \(accepts letters A-Z and spaces) Tj ET
+0 g BT /F2 7.2 Tf 355.07 704.89 Td (only\).) Tj ET
+0 G 0.6 w 28.00 683.89 539.28 15.00 re S
+0 g BT /F4 7.2 Tf 31.50 689.89 Td (\(Memo|MultiLine|Multiline\)\(Text\)?\(Box|Edit\)?$) Tj ET
+232.93 683.89 m 232.93 698.89 l S
+0 g BT /F4 7.2 Tf 236.43 689.89 Td (WfTextBox) Tj ET
+351.57 683.89 m 351.57 698.89 l S
+0 g BT /F2 7.2 Tf 355.07 689.89 Td (Sets Multiline = "true" \(renders <textarea>\).) Tj ET
+0 G 0.6 w 28.00 668.89 539.28 15.00 re S
+0 g BT /F4 7.2 Tf 31.50 674.89 Td (Mask\(ed\)?\(Text|Edit|Box\)$) Tj ET
+232.93 668.89 m 232.93 683.89 l S
+0 g BT /F4 7.2 Tf 236.43 674.89 Td (WfMaskedTextBox) Tj ET
+351.57 668.89 m 351.57 683.89 l S
+0 g BT /F2 7.2 Tf 355.07 674.89 Td (Renders masked input box.) Tj ET
+0 G 0.6 w 28.00 653.89 539.28 15.00 re S
+0 g BT /F4 7.2 Tf 31.50 659.89 Td (\(Combo\(Box\)?|LookUp\(Edit\)?|DropDown\(List|Edit\)?\)$) Tj ET
+232.93 653.89 m 232.93 668.89 l S
+0 g BT /F4 7.2 Tf 236.43 659.89 Td (WfComboBox) Tj ET
+351.57 653.89 m 351.57 668.89 l S
+0 g BT /F2 7.2 Tf 355.07 659.89 Td (Maps LookUpEdit / custom dropdowns to WfComboBox.) Tj ET
+0 G 0.6 w 28.00 638.89 539.28 15.00 re S
+0 g BT /F4 7.2 Tf 31.50 644.89 Td (\(Data|Hierarchical|Banded|Advanced\)?Grid\(View|Control\)?$|FlexGrid$) Tj ET
+232.93 638.89 m 232.93 653.89 l S
+0 g BT /F4 7.2 Tf 236.43 644.89 Td (WfDataGrid) Tj ET
+351.57 638.89 m 351.57 653.89 l S
+0 g BT /F2 7.2 Tf 355.07 644.89 Td (Maps C1FlexGrid / DevExpress GridControl to WfDataGrid.) Tj ET
+0 G 0.6 w 28.00 623.89 539.28 15.00 re S
+0 g BT /F4 7.2 Tf 31.50 629.89 Td (Tree\(View|List\)?$) Tj ET
+232.93 623.89 m 232.93 638.89 l S
+0 g BT /F4 7.2 Tf 236.43 629.89 Td (WfTreeView) Tj ET
+351.57 623.89 m 351.57 638.89 l S
+0 g BT /F2 7.2 Tf 355.07 629.89 Td (Maps custom TreeList controls to WfTreeView.) Tj ET
+0 G 0.6 w 28.00 608.89 539.28 15.00 re S
+0 g BT /F4 7.2 Tf 31.50 614.89 Td (Colou?r\(Edit|Picker|Box|Selector|Combo\(Box\)?\)$) Tj ET
+232.93 608.89 m 232.93 623.89 l S
+0 g BT /F4 7.2 Tf 236.43 614.89 Td (WfColorPicker) Tj ET
+351.57 608.89 m 351.57 623.89 l S
+0 g BT /F2 7.2 Tf 355.07 614.89 Td (Maps third-party color pickers to WfColorPicker.) Tj ET
+0 G 0.6 w 28.00 593.89 539.28 15.00 re S
+0 g BT /F4 7.2 Tf 31.50 599.89 Td (Font\(Edit|Picker|Box|Selector|Combo\(Box\)?\)$) Tj ET
+232.93 593.89 m 232.93 608.89 l S
+0 g BT /F4 7.2 Tf 236.43 599.89 Td (WfFontPicker) Tj ET
+351.57 593.89 m 351.57 608.89 l S
+0 g BT /F2 7.2 Tf 355.07 599.89 Td (Maps third-party font pickers to WfFontPicker.) Tj ET
+0 G 0.6 w 28.00 569.39 539.28 24.50 re S
+0 g BT /F4 7.2 Tf 31.50 584.89 Td (Default Fallback \(any other unknown control\)) Tj ET
+232.93 569.39 m 232.93 593.89 l S
+0 g BT /F4 7.2 Tf 236.43 584.89 Td (WfPanel / WfLabel) Tj ET
+351.57 569.39 m 351.57 593.89 l S
+0 g BT /F2 7.2 Tf 355.07 584.89 Td (Renders WfPanel if the control has child controls, otherwise) Tj ET
+0 g BT /F2 7.2 Tf 355.07 575.39 Td (WfLabel.) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 563.53 13.00 Td (5) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 14883 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 3: 3. Complete Properties Reference of All Controls) Tj ET
+0 g BT /F3 7.5 Tf 544.78 823.89 Td (Page 6) Tj ET
+0 G 2 w
+28.00 807.89 m 567.28 807.89 l S
+0 g BT /F4 8.5 Tf 28.00 796.89 Td (CHAPTER 03) Tj ET
+0 g BT /F1 14 Tf 28.00 781.89 Td (3. COMPLETE PROPERTIES REFERENCE OF ALL CONTROLS) Tj ET
+0 G 1 w
+28.00 775.89 m 567.28 775.89 l S
+0 g BT /F2 9 Tf 28.00 763.89 Td (Every control in @wfm/ui-react and @wfm/ui-angular accepts common base properties \(id / controlId, className, tooltip\) in) Tj ET
+0 g BT /F2 9 Tf 28.00 752.29 Td (addition to its control-specific properties defined in controls.json. The table below documents the complete property contract) Tj ET
+0 g BT /F2 9 Tf 28.00 740.69 Td (of every control.) Tj ET
+0.9 g 0 G 1 w 28.00 711.09 539.28 15.00 re B 0 g
+0 g BT /F1 7 Tf 31.50 715.59 Td (COMPONENT) Tj ET
+119.68 711.09 m 119.68 726.09 l S
+0 g BT /F1 7 Tf 123.18 715.59 Td (PROPERTY NAME & TYPE) Tj ET
+270.68 711.09 m 270.68 726.09 l S
+0 g BT /F1 7 Tf 274.18 715.59 Td (WINFORMS SOURCE \(FROM\)) Tj ET
+373.14 711.09 m 373.14 726.09 l S
+0 g BT /F1 7 Tf 376.64 715.59 Td (TRANSFORM & DETAILED BEHAVIOR) Tj ET
+0 G 0.6 w 28.00 677.69 539.28 33.40 re S
+0 g BT /F4 7 Tf 31.50 702.29 Td (All Controls) Tj ET
+119.68 677.69 m 119.68 711.09 l S
+0 g BT /F4 7 Tf 123.18 702.29 Td (id?: string \(React\) controlId?:) Tj ET
+0 g BT /F4 7 Tf 123.18 692.99 Td (string \(Angular\) className?:) Tj ET
+0 g BT /F4 7 Tf 123.18 683.69 Td (string tooltip?: string) Tj ET
+270.68 677.69 m 270.68 711.09 l S
+0 g BT /F2 7 Tf 274.18 702.29 Td (Name \(Layout class\)) Tj ET
+0 g BT /F2 7 Tf 274.18 692.99 Td (ToolTipText) Tj ET
+373.14 677.69 m 373.14 711.09 l S
+0 g BT /F2 7 Tf 376.64 702.29 Td (Sets DOM id attribute, appends CSS layout classes) Tj ET
+0 g BT /F2 7 Tf 376.64 692.99 Td (\(.wfm-row, .wfm-fill\), and sets native title tooltip.) Tj ET
+0 G 0.6 w 28.00 644.29 539.28 33.40 re S
+0 g BT /F4 7 Tf 31.50 668.89 Td (WfForm) Tj ET
+119.68 644.29 m 119.68 677.69 l S
+0 g BT /F4 7 Tf 123.18 668.89 Td (title?: string acceptButtonId?:) Tj ET
+0 g BT /F4 7 Tf 123.18 659.59 Td (string cancelButtonId?: string) Tj ET
+270.68 644.29 m 270.68 677.69 l S
+0 g BT /F2 7 Tf 274.18 668.89 Td (Text AcceptButton) Tj ET
+0 g BT /F2 7 Tf 274.18 659.59 Td (CancelButton) Tj ET
+373.14 644.29 m 373.14 677.69 l S
+0 g BT /F2 7 Tf 376.64 668.89 Td (Renders <h1 class="wf-form-title">. Pressing Enter) Tj ET
+0 g BT /F2 7 Tf 376.64 659.59 Td (triggers the button with id=acceptButtonId; pressing) Tj ET
+0 g BT /F2 7 Tf 376.64 650.29 Td (Escape triggers cancelButtonId.) Tj ET
+0 G 0.6 w 28.00 610.89 539.28 33.40 re S
+0 g BT /F4 7 Tf 31.50 635.49 Td (WfMenuItem) Tj ET
+119.68 610.89 m 119.68 644.29 l S
+0 g BT /F4 7 Tf 123.18 635.49 Td (text?: string shortcut?: string) Tj ET
+0 g BT /F4 7 Tf 123.18 626.19 Td (icon?: string checked?: boolean) Tj ET
+0 g BT /F4 7 Tf 123.18 616.89 Td (disabled?: boolean) Tj ET
+270.68 610.89 m 270.68 644.29 l S
+0 g BT /F2 7 Tf 274.18 635.49 Td (Text ShortcutKeys Image /) Tj ET
+0 g BT /F2 7 Tf 274.18 626.19 Td (ImageKey Checked Enabled) Tj ET
+373.14 610.89 m 373.14 644.29 l S
+0 g BT /F2 7 Tf 376.64 635.49 Td (text uses mnemonic transform. icon renders a 16x16 PNG) Tj ET
+0 g BT /F2 7 Tf 376.64 626.19 Td (before the label. Children <WfMenuItem> render inside a) Tj ET
+0 g BT /F2 7 Tf 376.64 616.89 Td (popup submenu.) Tj ET
+0 G 0.6 w 28.00 568.19 539.28 42.70 re S
+0 g BT /F4 7 Tf 31.50 602.09 Td (WfToolbarButton) Tj ET
+0 g BT /F4 7 Tf 31.50 592.79 Td (WfDropDownButton) Tj ET
+119.68 568.19 m 119.68 610.89 l S
+0 g BT /F4 7 Tf 123.18 602.09 Td (text?: string tooltip?: string) Tj ET
+0 g BT /F4 7 Tf 123.18 592.79 Td (icon?: string displayStyle?:) Tj ET
+0 g BT /F4 7 Tf 123.18 583.49 Td ("image"|"text"|"imageAndText") Tj ET
+0 g BT /F4 7 Tf 123.18 574.19 Td (disabled?: boolean split?: boolean) Tj ET
+270.68 568.19 m 270.68 610.89 l S
+0 g BT /F2 7 Tf 274.18 602.09 Td (Text ToolTipText Image /) Tj ET
+0 g BT /F2 7 Tf 274.18 592.79 Td (ImageIndex DisplayStyle) Tj ET
+0 g BT /F2 7 Tf 274.18 583.49 Td (Enabled \(SplitButton\)) Tj ET
+373.14 568.19 m 373.14 610.89 l S
+0 g BT /F2 7 Tf 376.64 602.09 Td (Controls whether icon only, text only, or both are) Tj ET
+0 g BT /F2 7 Tf 376.64 592.79 Td (shown. WfDropDownButton opens a menu of child) Tj ET
+0 g BT /F2 7 Tf 376.64 583.49 Td (WfMenuItems; split=true renders a separate arrow button.) Tj ET
+0 G 0.6 w 28.00 544.09 539.28 24.10 re S
+0 g BT /F4 7 Tf 31.50 559.39 Td (WfPanel) Tj ET
+119.68 544.09 m 119.68 568.19 l S
+0 g BT /F4 7 Tf 123.18 559.39 Td (visible?: boolean) Tj ET
+270.68 544.09 m 270.68 568.19 l S
+0 g BT /F2 7 Tf 274.18 559.39 Td (Visible) Tj ET
+373.14 544.09 m 373.14 568.19 l S
+0 g BT /F2 7 Tf 376.64 559.39 Td (bool transform. When visible={false}, returns null) Tj ET
+0 g BT /F2 7 Tf 376.64 550.09 Td (\(unmounted from DOM\).) Tj ET
+0 G 0.6 w 28.00 519.99 539.28 24.10 re S
+0 g BT /F4 7 Tf 31.50 535.29 Td (WfGroupBox) Tj ET
+119.68 519.99 m 119.68 544.09 l S
+0 g BT /F4 7 Tf 123.18 535.29 Td (title?: string visible?: boolean) Tj ET
+0 g BT /F4 7 Tf 123.18 525.99 Td (disabled?: boolean) Tj ET
+270.68 519.99 m 270.68 544.09 l S
+0 g BT /F2 7 Tf 274.18 535.29 Td (Text Visible Enabled \(invert\)) Tj ET
+373.14 519.99 m 373.14 544.09 l S
+0 g BT /F2 7 Tf 376.64 535.29 Td (Renders <fieldset) Tj ET
+0 g BT /F2 7 Tf 376.64 525.99 Td (disabled={disabled}><legend>{title}</legend>...</fieldset>.) Tj ET
+0 G 0.6 w 28.00 486.59 539.28 33.40 re S
+0 g BT /F4 7 Tf 31.50 511.19 Td (WfSplit) Tj ET
+119.68 486.59 m 119.68 519.99 l S
+0 g BT /F4 7 Tf 123.18 511.19 Td (orientation?:) Tj ET
+0 g BT /F4 7 Tf 123.18 501.89 Td ("horizontal"|"vertical") Tj ET
+0 g BT /F4 7 Tf 123.18 492.59 Td (splitterDistance?: number) Tj ET
+270.68 486.59 m 270.68 519.99 l S
+0 g BT /F2 7 Tf 274.18 511.19 Td (Orientation SplitterDistance) Tj ET
+373.14 486.59 m 373.14 519.99 l S
+0 g BT /F2 7 Tf 376.64 511.19 Td (Sets CSS grid template columns \(vertical split\) or rows) Tj ET
+0 g BT /F2 7 Tf 376.64 501.89 Td (\(horizontal split\) with first pane sized to) Tj ET
+0 g BT /F2 7 Tf 376.64 492.59 Td (splitterDistance px.) Tj ET
+0 G 0.6 w 28.00 443.89 539.28 42.70 re S
+0 g BT /F4 7 Tf 31.50 477.79 Td (WfTabs & WfTabPage) Tj ET
+119.68 443.89 m 119.68 486.59 l S
+0 g BT /F4 7 Tf 123.18 477.79 Td (selectedIndex?: number \(WfTabs\)) Tj ET
+0 g BT /F4 7 Tf 123.18 468.49 Td (title?: string \(WfTabPage\)) Tj ET
+0 g BT /F4 7 Tf 123.18 459.19 Td (disabled?: boolean visible?:) Tj ET
+0 g BT /F4 7 Tf 123.18 449.89 Td (boolean icon?: string) Tj ET
+270.68 443.89 m 270.68 486.59 l S
+0 g BT /F2 7 Tf 274.18 477.79 Td (SelectedIndex Text Enabled) Tj ET
+0 g BT /F2 7 Tf 274.18 468.49 Td (\(invert\) Visible ImageKey /) Tj ET
+0 g BT /F2 7 Tf 274.18 459.19 Td (ImageIndex) Tj ET
+373.14 443.89 m 373.14 486.59 l S
+0 g BT /F2 7 Tf 376.64 477.79 Td (All WfTabPage children stay mounted in the DOM \(hidden) Tj ET
+0 g BT /F2 7 Tf 376.64 468.49 Td (attribute toggles inactive tabs\) so child state is) Tj ET
+0 g BT /F2 7 Tf 376.64 459.19 Td (preserved across tab switches.) Tj ET
+0 G 0.6 w 28.00 419.79 539.28 24.10 re S
+0 g BT /F4 7 Tf 31.50 435.09 Td (WfDynamicHost) Tj ET
+119.68 419.79 m 119.68 443.89 l S
+0 g BT /F4 7 Tf 123.18 435.09 Td (controls: WfDynamicControl[]) Tj ET
+270.68 419.79 m 270.68 443.89 l S
+0 g BT /F2 7 Tf 274.18 435.09 Td (\(Runtime Controls.Add\)) Tj ET
+373.14 419.79 m 373.14 443.89 l S
+0 g BT /F2 7 Tf 376.64 435.09 Td (Renders an array of dynamic component descriptors) Tj ET
+0 g BT /F2 7 Tf 376.64 425.79 Td (created with wfDynamicControl\(Component, props\).) Tj ET
+0 G 0.6 w 28.00 395.69 539.28 24.10 re S
+0 g BT /F4 7 Tf 31.50 410.99 Td (WfLabel) Tj ET
+119.68 395.69 m 119.68 419.79 l S
+0 g BT /F4 7 Tf 123.18 410.99 Td (text?: string htmlFor?: string) Tj ET
+270.68 395.69 m 270.68 419.79 l S
+0 g BT /F2 7 Tf 274.18 410.99 Td (Text \(Target input id\)) Tj ET
+373.14 395.69 m 373.14 419.79 l S
+0 g BT /F2 7 Tf 376.64 410.99 Td (Renders <label class="wf-label"> with underlined) Tj ET
+0 g BT /F2 7 Tf 376.64 401.69 Td (mnemonic character.) Tj ET
+0 G 0.6 w 28.00 362.29 539.28 33.40 re S
+0 g BT /F4 7 Tf 31.50 386.89 Td (WfButton) Tj ET
+119.68 362.29 m 119.68 395.69 l S
+0 g BT /F4 7 Tf 123.18 386.89 Td (text?: string variant?:) Tj ET
+0 g BT /F4 7 Tf 123.18 377.59 Td ("default"|"primary" disabled?:) Tj ET
+0 g BT /F4 7 Tf 123.18 368.29 Td (boolean) Tj ET
+270.68 362.29 m 270.68 395.69 l S
+0 g BT /F2 7 Tf 274.18 386.89 Td (Text \(AcceptButton\) Enabled) Tj ET
+0 g BT /F2 7 Tf 274.18 377.59 Td (\(invert\)) Tj ET
+373.14 362.29 m 373.14 395.69 l S
+0 g BT /F2 7 Tf 376.64 386.89 Td (Renders <button type="button"> with accessKey extracted) Tj ET
+0 g BT /F2 7 Tf 376.64 377.59 Td (from mnemonic "&".) Tj ET
+0 G 0.6 w 28.00 338.19 539.28 24.10 re S
+0 g BT /F4 7 Tf 31.50 353.49 Td (WfLinkLabel) Tj ET
+119.68 338.19 m 119.68 362.29 l S
+0 g BT /F4 7 Tf 123.18 353.49 Td (text?: string disabled?: boolean) Tj ET
+270.68 338.19 m 270.68 362.29 l S
+0 g BT /F2 7 Tf 274.18 353.49 Td (Text Enabled \(invert\)) Tj ET
+373.14 338.19 m 373.14 362.29 l S
+0 g BT /F2 7 Tf 376.64 353.49 Td (Renders <a href="#" role="link"> with underlined) Tj ET
+0 g BT /F2 7 Tf 376.64 344.19 Td (mnemonic text.) Tj ET
+0 G 0.6 w 28.00 258.29 539.28 79.90 re S
+0 g BT /F4 7 Tf 31.50 329.39 Td (WfTextBox) Tj ET
+119.68 258.29 m 119.68 338.19 l S
+0 g BT /F4 7 Tf 123.18 329.39 Td (value?: string placeholder?:) Tj ET
+0 g BT /F4 7 Tf 123.18 320.09 Td (string readOnly?: boolean) Tj ET
+0 g BT /F4 7 Tf 123.18 310.79 Td (password?: boolean multiline?:) Tj ET
+0 g BT /F4 7 Tf 123.18 301.49 Td (boolean maxLength?: number) Tj ET
+0 g BT /F4 7 Tf 123.18 292.19 Td (inputRule?: "letters"|"number") Tj ET
+0 g BT /F4 7 Tf 123.18 282.89 Td (allowFloat?: boolean) Tj ET
+0 g BT /F4 7 Tf 123.18 273.59 Td (allowNegative?: boolean disabled?:) Tj ET
+0 g BT /F4 7 Tf 123.18 264.29 Td (boolean) Tj ET
+270.68 258.29 m 270.68 338.19 l S
+0 g BT /F2 7 Tf 274.18 329.39 Td (Text PlaceholderText ReadOnly) Tj ET
+0 g BT /F2 7 Tf 274.18 320.09 Td (UseSystemPasswordChar) Tj ET
+0 g BT /F2 7 Tf 274.18 310.79 Td (Multiline MaxLength InputRule) Tj ET
+0 g BT /F2 7 Tf 274.18 301.49 Td (AllowFloat AllowNegative) Tj ET
+0 g BT /F2 7 Tf 274.18 292.19 Td (Enabled \(invert\)) Tj ET
+373.14 258.29 m 373.14 338.19 l S
+0 g BT /F2 7 Tf 376.64 329.39 Td (Renders <input type="text|password"> or <textarea> \(when) Tj ET
+0 g BT /F2 7 Tf 376.64 320.09 Td (multiline=true\). When inputRule is set, wfFilterInput) Tj ET
+0 g BT /F2 7 Tf 376.64 310.79 Td (filters keystrokes and clipboard pastes in real time.) Tj ET
+0 G 0.6 w 28.00 224.89 539.28 33.40 re S
+0 g BT /F4 7 Tf 31.50 249.49 Td (WfMaskedTextBox) Tj ET
+119.68 224.89 m 119.68 258.29 l S
+0 g BT /F4 7 Tf 123.18 249.49 Td (value?: string mask?: string) Tj ET
+0 g BT /F4 7 Tf 123.18 240.19 Td (readOnly?: boolean disabled?:) Tj ET
+0 g BT /F4 7 Tf 123.18 230.89 Td (boolean) Tj ET
+270.68 224.89 m 270.68 258.29 l S
+0 g BT /F2 7 Tf 274.18 249.49 Td (Text Mask ReadOnly Enabled) Tj ET
+0 g BT /F2 7 Tf 274.18 240.19 Td (\(invert\)) Tj ET
+373.14 224.89 m 373.14 258.29 l S
+0 g BT /F2 7 Tf 376.64 249.49 Td (Applies WinForms mask syntax via applyMask\(\) on every) Tj ET
+0 g BT /F2 7 Tf 376.64 240.19 Td (input event and uses mask as placeholder.) Tj ET
+0 G 0.6 w 28.00 200.79 539.28 24.10 re S
+0 g BT /F4 7 Tf 31.50 216.09 Td (WfRichTextBox) Tj ET
+119.68 200.79 m 119.68 224.89 l S
+0 g BT /F4 7 Tf 123.18 216.09 Td (value?: string readOnly?: boolean) Tj ET
+0 g BT /F4 7 Tf 123.18 206.79 Td (disabled?: boolean) Tj ET
+270.68 200.79 m 270.68 224.89 l S
+0 g BT /F2 7 Tf 274.18 216.09 Td (Text ReadOnly Enabled) Tj ET
+0 g BT /F2 7 Tf 274.18 206.79 Td (\(invert\)) Tj ET
+373.14 200.79 m 373.14 224.89 l S
+0 g BT /F2 7 Tf 376.64 216.09 Td (Renders multi-line <textarea rows={6}) Tj ET
+0 g BT /F2 7 Tf 376.64 206.79 Td (class="wf-richtextbox">.) Tj ET
+0 G 0.6 w 28.00 148.79 539.28 52.00 re S
+0 g BT /F4 7 Tf 31.50 191.99 Td (WfComboBox) Tj ET
+119.68 148.79 m 119.68 200.79 l S
+0 g BT /F4 7 Tf 123.18 191.99 Td (items?: string[] value?: string) Tj ET
+0 g BT /F4 7 Tf 123.18 182.69 Td (disabled?: boolean columns?:) Tj ET
+0 g BT /F4 7 Tf 123.18 173.39 Td (WfComboColumn[] rows?: GridRow[]) Tj ET
+0 g BT /F4 7 Tf 123.18 164.09 Td (valueField?: string displayField?:) Tj ET
+0 g BT /F4 7 Tf 123.18 154.79 Td (string) Tj ET
+270.68 148.79 m 270.68 200.79 l S
+0 g BT /F2 7 Tf 274.18 191.99 Td (Items Text Enabled \(invert\)) Tj ET
+0 g BT /F2 7 Tf 274.18 182.69 Td (\(Multi-column lookup\)) Tj ET
+373.14 148.79 m 373.14 200.79 l S
+0 g BT /F2 7 Tf 376.64 191.99 Td (Standard mode renders native <select>. When columns) Tj ET
+0 g BT /F2 7 Tf 376.64 182.69 Td (\({field, header, width}[]\) is passed, renders a) Tj ET
+0 g BT /F2 7 Tf 376.64 173.39 Td (multi-column grid lookup popup with keyboard navigation.) Tj ET
+0 G 0.6 w 28.00 124.69 539.28 24.10 re S
+0 g BT /F4 7 Tf 31.50 139.99 Td (WfListBox) Tj ET
+119.68 124.69 m 119.68 148.79 l S
+0 g BT /F4 7 Tf 123.18 139.99 Td (items?: string[] value?: string) Tj ET
+0 g BT /F4 7 Tf 123.18 130.69 Td (size?: number disabled?: boolean) Tj ET
+270.68 124.69 m 270.68 148.79 l S
+0 g BT /F2 7 Tf 274.18 139.99 Td (Items Text \(Default 5\)) Tj ET
+0 g BT /F2 7 Tf 274.18 130.69 Td (Enabled \(invert\)) Tj ET
+373.14 124.69 m 373.14 148.79 l S
+0 g BT /F2 7 Tf 376.64 139.99 Td (Renders <select size={size} class="wf-listbox"> showing) Tj ET
+0 g BT /F2 7 Tf 376.64 130.69 Td (multiple rows at once.) Tj ET
+0 G 0.6 w 28.00 91.29 539.28 33.40 re S
+0 g BT /F4 7 Tf 31.50 115.89 Td (WfCheckedListBox) Tj ET
+119.68 91.29 m 119.68 124.69 l S
+0 g BT /F4 7 Tf 123.18 115.89 Td (items?: string[] checkedIndices?:) Tj ET
+0 g BT /F4 7 Tf 123.18 106.59 Td (number[] value?: string disabled?:) Tj ET
+0 g BT /F4 7 Tf 123.18 97.29 Td (boolean) Tj ET
+270.68 91.29 m 270.68 124.69 l S
+0 g BT /F2 7 Tf 274.18 115.89 Td (Items CheckedIndices Text) Tj ET
+0 g BT /F2 7 Tf 274.18 106.59 Td (Enabled \(invert\)) Tj ET
+373.14 91.29 m 373.14 124.69 l S
+0 g BT /F2 7 Tf 376.64 115.89 Td (Renders role="listbox" where each item has a checkbox) Tj ET
+0 g BT /F2 7 Tf 376.64 106.59 Td (bound to checkedIndices.) Tj ET
+0 G 0.6 w 28.00 67.19 539.28 24.10 re S
+0 g BT /F4 7 Tf 31.50 82.49 Td (WfCheckBox) Tj ET
+119.68 67.19 m 119.68 91.29 l S
+0 g BT /F4 7 Tf 123.18 82.49 Td (text?: string checked?: boolean) Tj ET
+0 g BT /F4 7 Tf 123.18 73.19 Td (disabled?: boolean) Tj ET
+270.68 67.19 m 270.68 91.29 l S
+0 g BT /F2 7 Tf 274.18 82.49 Td (Text Checked Enabled \(invert\)) Tj ET
+373.14 67.19 m 373.14 91.29 l S
+0 g BT /F2 7 Tf 376.64 82.49 Td (Renders <label class="wf-checkbox"><input) Tj ET
+0 g BT /F2 7 Tf 376.64 73.19 Td (type="checkbox" />...</label>.) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 563.53 13.00 Td (6) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 10229 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 3: 3. Complete Properties Reference of All Controls) Tj ET
+0 g BT /F3 7.5 Tf 544.78 823.89 Td (Page 7) Tj ET
+0.9 g 0 G 1 w 28.00 792.89 539.28 15.00 re B 0 g
+0 g BT /F1 7 Tf 31.50 797.39 Td (COMPONENT) Tj ET
+119.68 792.89 m 119.68 807.89 l S
+0 g BT /F1 7 Tf 123.18 797.39 Td (PROPERTY NAME & TYPE) Tj ET
+270.68 792.89 m 270.68 807.89 l S
+0 g BT /F1 7 Tf 274.18 797.39 Td (WINFORMS SOURCE \(FROM\)) Tj ET
+373.14 792.89 m 373.14 807.89 l S
+0 g BT /F1 7 Tf 376.64 797.39 Td (TRANSFORM & DETAILED BEHAVIOR) Tj ET
+0 G 0.6 w 28.00 759.49 539.28 33.40 re S
+0 g BT /F4 7 Tf 31.50 784.09 Td (WfRadioButton) Tj ET
+119.68 759.49 m 119.68 792.89 l S
+0 g BT /F4 7 Tf 123.18 784.09 Td (text?: string checked?: boolean) Tj ET
+0 g BT /F4 7 Tf 123.18 774.79 Td (group?: string disabled?: boolean) Tj ET
+270.68 759.49 m 270.68 792.89 l S
+0 g BT /F2 7 Tf 274.18 784.09 Td (Text Checked \(Parent) Tj ET
+0 g BT /F2 7 Tf 274.18 774.79 Td (container id\) Enabled) Tj ET
+0 g BT /F2 7 Tf 274.18 765.49 Td (\(invert\)) Tj ET
+373.14 759.49 m 373.14 792.89 l S
+0 g BT /F2 7 Tf 376.64 784.09 Td (Renders <input type="radio" name={group}>; radio buttons) Tj ET
+0 g BT /F2 7 Tf 376.64 774.79 Td (in the same parent container share one group name.) Tj ET
+0 G 0.6 w 28.00 716.79 539.28 42.70 re S
+0 g BT /F4 7 Tf 31.50 750.69 Td (WfDateTimePicker) Tj ET
+119.68 716.79 m 119.68 759.49 l S
+0 g BT /F4 7 Tf 123.18 750.69 Td (value?: string kind?:) Tj ET
+0 g BT /F4 7 Tf 123.18 741.39 Td ("date"|"datetime"|"time" minDate?:) Tj ET
+0 g BT /F4 7 Tf 123.18 732.09 Td (string maxDate?: string disabled?:) Tj ET
+0 g BT /F4 7 Tf 123.18 722.79 Td (boolean) Tj ET
+270.68 716.79 m 270.68 759.49 l S
+0 g BT /F2 7 Tf 274.18 750.69 Td (Value \(ISO\) Format /) Tj ET
+0 g BT /F2 7 Tf 274.18 741.39 Td (CustomFormat MinDate MaxDate) Tj ET
+0 g BT /F2 7 Tf 274.18 732.09 Td (Enabled \(invert\)) Tj ET
+373.14 716.79 m 373.14 759.49 l S
+0 g BT /F2 7 Tf 376.64 750.69 Td (Renders <input type="date | datetime-local | time">) Tj ET
+0 g BT /F2 7 Tf 376.64 741.39 Td (converting ISO strings automatically.) Tj ET
+0 G 0.6 w 28.00 692.69 539.28 24.10 re S
+0 g BT /F4 7 Tf 31.50 707.99 Td (WfMonthCalendar) Tj ET
+119.68 692.69 m 119.68 716.79 l S
+0 g BT /F4 7 Tf 123.18 707.99 Td (value?: string disabled?: boolean) Tj ET
+270.68 692.69 m 270.68 716.79 l S
+0 g BT /F2 7 Tf 274.18 707.99 Td (SelectionStart Enabled) Tj ET
+0 g BT /F2 7 Tf 274.18 698.69 Td (\(invert\)) Tj ET
+373.14 692.69 m 373.14 716.79 l S
+0 g BT /F2 7 Tf 376.64 707.99 Td (Renders full month grid calendar with Previous/Next) Tj ET
+0 g BT /F2 7 Tf 376.64 698.69 Td (month navigation buttons; value is YYYY-MM-DD.) Tj ET
+0 G 0.6 w 28.00 649.99 539.28 42.70 re S
+0 g BT /F4 7 Tf 31.50 683.89 Td (WfNumericUpDown) Tj ET
+119.68 649.99 m 119.68 692.69 l S
+0 g BT /F4 7 Tf 123.18 683.89 Td (value?: number min?: number max?:) Tj ET
+0 g BT /F4 7 Tf 123.18 674.59 Td (number step?: number decimals?:) Tj ET
+0 g BT /F4 7 Tf 123.18 665.29 Td (number readOnly?: boolean) Tj ET
+0 g BT /F4 7 Tf 123.18 655.99 Td (disabled?: boolean) Tj ET
+270.68 649.99 m 270.68 692.69 l S
+0 g BT /F2 7 Tf 274.18 683.89 Td (Value Minimum Maximum) Tj ET
+0 g BT /F2 7 Tf 274.18 674.59 Td (Increment DecimalPlaces) Tj ET
+0 g BT /F2 7 Tf 274.18 665.29 Td (ReadOnly Enabled \(invert\)) Tj ET
+373.14 649.99 m 373.14 692.69 l S
+0 g BT /F2 7 Tf 376.64 683.89 Td (Renders <input type="number"> clamping entered values) Tj ET
+0 g BT /F2 7 Tf 376.64 674.59 Td (between min and max and rounding to decimals.) Tj ET
+0 G 0.6 w 28.00 616.59 539.28 33.40 re S
+0 g BT /F4 7 Tf 31.50 641.19 Td (WfDomainUpDown) Tj ET
+119.68 616.59 m 119.68 649.99 l S
+0 g BT /F4 7 Tf 123.18 641.19 Td (items?: string[] value?: string) Tj ET
+0 g BT /F4 7 Tf 123.18 631.89 Td (readOnly?: boolean disabled?:) Tj ET
+0 g BT /F4 7 Tf 123.18 622.59 Td (boolean) Tj ET
+270.68 616.59 m 270.68 649.99 l S
+0 g BT /F2 7 Tf 274.18 641.19 Td (Items Text ReadOnly Enabled) Tj ET
+0 g BT /F2 7 Tf 274.18 631.89 Td (\(invert\)) Tj ET
+373.14 616.59 m 373.14 649.99 l S
+0 g BT /F2 7 Tf 376.64 641.19 Td (Renders spinbutton input with Up/Down buttons cycling) Tj ET
+0 g BT /F2 7 Tf 376.64 631.89 Td (through items[].) Tj ET
+0 G 0.6 w 28.00 573.89 539.28 42.70 re S
+0 g BT /F4 7 Tf 31.50 607.79 Td (WfTrackBar &) Tj ET
+0 g BT /F4 7 Tf 31.50 598.49 Td (WfScrollBar) Tj ET
+119.68 573.89 m 119.68 616.59 l S
+0 g BT /F4 7 Tf 123.18 607.79 Td (value?: number min?: number max?:) Tj ET
+0 g BT /F4 7 Tf 123.18 598.49 Td (number step?: number orientation?:) Tj ET
+0 g BT /F4 7 Tf 123.18 589.19 Td ("horizontal"|"vertical" disabled?:) Tj ET
+0 g BT /F4 7 Tf 123.18 579.89 Td (boolean) Tj ET
+270.68 573.89 m 270.68 616.59 l S
+0 g BT /F2 7 Tf 274.18 607.79 Td (Value Minimum Maximum) Tj ET
+0 g BT /F2 7 Tf 274.18 598.49 Td (SmallChange Orientation) Tj ET
+0 g BT /F2 7 Tf 274.18 589.19 Td (Enabled \(invert\)) Tj ET
+373.14 573.89 m 373.14 616.59 l S
+0 g BT /F2 7 Tf 376.64 607.79 Td (Renders <input type="range"> styled as a slider) Tj ET
+0 g BT /F2 7 Tf 376.64 598.49 Td (\(WfTrackBar\) or scrollbar \(WfScrollBar\).) Tj ET
+0 G 0.6 w 28.00 549.79 539.28 24.10 re S
+0 g BT /F4 7 Tf 31.50 565.09 Td (WfProgress) Tj ET
+119.68 549.79 m 119.68 573.89 l S
+0 g BT /F4 7 Tf 123.18 565.09 Td (value?: number max?: number) Tj ET
+270.68 549.79 m 270.68 573.89 l S
+0 g BT /F2 7 Tf 274.18 565.09 Td (Value Maximum \(default 100\)) Tj ET
+373.14 549.79 m 373.14 573.89 l S
+0 g BT /F2 7 Tf 376.64 565.09 Td (Renders <progress class="wf-progress" value={value}) Tj ET
+0 g BT /F2 7 Tf 376.64 555.79 Td (max={max} />.) Tj ET
+0 G 0.6 w 28.00 525.69 539.28 24.10 re S
+0 g BT /F4 7 Tf 31.50 540.99 Td (WfPictureBox) Tj ET
+119.68 525.69 m 119.68 549.79 l S
+0 g BT /F4 7 Tf 123.18 540.99 Td (src?: string alt?: string fit?:) Tj ET
+0 g BT /F4 7 Tf 123.18 531.69 Td ("contain"|"fill"|"none"|"cover") Tj ET
+270.68 525.69 m 270.68 549.79 l S
+0 g BT /F2 7 Tf 274.18 540.99 Td (ImageLocation / Image Name) Tj ET
+0 g BT /F2 7 Tf 274.18 531.69 Td (SizeMode) Tj ET
+373.14 525.69 m 373.14 549.79 l S
+0 g BT /F2 7 Tf 376.64 540.99 Td (Renders <img class="wf-picturebox"> with CSS object-fit) Tj ET
+0 g BT /F2 7 Tf 376.64 531.69 Td (mapped from WinForms PictureBoxSizeMode.) Tj ET
+0 G 0.6 w 28.00 501.59 539.28 24.10 re S
+0 g BT /F4 7 Tf 31.50 516.89 Td (WfColorPicker &) Tj ET
+0 g BT /F4 7 Tf 31.50 507.59 Td (WfFontPicker) Tj ET
+119.68 501.59 m 119.68 525.69 l S
+0 g BT /F4 7 Tf 123.18 516.89 Td (value?: string disabled?: boolean) Tj ET
+270.68 501.59 m 270.68 525.69 l S
+0 g BT /F2 7 Tf 274.18 516.89 Td (Color / FontFamily Enabled) Tj ET
+0 g BT /F2 7 Tf 274.18 507.59 Td (\(invert\)) Tj ET
+373.14 501.59 m 373.14 525.69 l S
+0 g BT /F2 7 Tf 376.64 516.89 Td (WfColorPicker renders <input type="color">; WfFontPicker) Tj ET
+0 g BT /F2 7 Tf 376.64 507.59 Td (renders font family dropdown + live preview.) Tj ET
+0 G 0.6 w 28.00 440.29 539.28 61.30 re S
+0 g BT /F4 7 Tf 31.50 492.79 Td (WfDataGrid) Tj ET
+119.68 440.29 m 119.68 501.59 l S
+0 g BT /F4 7 Tf 123.18 492.79 Td (rows: GridRow[] columns:) Tj ET
+0 g BT /F4 7 Tf 123.18 483.49 Td (WfGridColumn[] selectionMode?:) Tj ET
+0 g BT /F4 7 Tf 123.18 474.19 Td ("none"|"single"|"multi" sortable?:) Tj ET
+0 g BT /F4 7 Tf 123.18 464.89 Td (boolean readOnly?: boolean) Tj ET
+0 g BT /F4 7 Tf 123.18 455.59 Td (rowKey?: string pageSize?: number) Tj ET
+0 g BT /F4 7 Tf 123.18 446.29 Td (resizable?: boolean) Tj ET
+270.68 440.29 m 270.68 501.59 l S
+0 g BT /F2 7 Tf 274.18 492.79 Td (\(Page model rows\) Columns) Tj ET
+0 g BT /F2 7 Tf 274.18 483.49 Td (MultiSelect \(Default true\)) Tj ET
+0 g BT /F2 7 Tf 274.18 474.19 Td (ReadOnly \(Row ID field\)) Tj ET
+0 g BT /F2 7 Tf 274.18 464.89 Td (\(Paging\) \(Default true\)) Tj ET
+373.14 440.29 m 373.14 501.59 l S
+0 g BT /F2 7 Tf 376.64 492.79 Td (Each WfGridColumn has { field, header, width?, format?,) Tj ET
+0 g BT /F2 7 Tf 376.64 483.49 Td (editable?, formatter? }. Supports header click sorting,) Tj ET
+0 g BT /F2 7 Tf 376.64 474.19 Td (drag column resizing, F2/double-click inline editing,) Tj ET
+0 g BT /F2 7 Tf 376.64 464.89 Td (checkbox boolean cells, and pagination.) Tj ET
+0 G 0.6 w 28.00 388.29 539.28 52.00 re S
+0 g BT /F4 7 Tf 31.50 431.49 Td (WfListView) Tj ET
+119.68 388.29 m 119.68 440.29 l S
+0 g BT /F4 7 Tf 123.18 431.49 Td (columns: WfListColumn[] items:) Tj ET
+0 g BT /F4 7 Tf 123.18 422.19 Td (WfListItem[] checkBoxes?: boolean) Tj ET
+0 g BT /F4 7 Tf 123.18 412.89 Td (imageList?: WfImageList) Tj ET
+0 g BT /F4 7 Tf 123.18 403.59 Td (multiSelect?: boolean disabled?:) Tj ET
+0 g BT /F4 7 Tf 123.18 394.29 Td (boolean) Tj ET
+270.68 388.29 m 270.68 440.29 l S
+0 g BT /F2 7 Tf 274.18 431.49 Td (Columns Items CheckBoxes) Tj ET
+0 g BT /F2 7 Tf 274.18 422.19 Td (SmallImageList MultiSelect) Tj ET
+0 g BT /F2 7 Tf 274.18 412.89 Td (Enabled \(invert\)) Tj ET
+373.14 388.29 m 373.14 440.29 l S
+0 g BT /F2 7 Tf 376.64 431.49 Td (Renders multi-column details table. Each WfListItem has) Tj ET
+0 g BT /F2 7 Tf 376.64 422.19 Td ({ text, subItems[], checked, selected, tag, imageKey,) Tj ET
+0 g BT /F2 7 Tf 376.64 412.89 Td (imageIndex }.) Tj ET
+0 G 0.6 w 28.00 345.59 539.28 42.70 re S
+0 g BT /F4 7 Tf 31.50 379.49 Td (WfTreeView) Tj ET
+119.68 345.59 m 119.68 388.29 l S
+0 g BT /F4 7 Tf 123.18 379.49 Td (nodes: WfTreeNode[] selectedNode?:) Tj ET
+0 g BT /F4 7 Tf 123.18 370.19 Td (WfTreeNode | null imageList?:) Tj ET
+0 g BT /F4 7 Tf 123.18 360.89 Td (WfImageList checkBoxes?: boolean) Tj ET
+0 g BT /F4 7 Tf 123.18 351.59 Td (disabled?: boolean) Tj ET
+270.68 345.59 m 270.68 388.29 l S
+0 g BT /F2 7 Tf 274.18 379.49 Td (Nodes SelectedNode ImageList) Tj ET
+0 g BT /F2 7 Tf 274.18 370.19 Td (CheckBoxes Enabled \(invert\)) Tj ET
+373.14 345.59 m 373.14 388.29 l S
+0 g BT /F2 7 Tf 376.64 379.49 Td (Renders hierarchical tree. Each WfTreeNode has { text,) Tj ET
+0 g BT /F2 7 Tf 376.64 370.19 Td (name?, tag?, checked?, expanded?, icon?, imageKey?,) Tj ET
+0 g BT /F2 7 Tf 376.64 360.89 Td (imageIndex?, hasChildren?, nodes: WfTreeNode[] }.) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 563.53 13.00 Td (7) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 12980 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 4: 4. Methods, State Helpers & Runtime APIs of Controls) Tj ET
+0 g BT /F3 7.5 Tf 544.78 823.89 Td (Page 8) Tj ET
+0 G 2 w
+28.00 807.89 m 567.28 807.89 l S
+0 g BT /F4 8.5 Tf 28.00 796.89 Td (CHAPTER 04) Tj ET
+0 g BT /F1 14 Tf 28.00 781.89 Td (4. METHODS, STATE HELPERS & RUNTIME APIS OF CONTROLS) Tj ET
+0 G 1 w
+28.00 775.89 m 567.28 775.89 l S
+0 g BT /F2 9 Tf 28.00 763.89 Td (In WinForms C#, developers mutate controls imperatively \(e.g., grid.Rows.Add\("A", 10\), treeView.Nodes.Add\(new) Tj ET
+0 g BT /F2 9 Tf 28.00 752.29 Td (TreeNode\("Root"\)\), ds.Tables["Orders"].Rows.Add\(...\), MessageBox.Show\("Saved"\)\). Rather than hiding state inside opaque) Tj ET
+0 g BT /F2 9 Tf 28.00 740.69 Td (component refs, the @wfm/* library exposes imperative helper methods in @wfm/ui-core, @wfm/ui-react, @wfm/ui-angular, and) Tj ET
+0 g BT /F2 9 Tf 28.00 729.09 Td (@wf-controls/data that operate directly on the page model.) Tj ET
+0 g BT /F1 10.5 Tf 28.00 710.49 Td (4.1 Reactive Page Model & Dialog Service Methods \(@wfm/ui-react & @wfm/ui-angular\)) Tj ET
+0 G 0.7 w
+28.00 707.49 m 567.28 707.49 l S
+0.9 g 0 G 1 w 28.00 682.49 539.28 15.00 re B 0 g
+0 g BT /F1 7.2 Tf 31.50 686.99 Td (SERVICE / HOOK / METHOD) Tj ET
+168.21 682.49 m 168.21 697.49 l S
+0 g BT /F1 7.2 Tf 171.71 686.99 Td (SIGNATURE) Tj ET
+351.57 682.49 m 351.57 697.49 l S
+0 g BT /F1 7.2 Tf 355.07 686.99 Td (WINFORMS C# COUNTERPART & USAGE) Tj ET
+0 G 0.6 w 28.00 648.49 539.28 34.00 re S
+0 g BT /F4 7.2 Tf 31.50 673.49 Td (useWfModel<T>\(initial\)) Tj ET
+168.21 648.49 m 168.21 682.49 l S
+0 g BT /F4 7.2 Tf 171.71 673.49 Td (useWfModel<T extends object>\(initial:) Tj ET
+0 g BT /F4 7.2 Tf 171.71 663.99 Td (T\): T) Tj ET
+351.57 648.49 m 351.57 682.49 l S
+0 g BT /F2 7.2 Tf 355.07 673.49 Td (Wraps the page view-model in a deep ES6 Proxy. Immediate) Tj ET
+0 g BT /F2 7.2 Tf 355.07 663.99 Td (reads reflect synchronous writes in the same handler;) Tj ET
+0 g BT /F2 7.2 Tf 355.07 654.49 Td (re-renders once per microtask burst.) Tj ET
+0 G 0.6 w 28.00 614.49 539.28 34.00 re S
+0 g BT /F4 7.2 Tf 31.50 639.49 Td (dialog.alert\(...\)) Tj ET
+168.21 614.49 m 168.21 648.49 l S
+0 g BT /F4 7.2 Tf 171.71 639.49 Td (alert\(message: string, title?: string,) Tj ET
+0 g BT /F4 7.2 Tf 171.71 629.99 Td (icon?: WfMessageIcon\): Promise<void>) Tj ET
+351.57 614.49 m 351.57 648.49 l S
+0 g BT /F2 7.2 Tf 355.07 639.49 Td (Counterpart of MessageBox.Show\(text, title,) Tj ET
+0 g BT /F2 7.2 Tf 355.07 629.99 Td (MessageBoxButtons.OK, icon\). Opens a modal <dialog> with an) Tj ET
+0 g BT /F2 7.2 Tf 355.07 620.49 Td (OK button.) Tj ET
+0 G 0.6 w 28.00 580.49 539.28 34.00 re S
+0 g BT /F4 7.2 Tf 31.50 605.49 Td (dialog.confirm\(...\)) Tj ET
+168.21 580.49 m 168.21 614.49 l S
+0 g BT /F4 7.2 Tf 171.71 605.49 Td (confirm\(message: string, title?: string,) Tj ET
+0 g BT /F4 7.2 Tf 171.71 595.99 Td (icon?: WfMessageIcon\): Promise<boolean>) Tj ET
+351.57 580.49 m 351.57 614.49 l S
+0 g BT /F2 7.2 Tf 355.07 605.49 Td (Counterpart of MessageBox.Show\(..., MessageBoxButtons.YesNo\)) Tj ET
+0 g BT /F2 7.2 Tf 355.07 595.99 Td (== DialogResult.Yes. Resolves to true for Yes/OK, false for) Tj ET
+0 g BT /F2 7.2 Tf 355.07 586.49 Td (No/Escape.) Tj ET
+0 G 0.6 w 28.00 536.99 539.28 43.50 re S
+0 g BT /F4 7.2 Tf 31.50 571.49 Td (dialog.message\(...\)) Tj ET
+168.21 536.99 m 168.21 580.49 l S
+0 g BT /F4 7.2 Tf 171.71 571.49 Td (message\(text: string, options?:) Tj ET
+0 g BT /F4 7.2 Tf 171.71 561.99 Td (WfMessageOptions\):) Tj ET
+0 g BT /F4 7.2 Tf 171.71 552.49 Td (Promise<WfDialogResult>) Tj ET
+351.57 536.99 m 351.57 580.49 l S
+0 g BT /F2 7.2 Tf 355.07 571.49 Td (Full MessageBox.Show supporting buttons: "ok" | "okCancel" |) Tj ET
+0 g BT /F2 7.2 Tf 355.07 561.99 Td ("yesNo" | "yesNoCancel" | "retryCancel" | "abortRetryIgnore") Tj ET
+0 g BT /F2 7.2 Tf 355.07 552.49 Td (and icon: "info" | "warning" | "error" | "question". Returns) Tj ET
+0 g BT /F2 7.2 Tf 355.07 542.99 Td ("OK"|"Cancel"|"Yes"|"No"|"Retry"|"Abort"|"Ignore".) Tj ET
+0 G 0.6 w 28.00 483.99 539.28 53.00 re S
+0 g BT /F4 7.2 Tf 31.50 527.99 Td (dialog.show<T>\(...\)) Tj ET
+168.21 483.99 m 168.21 536.99 l S
+0 g BT /F4 7.2 Tf 171.71 527.99 Td (React: show<T>\(render: close =>) Tj ET
+0 g BT /F4 7.2 Tf 171.71 518.49 Td (ReactNode, opts?\): Promise<T |) Tj ET
+0 g BT /F4 7.2 Tf 171.71 508.99 Td (undefined> Angular: show<T>\(Component, {) Tj ET
+0 g BT /F4 7.2 Tf 171.71 499.49 Td (title?, inputs? }\): Promise<T |) Tj ET
+0 g BT /F4 7.2 Tf 171.71 489.99 Td (undefined>) Tj ET
+351.57 483.99 m 351.57 536.99 l S
+0 g BT /F2 7.2 Tf 355.07 527.99 Td (Counterpart of childForm.ShowDialog\(\). Renders any form) Tj ET
+0 g BT /F2 7.2 Tf 355.07 518.49 Td (component inside a top-layer modal <dialog> frame and awaits) Tj ET
+0 g BT /F2 7.2 Tf 355.07 508.99 Td (its DialogResult.) Tj ET
+0 G 0.6 w 28.00 449.99 539.28 34.00 re S
+0 g BT /F4 7.2 Tf 31.50 474.99 Td (dialog.close\(result?\)) Tj ET
+168.21 449.99 m 168.21 483.99 l S
+0 g BT /F4 7.2 Tf 171.71 474.99 Td (close\(result?: unknown\): void) Tj ET
+351.57 449.99 m 351.57 483.99 l S
+0 g BT /F2 7.2 Tf 355.07 474.99 Td (Counterpart of this.Close\(\) and this.DialogResult = ...) Tj ET
+0 g BT /F2 7.2 Tf 355.07 465.49 Td (Closes the active modal dialog and resolves its show\(\)) Tj ET
+0 g BT /F2 7.2 Tf 355.07 455.99 Td (Promise with result.) Tj ET
+0 G 0.6 w 28.00 415.99 539.28 34.00 re S
+0 g BT /F4 7.2 Tf 31.50 440.99 Td (wfDynamicControl\(...\)) Tj ET
+168.21 415.99 m 168.21 449.99 l S
+0 g BT /F4 7.2 Tf 171.71 440.99 Td (wfDynamicControl<P>\(component, props?:) Tj ET
+0 g BT /F4 7.2 Tf 171.71 431.49 Td (P\): WfDynamicControl) Tj ET
+351.57 415.99 m 351.57 449.99 l S
+0 g BT /F2 7.2 Tf 355.07 440.99 Td (Counterpart of panel.Controls.Add\(new MyUserControl\(args\)\).) Tj ET
+0 g BT /F2 7.2 Tf 355.07 431.49 Td (Creates a descriptor pushed onto vm.panel.controls for) Tj ET
+0 g BT /F2 7.2 Tf 355.07 421.99 Td (<WfDynamicHost>.) Tj ET
+0 g BT /F1 10.5 Tf 28.00 404.99 Td (4.2 Control Collection & Formatting Methods \(@wfm/ui-core\)) Tj ET
+0 G 0.7 w
+28.00 401.99 m 567.28 401.99 l S
+0.9 g 0 G 1 w 28.00 376.99 539.28 15.00 re B 0 g
+0 g BT /F1 7.1 Tf 31.50 381.49 Td (FUNCTION NAME) Tj ET
+162.82 376.99 m 162.82 391.99 l S
+0 g BT /F1 7.1 Tf 166.32 381.49 Td (SIGNATURE) Tj ET
+362.35 376.99 m 362.35 391.99 l S
+0 g BT /F1 7.1 Tf 365.85 381.49 Td (WINFORMS C# COUNTERPART & BEHAVIOR) Tj ET
+0 G 0.6 w 28.00 343.29 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 368.09 Td (wfGridAddColumn) Tj ET
+162.82 343.29 m 162.82 376.99 l S
+0 g BT /F4 7.1 Tf 166.32 368.09 Td (wfGridAddColumn\(grid: WfGridModel, name:) Tj ET
+0 g BT /F4 7.1 Tf 166.32 358.69 Td (string, header?: string, width?: number\):) Tj ET
+0 g BT /F4 7.1 Tf 166.32 349.29 Td (number) Tj ET
+362.35 343.29 m 362.35 376.99 l S
+0 g BT /F2 7.1 Tf 365.85 368.09 Td (grid.Columns.Add\(name, headerText\). Appends a column to) Tj ET
+0 g BT /F2 7.1 Tf 365.85 358.69 Td (grid.columns and returns its index.) Tj ET
+0 G 0.6 w 28.00 309.59 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 334.39 Td (wfGridAddRow) Tj ET
+162.82 309.59 m 162.82 343.29 l S
+0 g BT /F4 7.1 Tf 166.32 334.39 Td (wfGridAddRow\(grid: WfGridModel, values:) Tj ET
+0 g BT /F4 7.1 Tf 166.32 324.99 Td (unknown[] = []\): number) Tj ET
+362.35 309.59 m 362.35 343.29 l S
+0 g BT /F2 7.1 Tf 365.85 334.39 Td (grid.Rows.Add\(v0, v1, ...\). Creates a GridRow keyed by) Tj ET
+0 g BT /F2 7.1 Tf 365.85 324.99 Td (column fields, pushes it to grid.rows, and returns the new) Tj ET
+0 g BT /F2 7.1 Tf 365.85 315.59 Td (row index.) Tj ET
+0 G 0.6 w 28.00 285.29 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 300.69 Td (wfGridClearRows) Tj ET
+162.82 285.29 m 162.82 309.59 l S
+0 g BT /F4 7.1 Tf 166.32 300.69 Td (wfGridClearRows\(grid: WfGridModel\): void) Tj ET
+362.35 285.29 m 362.35 309.59 l S
+0 g BT /F2 7.1 Tf 365.85 300.69 Td (grid.Rows.Clear\(\). Empties both grid.rows and grid.selected) Tj ET
+0 g BT /F2 7.1 Tf 365.85 291.29 Td (in place.) Tj ET
+0 G 0.6 w 28.00 260.99 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 276.39 Td (wfGridRemoveRow) Tj ET
+162.82 260.99 m 162.82 285.29 l S
+0 g BT /F4 7.1 Tf 166.32 276.39 Td (wfGridRemoveRow\(grid: WfGridModel, row:) Tj ET
+0 g BT /F4 7.1 Tf 166.32 266.99 Td (GridRow\): void) Tj ET
+362.35 260.99 m 362.35 285.29 l S
+0 g BT /F2 7.1 Tf 365.85 276.39 Td (grid.Rows.Remove\(row\) / Rows.RemoveAt\(i\). Removes the row) Tj ET
+0 g BT /F2 7.1 Tf 365.85 266.99 Td (from grid.rows and grid.selected.) Tj ET
+0 G 0.6 w 28.00 236.69 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 252.09 Td (wfGridCell) Tj ET
+162.82 236.69 m 162.82 260.99 l S
+0 g BT /F4 7.1 Tf 166.32 252.09 Td (wfGridCell\(grid: WfGridModel, row: GridRow |) Tj ET
+0 g BT /F4 7.1 Tf 166.32 242.69 Td (undefined, key: number | string\): unknown) Tj ET
+362.35 236.69 m 362.35 260.99 l S
+0 g BT /F2 7.1 Tf 365.85 252.09 Td (row.Cells[indexOrName].Value. Reads a cell value by column) Tj ET
+0 g BT /F2 7.1 Tf 365.85 242.69 Td (index, field name, or header text.) Tj ET
+0 G 0.6 w 28.00 202.99 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 227.79 Td (wfGridSetCell) Tj ET
+162.82 202.99 m 162.82 236.69 l S
+0 g BT /F4 7.1 Tf 166.32 227.79 Td (wfGridSetCell\(grid: WfGridModel, row: GridRow) Tj ET
+0 g BT /F4 7.1 Tf 166.32 218.39 Td (| undefined, key: number | string, value:) Tj ET
+0 g BT /F4 7.1 Tf 166.32 208.99 Td (unknown\): void) Tj ET
+362.35 202.99 m 362.35 236.69 l S
+0 g BT /F2 7.1 Tf 365.85 227.79 Td (row.Cells[indexOrName].Value = value. Writes a cell value) Tj ET
+0 g BT /F2 7.1 Tf 365.85 218.39 Td (by column index, field, or header.) Tj ET
+0 G 0.6 w 28.00 178.69 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 194.09 Td (wfTreeNode) Tj ET
+162.82 178.69 m 162.82 202.99 l S
+0 g BT /F4 7.1 Tf 166.32 194.09 Td (wfTreeNode\(text?: string, nodes?:) Tj ET
+0 g BT /F4 7.1 Tf 166.32 184.69 Td (WfTreeNode[]\): WfTreeNode) Tj ET
+362.35 178.69 m 362.35 202.99 l S
+0 g BT /F2 7.1 Tf 365.85 194.09 Td (new TreeNode\(text, children\). Creates a mutable tree node) Tj ET
+0 g BT /F2 7.1 Tf 365.85 184.69 Td (object with checked=false, expanded=false.) Tj ET
+0 G 0.6 w 28.00 154.39 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 169.79 Td (wfSetExpanded) Tj ET
+162.82 154.39 m 162.82 178.69 l S
+0 g BT /F4 7.1 Tf 166.32 169.79 Td (wfSetExpanded\(nodes: WfTreeNode[], expanded:) Tj ET
+0 g BT /F4 7.1 Tf 166.32 160.39 Td (boolean\): void) Tj ET
+362.35 154.39 m 362.35 178.69 l S
+0 g BT /F2 7.1 Tf 365.85 169.79 Td (treeView.ExpandAll\(\) \(expanded=true\) and) Tj ET
+0 g BT /F2 7.1 Tf 365.85 160.39 Td (treeView.CollapseAll\(\) \(expanded=false\) recursively.) Tj ET
+0 G 0.6 w 28.00 130.09 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 145.49 Td (wfListItem) Tj ET
+162.82 130.09 m 162.82 154.39 l S
+0 g BT /F4 7.1 Tf 166.32 145.49 Td (wfListItem\(text?: string, subItems?:) Tj ET
+0 g BT /F4 7.1 Tf 166.32 136.09 Td (string[], imageKey?: string\): WfListItem) Tj ET
+362.35 130.09 m 362.35 154.39 l S
+0 g BT /F2 7.1 Tf 365.85 145.49 Td (new ListViewItem\(text\). Creates a WfListView row item with) Tj ET
+0 g BT /F2 7.1 Tf 365.85 136.09 Td (subItems[], checked=false, selected=false.) Tj ET
+0 G 0.6 w 28.00 105.79 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 121.19 Td (wfListItemFromArray) Tj ET
+162.82 105.79 m 162.82 130.09 l S
+0 g BT /F4 7.1 Tf 166.32 121.19 Td (wfListItemFromArray\(values: string[]\):) Tj ET
+0 g BT /F4 7.1 Tf 166.32 111.79 Td (WfListItem) Tj ET
+362.35 105.79 m 362.35 130.09 l S
+0 g BT /F2 7.1 Tf 365.85 121.19 Td (new ListViewItem\(string[] items\). Uses values[0] as text) Tj ET
+0 g BT /F2 7.1 Tf 365.85 111.79 Td (and values.slice\(1\) as subItems.) Tj ET
+0 G 0.6 w 28.00 81.49 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 96.89 Td (wfSetItemChecked) Tj ET
+162.82 81.49 m 162.82 105.79 l S
+0 g BT /F4 7.1 Tf 166.32 96.89 Td (wfSetItemChecked\(indices: number[], index:) Tj ET
+0 g BT /F4 7.1 Tf 166.32 87.49 Td (number, checked: boolean\): void) Tj ET
+362.35 81.49 m 362.35 105.79 l S
+0 g BT /F2 7.1 Tf 365.85 96.89 Td (checkedListBox.SetItemChecked\(i, checked\). Adds or removes) Tj ET
+0 g BT /F2 7.1 Tf 365.85 87.49 Td (index from vm.clb.checkedIndices.) Tj ET
+0 G 0.6 w 28.00 47.79 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 72.59 Td (wfImageList / Add / Url /) Tj ET
+0 g BT /F4 7.1 Tf 31.50 63.19 Td (RemoveAt / RemoveByKey / Clear) Tj ET
+162.82 47.79 m 162.82 81.49 l S
+0 g BT /F4 7.1 Tf 166.32 72.59 Td (wfImageList\(entries\) wfImageListAdd\(list,) Tj ET
+0 g BT /F4 7.1 Tf 166.32 63.19 Td (key, url\): number wfImageListUrl\(list,) Tj ET
+0 g BT /F4 7.1 Tf 166.32 53.79 Td (keyOrIndex\): string | undefined) Tj ET
+362.35 47.79 m 362.35 81.49 l S
+0 g BT /F2 7.1 Tf 365.85 72.59 Td (ImageList.Images.Add\(key, img\), Images[key],) Tj ET
+0 g BT /F2 7.1 Tf 365.85 63.19 Td (Images.RemoveAt\(i\), Images.RemoveByKey\(k\), Images.Clear\(\).) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 563.53 13.00 Td (8) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 6513 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 4: 4. Methods, State Helpers & Runtime APIs of Controls) Tj ET
+0 g BT /F3 7.5 Tf 544.78 823.89 Td (Page 9) Tj ET
+0.9 g 0 G 1 w 28.00 792.89 539.28 15.00 re B 0 g
+0 g BT /F1 7.1 Tf 31.50 797.39 Td (FUNCTION NAME) Tj ET
+162.82 792.89 m 162.82 807.89 l S
+0 g BT /F1 7.1 Tf 166.32 797.39 Td (SIGNATURE) Tj ET
+362.35 792.89 m 362.35 807.89 l S
+0 g BT /F1 7.1 Tf 365.85 797.39 Td (WINFORMS C# COUNTERPART & BEHAVIOR) Tj ET
+0 G 0.6 w 28.00 768.59 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 783.99 Td (applyMask) Tj ET
+162.82 768.59 m 162.82 792.89 l S
+0 g BT /F4 7.1 Tf 166.32 783.99 Td (applyMask\(mask: string | undefined, text:) Tj ET
+0 g BT /F4 7.1 Tf 166.32 774.59 Td (string\): string) Tj ET
+362.35 768.59 m 362.35 792.89 l S
+0 g BT /F2 7.1 Tf 365.85 783.99 Td (MaskedTextBox formatting engine \(0 digit, 9 opt digit, #) Tj ET
+0 g BT /F2 7.1 Tf 365.85 774.59 Td (digit/sign, L/? letter, A/a alphanumeric\).) Tj ET
+0 G 0.6 w 28.00 744.29 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 759.69 Td (wfFilterInput) Tj ET
+162.82 744.29 m 162.82 768.59 l S
+0 g BT /F4 7.1 Tf 166.32 759.69 Td (wfFilterInput\(rule: "letters"|"number",) Tj ET
+0 g BT /F4 7.1 Tf 166.32 750.29 Td (value: string, opts?\): string) Tj ET
+362.35 744.29 m 362.35 768.59 l S
+0 g BT /F2 7.1 Tf 365.85 759.69 Td (Filters text box input to letters-only or numeric \(with) Tj ET
+0 g BT /F2 7.1 Tf 365.85 750.29 Td (optional allowFloat and allowNegative\).) Tj ET
+0 G 0.6 w 28.00 719.99 539.28 24.30 re S
+0 g BT /F4 7.1 Tf 31.50 735.39 Td (parseMnemonic) Tj ET
+162.82 719.99 m 162.82 744.29 l S
+0 g BT /F4 7.1 Tf 166.32 735.39 Td (parseMnemonic\(text: string | undefined\): {) Tj ET
+0 g BT /F4 7.1 Tf 166.32 725.99 Td (label, accessKey, index }) Tj ET
+362.35 719.99 m 362.35 744.29 l S
+0 g BT /F2 7.1 Tf 365.85 735.39 Td (Parses WinForms "&File" accelerator strings into clean) Tj ET
+0 g BT /F2 7.1 Tf 365.85 725.99 Td (text, underline index, and accessKey.) Tj ET
+0 G 0.6 w 28.00 686.29 539.28 33.70 re S
+0 g BT /F4 7.1 Tf 31.50 711.09 Td (wfRenderReportHtml &) Tj ET
+0 g BT /F4 7.1 Tf 31.50 701.69 Td (wfRenderStandaloneReportHtml) Tj ET
+162.82 686.29 m 162.82 719.99 l S
+0 g BT /F4 7.1 Tf 166.32 711.09 Td (wfRenderReportHtml\(report, rows, params\):) Tj ET
+0 g BT /F4 7.1 Tf 166.32 701.69 Td (string wfRenderStandaloneReportHtml\(report,) Tj ET
+0 g BT /F4 7.1 Tf 166.32 692.29 Td (rows, params\): string) Tj ET
+362.35 686.29 m 362.35 719.99 l S
+0 g BT /F2 7.1 Tf 365.85 711.09 Td (Renders a WfReportDefinition \(Crystal/SSRS\) with grouping,) Tj ET
+0 g BT /F2 7.1 Tf 365.85 701.69 Td (SUM/AVG/COUNT aggregates, and SVG charts to HTML5; plus) Tj ET
+0 g BT /F2 7.1 Tf 365.85 692.29 Td (wfReportSetData, wfReportSetParameter, wfReportToCsv.) Tj ET
+0 g BT /F1 10.5 Tf 28.00 675.29 Td (4.3 In-Memory ADO.NET Data Methods \(@wf-controls/data\)) Tj ET
+0 G 0.7 w
+28.00 672.29 m 567.28 672.29 l S
+0.9 g 0 G 1 w 28.00 647.29 539.28 15.00 re B 0 g
+0 g BT /F1 7.2 Tf 31.50 651.79 Td (CLASS) Tj ET
+125.07 647.29 m 125.07 662.29 l S
+0 g BT /F1 7.2 Tf 128.57 651.79 Td (KEY PROPERTIES) Tj ET
+276.07 647.29 m 276.07 662.29 l S
+0 g BT /F1 7.2 Tf 279.57 651.79 Td (METHODS AVAILABLE IN REACT, ANGULAR & VANILLA JS) Tj ET
+0 G 0.6 w 28.00 603.79 539.28 43.50 re S
+0 g BT /F4 7.2 Tf 31.50 638.29 Td (DataSet) Tj ET
+125.07 603.79 m 125.07 647.29 l S
+0 g BT /F4 7.2 Tf 128.57 638.29 Td (dataSetName: string tables:) Tj ET
+0 g BT /F4 7.2 Tf 128.57 628.79 Td (DataTableCollection relations:) Tj ET
+0 g BT /F4 7.2 Tf 128.57 619.29 Td (DataRelationCollection) Tj ET
+276.07 603.79 m 276.07 647.29 l S
+0 g BT /F2 7.2 Tf 279.57 638.29 Td (new DataSet\(name?\), tables.add\(tableOrName\), tables.get\(nameOrIndex\),) Tj ET
+0 g BT /F2 7.2 Tf 279.57 628.79 Td (tables.contains\(name\), tables.remove\(name\), relations.add\(name, parentCol,) Tj ET
+0 g BT /F2 7.2 Tf 279.57 619.29 Td (childCol\), acceptChanges\(\), rejectChanges\(\), clear\(\), copy\(\), clone\(\),) Tj ET
+0 g BT /F2 7.2 Tf 279.57 609.79 Td (hasChanges\(\).) Tj ET
+0 G 0.6 w 28.00 550.79 539.28 53.00 re S
+0 g BT /F4 7.2 Tf 31.50 594.79 Td (DataTable) Tj ET
+125.07 550.79 m 125.07 603.79 l S
+0 g BT /F4 7.2 Tf 128.57 594.79 Td (tableName: string columns:) Tj ET
+0 g BT /F4 7.2 Tf 128.57 585.29 Td (DataColumnCollection rows:) Tj ET
+0 g BT /F4 7.2 Tf 128.57 575.79 Td (DataRowCollection primaryKey:) Tj ET
+0 g BT /F4 7.2 Tf 128.57 566.29 Td (DataColumn[] defaultView:) Tj ET
+0 g BT /F4 7.2 Tf 128.57 556.79 Td (DataView) Tj ET
+276.07 550.79 m 276.07 603.79 l S
+0 g BT /F2 7.2 Tf 279.57 594.79 Td (new DataTable\(name?\), columns.add\(name, dataType?\), newRow\(\), newRowFrom\(record\),) Tj ET
+0 g BT /F2 7.2 Tf 279.57 585.29 Td (rows.add\(rowOrValues\), rows.insertAt\(row, idx\), rows.remove\(row\),) Tj ET
+0 g BT /F2 7.2 Tf 279.57 575.79 Td (rows.removeAt\(idx\), find\(pkValues\), select\(filterExpr?, sortExpr?\),) Tj ET
+0 g BT /F2 7.2 Tf 279.57 566.29 Td (compute\(aggExpr, filterExpr?\), acceptChanges\(\), rejectChanges\(\), clear\(\), clone\(\),) Tj ET
+0 g BT /F2 7.2 Tf 279.57 556.79 Td (copy\(\).) Tj ET
+0 G 0.6 w 28.00 516.79 539.28 34.00 re S
+0 g BT /F4 7.2 Tf 31.50 541.79 Td (DataRow) Tj ET
+125.07 516.79 m 125.07 550.79 l S
+0 g BT /F4 7.2 Tf 128.57 541.79 Td (rowState: DataRowState table:) Tj ET
+0 g BT /F4 7.2 Tf 128.57 532.29 Td (DataTable itemArray: unknown[]) Tj ET
+276.07 516.79 m 276.07 550.79 l S
+0 g BT /F2 7.2 Tf 279.57 541.79 Td (item\(colNameOrIndex\), setItem\(colNameOrIndex, value\), getValue<T>\(col\),) Tj ET
+0 g BT /F2 7.2 Tf 279.57 532.29 Td (setValues\(record\), isNull\(col\), delete\(\), acceptChanges\(\), rejectChanges\(\),) Tj ET
+0 g BT /F2 7.2 Tf 279.57 522.79 Td (getChildRows\(rel\), getParentRow\(rel\).) Tj ET
+0 G 0.6 w 28.00 492.29 539.28 24.50 re S
+0 g BT /F4 7.2 Tf 31.50 507.79 Td (DataView) Tj ET
+125.07 492.29 m 125.07 516.79 l S
+0 g BT /F4 7.2 Tf 128.57 507.79 Td (table: DataTable rowFilter:) Tj ET
+0 g BT /F4 7.2 Tf 128.57 498.29 Td (string sort: string count: number) Tj ET
+276.07 492.29 m 276.07 516.79 l S
+0 g BT /F2 7.2 Tf 279.57 507.79 Td (new DataView\(table, rowFilter?, sort?\), toTable\(distinct?, ...colNames\), addNew\(\),) Tj ET
+0 g BT /F2 7.2 Tf 279.57 498.29 Td (delete\(index\), findRows\(key\), [Symbol.iterator]\(\).) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 563.53 13.00 Td (9) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 23 0 R >>
+endobj
+25 0 obj
+<< /Length 15697 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 5: 5. Complete Events Reference of Controls) Tj ET
+0 g BT /F3 7.5 Tf 541.03 823.89 Td (Page 10) Tj ET
+0 G 2 w
+28.00 807.89 m 567.28 807.89 l S
+0 g BT /F4 8.5 Tf 28.00 796.89 Td (CHAPTER 05) Tj ET
+0 g BT /F1 14 Tf 28.00 781.89 Td (5. COMPLETE EVENTS REFERENCE OF CONTROLS) Tj ET
+0 G 1 w
+28.00 775.89 m 567.28 775.89 l S
+0 g BT /F2 9 Tf 28.00 763.89 Td (Every event in @wfm/ui-spec has a canonical name \(e.g., valueChange, selectionChange, rowSelect\). In React \(@wfm/ui-react\),) Tj ET
+0 g BT /F2 9 Tf 28.00 752.29 Td (events are passed as on<EventName> props \(e.g., onValueChange\). In Angular \(@wfm/ui-angular\), events are emitted via) Tj ET
+0 g BT /F2 9 Tf 28.00 740.69 Td (\(wf<EventName>\) outputs \(e.g., \(wfValueChange\)\) to prevent collisions with native DOM events.) Tj ET
+0.9 g 0 G 1 w 28.00 711.09 539.28 15.00 re B 0 g
+0 g BT /F1 6.9 Tf 31.50 715.59 Td (CONTROL\(S\)) Tj ET
+125.07 711.09 m 125.07 726.09 l S
+0 g BT /F1 6.9 Tf 128.57 715.59 Td (WINFORMS EVENT \(FROM\)) Tj ET
+222.14 711.09 m 222.14 726.09 l S
+0 g BT /F1 6.9 Tf 225.64 715.59 Td (REACT PROP \(@WFM/UI-REACT\)) Tj ET
+330.00 711.09 m 330.00 726.09 l S
+0 g BT /F1 6.9 Tf 333.50 715.59 Td (ANGULAR OUTPUT \(@WFM/UI-ANGULAR\)) Tj ET
+437.85 711.09 m 437.85 726.09 l S
+0 g BT /F1 6.9 Tf 441.35 715.59 Td (PAYLOAD SIGNATURE & DESCRIPTION) Tj ET
+0 G 0.6 w 28.00 677.99 539.28 33.10 re S
+0 g BT /F4 6.9 Tf 31.50 702.39 Td (WfForm, WfPanel) Tj ET
+0 g BT /F4 6.9 Tf 31.50 693.19 Td (\(UserControl\)) Tj ET
+125.07 677.99 m 125.07 711.09 l S
+0 g BT /F2 6.9 Tf 128.57 702.39 Td (Load, Shown, Activated) Tj ET
+222.14 677.99 m 222.14 711.09 l S
+0 g BT /F4 6.9 Tf 225.64 702.39 Td (onLoad?: \(\) => void) Tj ET
+330.00 677.99 m 330.00 711.09 l S
+0 g BT /F4 6.9 Tf 333.50 702.39 Td (\(wfLoad\)="onLoad\(\)") Tj ET
+437.85 677.99 m 437.85 711.09 l S
+0 g BT /F2 6.9 Tf 441.35 702.39 Td (\(\): void - Fired once when the form) Tj ET
+0 g BT /F2 6.9 Tf 441.35 693.19 Td (or user control mounts \(useEffect /) Tj ET
+0 g BT /F2 6.9 Tf 441.35 683.99 Td (AfterViewInit\).) Tj ET
+0 G 0.6 w 28.00 626.49 539.28 51.50 re S
+0 g BT /F4 6.9 Tf 31.50 669.29 Td (WfButton, WfMenuItem,) Tj ET
+0 g BT /F4 6.9 Tf 31.50 660.09 Td (WfToolbarButton,) Tj ET
+0 g BT /F4 6.9 Tf 31.50 650.89 Td (WfDropDownButton,) Tj ET
+0 g BT /F4 6.9 Tf 31.50 641.69 Td (WfLinkLabel,) Tj ET
+0 g BT /F4 6.9 Tf 31.50 632.49 Td (WfPictureBox) Tj ET
+125.07 626.49 m 125.07 677.99 l S
+0 g BT /F2 6.9 Tf 128.57 669.29 Td (Click, ButtonClick,) Tj ET
+0 g BT /F2 6.9 Tf 128.57 660.09 Td (LinkClicked) Tj ET
+222.14 626.49 m 222.14 677.99 l S
+0 g BT /F4 6.9 Tf 225.64 669.29 Td (onClick?: \(\) => void) Tj ET
+330.00 626.49 m 330.00 677.99 l S
+0 g BT /F4 6.9 Tf 333.50 669.29 Td (\(wfClick\)="onClick\(\)") Tj ET
+437.85 626.49 m 437.85 677.99 l S
+0 g BT /F2 6.9 Tf 441.35 669.29 Td (\(\): void - Fired when the control is) Tj ET
+0 g BT /F2 6.9 Tf 441.35 660.09 Td (clicked or activated via) Tj ET
+0 g BT /F2 6.9 Tf 441.35 650.89 Td (Enter/Space/AccessKey.) Tj ET
+0 G 0.6 w 28.00 593.39 539.28 33.10 re S
+0 g BT /F4 6.9 Tf 31.50 617.79 Td (WfTextBox,) Tj ET
+0 g BT /F4 6.9 Tf 31.50 608.59 Td (WfMaskedTextBox,) Tj ET
+0 g BT /F4 6.9 Tf 31.50 599.39 Td (WfRichTextBox) Tj ET
+125.07 593.39 m 125.07 626.49 l S
+0 g BT /F2 6.9 Tf 128.57 617.79 Td (TextChanged) Tj ET
+222.14 593.39 m 222.14 626.49 l S
+0 g BT /F4 6.9 Tf 225.64 617.79 Td (onValueChange?: \(value:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 608.59 Td (string\) => void) Tj ET
+330.00 593.39 m 330.00 626.49 l S
+0 g BT /F4 6.9 Tf 333.50 617.79 Td (\(wfValueChange\)="onChange\($event\)") Tj ET
+437.85 593.39 m 437.85 626.49 l S
+0 g BT /F2 6.9 Tf 441.35 617.79 Td (\(value: string\): void - Fired on) Tj ET
+0 g BT /F2 6.9 Tf 441.35 608.59 Td (every input change after mask or) Tj ET
+0 g BT /F2 6.9 Tf 441.35 599.39 Td (inputRule filtering.) Tj ET
+0 G 0.6 w 28.00 560.29 539.28 33.10 re S
+0 g BT /F4 6.9 Tf 31.50 584.69 Td (WfTextBox) Tj ET
+125.07 560.29 m 125.07 593.39 l S
+0 g BT /F2 6.9 Tf 128.57 584.69 Td (KeyDown \(Keys.Enter\)) Tj ET
+222.14 560.29 m 222.14 593.39 l S
+0 g BT /F4 6.9 Tf 225.64 584.69 Td (onEnter?: \(\) => void) Tj ET
+330.00 560.29 m 330.00 593.39 l S
+0 g BT /F4 6.9 Tf 333.50 584.69 Td (\(wfEnter\)="onEnter\(\)") Tj ET
+437.85 560.29 m 437.85 593.39 l S
+0 g BT /F2 6.9 Tf 441.35 584.69 Td (\(\): void - Fired when the user) Tj ET
+0 g BT /F2 6.9 Tf 441.35 575.49 Td (presses Enter inside a single-line) Tj ET
+0 g BT /F2 6.9 Tf 441.35 566.29 Td (text box.) Tj ET
+0 G 0.6 w 28.00 527.19 539.28 33.10 re S
+0 g BT /F4 6.9 Tf 31.50 551.59 Td (WfCheckBox,) Tj ET
+0 g BT /F4 6.9 Tf 31.50 542.39 Td (WfRadioButton) Tj ET
+125.07 527.19 m 125.07 560.29 l S
+0 g BT /F2 6.9 Tf 128.57 551.59 Td (CheckedChanged) Tj ET
+222.14 527.19 m 222.14 560.29 l S
+0 g BT /F4 6.9 Tf 225.64 551.59 Td (onCheckedChange?:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 542.39 Td (\(checked: boolean\) =>) Tj ET
+0 g BT /F4 6.9 Tf 225.64 533.19 Td (void) Tj ET
+330.00 527.19 m 330.00 560.29 l S
+0 g BT /F4 6.9 Tf 333.50 551.59 Td (\(wfCheckedChange\)="onCheck\($event\)") Tj ET
+437.85 527.19 m 437.85 560.29 l S
+0 g BT /F2 6.9 Tf 441.35 551.59 Td (\(checked: boolean\): void - Fired when) Tj ET
+0 g BT /F2 6.9 Tf 441.35 542.39 Td (the checkbox or radio button is) Tj ET
+0 g BT /F2 6.9 Tf 441.35 533.19 Td (toggled.) Tj ET
+0 G 0.6 w 28.00 484.89 539.28 42.30 re S
+0 g BT /F4 6.9 Tf 31.50 518.49 Td (WfComboBox,) Tj ET
+0 g BT /F4 6.9 Tf 31.50 509.29 Td (WfListBox,) Tj ET
+0 g BT /F4 6.9 Tf 31.50 500.09 Td (WfDomainUpDown) Tj ET
+125.07 484.89 m 125.07 527.19 l S
+0 g BT /F2 6.9 Tf 128.57 518.49 Td (SelectedIndexChanged,) Tj ET
+0 g BT /F2 6.9 Tf 128.57 509.29 Td (SelectedValueChanged,) Tj ET
+0 g BT /F2 6.9 Tf 128.57 500.09 Td (SelectedItemChanged) Tj ET
+222.14 484.89 m 222.14 527.19 l S
+0 g BT /F4 6.9 Tf 225.64 518.49 Td (onSelectionChange?:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 509.29 Td (\(value: string, row?:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 500.09 Td (GridRow\) => void) Tj ET
+330.00 484.89 m 330.00 527.19 l S
+0 g BT /F4 6.9 Tf 333.50 518.49 Td (\(wfSelectionChange\)="onSel\($event\)") Tj ET
+437.85 484.89 m 437.85 527.19 l S
+0 g BT /F2 6.9 Tf 441.35 518.49 Td (\(value: string, row?: GridRow\): void) Tj ET
+0 g BT /F2 6.9 Tf 441.35 509.29 Td (- Fired when the selected item) Tj ET
+0 g BT /F2 6.9 Tf 441.35 500.09 Td (changes \(includes row in multi-column) Tj ET
+0 g BT /F2 6.9 Tf 441.35 490.89 Td (WfComboBox\).) Tj ET
+0 G 0.6 w 28.00 433.39 539.28 51.50 re S
+0 g BT /F4 6.9 Tf 31.50 476.19 Td (WfCheckedListBox) Tj ET
+125.07 433.39 m 125.07 484.89 l S
+0 g BT /F2 6.9 Tf 128.57 476.19 Td (SelectedIndexChanged) Tj ET
+0 g BT /F2 6.9 Tf 128.57 466.99 Td (ItemCheck) Tj ET
+222.14 433.39 m 222.14 484.89 l S
+0 g BT /F4 6.9 Tf 225.64 476.19 Td (onSelectionChange?: \(v:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 466.99 Td (string\) => void) Tj ET
+0 g BT /F4 6.9 Tf 225.64 457.79 Td (onItemCheck?: \(index:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 448.59 Td (number, checked:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 439.39 Td (boolean\) => void) Tj ET
+330.00 433.39 m 330.00 484.89 l S
+0 g BT /F4 6.9 Tf 333.50 476.19 Td (\(wfSelectionChange\)="...") Tj ET
+0 g BT /F4 6.9 Tf 333.50 466.99 Td (\(wfItemCheck\)="onCheck\($event\)") Tj ET
+437.85 433.39 m 437.85 484.89 l S
+0 g BT /F2 6.9 Tf 441.35 476.19 Td (React passes \(index, checked\);) Tj ET
+0 g BT /F2 6.9 Tf 441.35 466.99 Td (Angular emits { index: number,) Tj ET
+0 g BT /F2 6.9 Tf 441.35 457.79 Td (checked: boolean }.) Tj ET
+0 G 0.6 w 28.00 391.09 539.28 42.30 re S
+0 g BT /F4 6.9 Tf 31.50 424.69 Td (WfDateTimePicker,) Tj ET
+0 g BT /F4 6.9 Tf 31.50 415.49 Td (WfMonthCalendar,) Tj ET
+0 g BT /F4 6.9 Tf 31.50 406.29 Td (WfColorPicker,) Tj ET
+0 g BT /F4 6.9 Tf 31.50 397.09 Td (WfFontPicker) Tj ET
+125.07 391.09 m 125.07 433.39 l S
+0 g BT /F2 6.9 Tf 128.57 424.69 Td (ValueChanged, DateChanged,) Tj ET
+0 g BT /F2 6.9 Tf 128.57 415.49 Td (DateSelected, ColorChanged,) Tj ET
+0 g BT /F2 6.9 Tf 128.57 406.29 Td (FontChanged) Tj ET
+222.14 391.09 m 222.14 433.39 l S
+0 g BT /F4 6.9 Tf 225.64 424.69 Td (onValueChange?: \(value:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 415.49 Td (string\) => void) Tj ET
+330.00 391.09 m 330.00 433.39 l S
+0 g BT /F4 6.9 Tf 333.50 424.69 Td (\(wfValueChange\)="onChange\($event\)") Tj ET
+437.85 391.09 m 437.85 433.39 l S
+0 g BT /F2 6.9 Tf 441.35 424.69 Td (\(value: string\): void - Emits ISO) Tj ET
+0 g BT /F2 6.9 Tf 441.35 415.49 Td (date string, #rrggbb hex color, or) Tj ET
+0 g BT /F2 6.9 Tf 441.35 406.29 Td (font family name.) Tj ET
+0 G 0.6 w 28.00 357.99 539.28 33.10 re S
+0 g BT /F4 6.9 Tf 31.50 382.39 Td (WfNumericUpDown,) Tj ET
+0 g BT /F4 6.9 Tf 31.50 373.19 Td (WfTrackBar,) Tj ET
+0 g BT /F4 6.9 Tf 31.50 363.99 Td (WfScrollBar) Tj ET
+125.07 357.99 m 125.07 391.09 l S
+0 g BT /F2 6.9 Tf 128.57 382.39 Td (ValueChanged, Scroll) Tj ET
+222.14 357.99 m 222.14 391.09 l S
+0 g BT /F4 6.9 Tf 225.64 382.39 Td (onValueChange?: \(value:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 373.19 Td (number\) => void) Tj ET
+330.00 357.99 m 330.00 391.09 l S
+0 g BT /F4 6.9 Tf 333.50 382.39 Td (\(wfValueChange\)="onChange\($event\)") Tj ET
+437.85 357.99 m 437.85 391.09 l S
+0 g BT /F2 6.9 Tf 441.35 382.39 Td (\(value: number\): void - Emits numeric) Tj ET
+0 g BT /F2 6.9 Tf 441.35 373.19 Td (value clamped to [min, max].) Tj ET
+0 G 0.6 w 28.00 324.89 539.28 33.10 re S
+0 g BT /F4 6.9 Tf 31.50 349.29 Td (WfTabs) Tj ET
+125.07 324.89 m 125.07 357.99 l S
+0 g BT /F2 6.9 Tf 128.57 349.29 Td (SelectedIndexChanged) Tj ET
+222.14 324.89 m 222.14 357.99 l S
+0 g BT /F4 6.9 Tf 225.64 349.29 Td (onSelectionChange?:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 340.09 Td (\(index: number\) => void) Tj ET
+330.00 324.89 m 330.00 357.99 l S
+0 g BT /F4 6.9 Tf 333.50 349.29 Td (\(wfSelectionChange\)="onTab\($event\)") Tj ET
+437.85 324.89 m 437.85 357.99 l S
+0 g BT /F2 6.9 Tf 441.35 349.29 Td (\(index: number\): void - Emits the) Tj ET
+0 g BT /F2 6.9 Tf 441.35 340.09 Td (0-based tab index selected by click) Tj ET
+0 g BT /F2 6.9 Tf 441.35 330.89 Td (or arrow keys.) Tj ET
+0 G 0.6 w 28.00 300.99 539.28 23.90 re S
+0 g BT /F4 6.9 Tf 31.50 316.19 Td (WfDataGrid) Tj ET
+125.07 300.99 m 125.07 324.89 l S
+0 g BT /F2 6.9 Tf 128.57 316.19 Td (SelectionChanged) Tj ET
+222.14 300.99 m 222.14 324.89 l S
+0 g BT /F4 6.9 Tf 225.64 316.19 Td (onRowSelect?: \(rows:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 306.99 Td (GridRow[]\) => void) Tj ET
+330.00 300.99 m 330.00 324.89 l S
+0 g BT /F4 6.9 Tf 333.50 316.19 Td (\(wfRowSelect\)="onSelect\($event\)") Tj ET
+437.85 300.99 m 437.85 324.89 l S
+0 g BT /F2 6.9 Tf 441.35 316.19 Td (\(rows: GridRow[]\): void - Emits array) Tj ET
+0 g BT /F2 6.9 Tf 441.35 306.99 Td (of currently selected row objects.) Tj ET
+0 G 0.6 w 28.00 267.89 539.28 33.10 re S
+0 g BT /F4 6.9 Tf 31.50 292.29 Td (WfDataGrid) Tj ET
+125.07 267.89 m 125.07 300.99 l S
+0 g BT /F2 6.9 Tf 128.57 292.29 Td (CellEndEdit) Tj ET
+222.14 267.89 m 222.14 300.99 l S
+0 g BT /F4 6.9 Tf 225.64 292.29 Td (onCellEdit?: \(e:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 283.09 Td (WfGridCellEdit\) => void) Tj ET
+330.00 267.89 m 330.00 300.99 l S
+0 g BT /F4 6.9 Tf 333.50 292.29 Td (\(wfCellEdit\)="onEdit\($event\)") Tj ET
+437.85 267.89 m 437.85 300.99 l S
+0 g BT /F2 6.9 Tf 441.35 292.29 Td ({ row, field, rowIndex, value } -) Tj ET
+0 g BT /F2 6.9 Tf 441.35 283.09 Td (Fired when inline cell editing) Tj ET
+0 g BT /F2 6.9 Tf 441.35 273.89 Td (commits via Enter or blur.) Tj ET
+0 G 0.6 w 28.00 234.79 539.28 33.10 re S
+0 g BT /F4 6.9 Tf 31.50 259.19 Td (WfDataGrid) Tj ET
+125.07 234.79 m 125.07 267.89 l S
+0 g BT /F2 6.9 Tf 128.57 259.19 Td (CellClick,) Tj ET
+0 g BT /F2 6.9 Tf 128.57 249.99 Td (CellContentClick,) Tj ET
+0 g BT /F2 6.9 Tf 128.57 240.79 Td (CellMouseClick) Tj ET
+222.14 234.79 m 222.14 267.89 l S
+0 g BT /F4 6.9 Tf 225.64 259.19 Td (onCellClick?: \(e:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 249.99 Td (WfGridCellEvent\) => void) Tj ET
+330.00 234.79 m 330.00 267.89 l S
+0 g BT /F4 6.9 Tf 333.50 259.19 Td (\(wfCellClick\)="onCell\($event\)") Tj ET
+437.85 234.79 m 437.85 267.89 l S
+0 g BT /F2 6.9 Tf 441.35 259.19 Td ({ row, field, rowIndex, columnIndex }) Tj ET
+0 g BT /F2 6.9 Tf 441.35 249.99 Td (- Fired when any data cell is) Tj ET
+0 g BT /F2 6.9 Tf 441.35 240.79 Td (clicked.) Tj ET
+0 G 0.6 w 28.00 201.69 539.28 33.10 re S
+0 g BT /F4 6.9 Tf 31.50 226.09 Td (WfDataGrid) Tj ET
+125.07 201.69 m 125.07 234.79 l S
+0 g BT /F2 6.9 Tf 128.57 226.09 Td (CellDoubleClick,) Tj ET
+0 g BT /F2 6.9 Tf 128.57 216.89 Td (CellContentDoubleClick) Tj ET
+222.14 201.69 m 222.14 234.79 l S
+0 g BT /F4 6.9 Tf 225.64 226.09 Td (onCellDoubleClick?: \(e:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 216.89 Td (WfGridCellEvent\) => void) Tj ET
+330.00 201.69 m 330.00 234.79 l S
+0 g BT /F4 6.9 Tf 333.50 226.09 Td (\(wfCellDoubleClick\)="onDbl\($event\)") Tj ET
+437.85 201.69 m 437.85 234.79 l S
+0 g BT /F2 6.9 Tf 441.35 226.09 Td ({ row, field, rowIndex, columnIndex }) Tj ET
+0 g BT /F2 6.9 Tf 441.35 216.89 Td (- Fired when a cell is) Tj ET
+0 g BT /F2 6.9 Tf 441.35 207.69 Td (double-clicked.) Tj ET
+0 G 0.6 w 28.00 168.59 539.28 33.10 re S
+0 g BT /F4 6.9 Tf 31.50 192.99 Td (WfDataGrid) Tj ET
+125.07 168.59 m 125.07 201.69 l S
+0 g BT /F2 6.9 Tf 128.57 192.99 Td (CellFormatting) Tj ET
+222.14 168.59 m 222.14 201.69 l S
+0 g BT /F4 6.9 Tf 225.64 192.99 Td (onCellFormatting?: \(e:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 183.79 Td (WfGridCellEvent\) => void) Tj ET
+330.00 168.59 m 330.00 201.69 l S
+0 g BT /F4 6.9 Tf 333.50 192.99 Td (\(wfCellFormatting\)="onFmt\($event\)") Tj ET
+437.85 168.59 m 437.85 201.69 l S
+0 g BT /F2 6.9 Tf 441.35 192.99 Td ({ row, field, rowIndex, columnIndex,) Tj ET
+0 g BT /F2 6.9 Tf 441.35 183.79 Td (value } - Mutate e.value to customize) Tj ET
+0 g BT /F2 6.9 Tf 441.35 174.59 Td (display text.) Tj ET
+0 G 0.6 w 28.00 61.89 539.28 106.70 re S
+0 g BT /F4 6.9 Tf 31.50 159.89 Td (WfListView) Tj ET
+125.07 61.89 m 125.07 168.59 l S
+0 g BT /F2 6.9 Tf 128.57 159.89 Td (SelectedIndexChanged) Tj ET
+0 g BT /F2 6.9 Tf 128.57 150.69 Td (ItemChecked ItemActivate) Tj ET
+0 g BT /F2 6.9 Tf 128.57 141.49 Td (ColumnClick MouseClick /) Tj ET
+0 g BT /F2 6.9 Tf 128.57 132.29 Td (DoubleClick / KeyUp) Tj ET
+222.14 61.89 m 222.14 168.59 l S
+0 g BT /F4 6.9 Tf 225.64 159.89 Td (onSelectionChange?:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 150.69 Td (\(indices: number[]\) =>) Tj ET
+0 g BT /F4 6.9 Tf 225.64 141.49 Td (void) Tj ET
+0 g BT /F4 6.9 Tf 225.64 132.29 Td (onItemCheckedChange?:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 123.09 Td (\(i: number, c: boolean\)) Tj ET
+0 g BT /F4 6.9 Tf 225.64 113.89 Td (=> void onItemActivate?:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 104.69 Td (\(i: number\) => void) Tj ET
+0 g BT /F4 6.9 Tf 225.64 95.49 Td (onColumnClick?: \(col:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 86.29 Td (number\) => void onClick) Tj ET
+0 g BT /F4 6.9 Tf 225.64 77.09 Td (/ onDoubleClick /) Tj ET
+0 g BT /F4 6.9 Tf 225.64 67.89 Td (onKeyUp) Tj ET
+330.00 61.89 m 330.00 168.59 l S
+0 g BT /F4 6.9 Tf 333.50 159.89 Td (\(wfSelectionChange\)) Tj ET
+0 g BT /F4 6.9 Tf 333.50 150.69 Td (\(wfItemCheckedChange\)) Tj ET
+0 g BT /F4 6.9 Tf 333.50 141.49 Td (\(wfItemActivate\)) Tj ET
+0 g BT /F4 6.9 Tf 333.50 132.29 Td (\(wfColumnClick\)) Tj ET
+0 g BT /F4 6.9 Tf 333.50 123.09 Td (\(wfClick\) /) Tj ET
+0 g BT /F4 6.9 Tf 333.50 113.89 Td (\(wfDoubleClick\) /) Tj ET
+0 g BT /F4 6.9 Tf 333.50 104.69 Td (\(wfKeyUp\)) Tj ET
+437.85 61.89 m 437.85 168.59 l S
+0 g BT /F2 6.9 Tf 441.35 159.89 Td (Full keyboard and mouse event surface) Tj ET
+0 g BT /F2 6.9 Tf 441.35 150.69 Td (for details-view ListView controls.) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 559.78 13.00 Td (10) Tj ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 25 0 R >>
+endobj
+27 0 obj
+<< /Length 2689 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 5: 5. Complete Events Reference of Controls) Tj ET
+0 g BT /F3 7.5 Tf 541.03 823.89 Td (Page 11) Tj ET
+0.9 g 0 G 1 w 28.00 792.89 539.28 15.00 re B 0 g
+0 g BT /F1 6.9 Tf 31.50 797.39 Td (CONTROL\(S\)) Tj ET
+125.07 792.89 m 125.07 807.89 l S
+0 g BT /F1 6.9 Tf 128.57 797.39 Td (WINFORMS EVENT \(FROM\)) Tj ET
+222.14 792.89 m 222.14 807.89 l S
+0 g BT /F1 6.9 Tf 225.64 797.39 Td (REACT PROP \(@WFM/UI-REACT\)) Tj ET
+330.00 792.89 m 330.00 807.89 l S
+0 g BT /F1 6.9 Tf 333.50 797.39 Td (ANGULAR OUTPUT \(@WFM/UI-ANGULAR\)) Tj ET
+437.85 792.89 m 437.85 807.89 l S
+0 g BT /F1 6.9 Tf 441.35 797.39 Td (PAYLOAD SIGNATURE & DESCRIPTION) Tj ET
+0 G 0.6 w 28.00 686.19 539.28 106.70 re S
+0 g BT /F4 6.9 Tf 31.50 784.19 Td (WfTreeView) Tj ET
+125.07 686.19 m 125.07 792.89 l S
+0 g BT /F2 6.9 Tf 128.57 784.19 Td (AfterSelect AfterCheck) Tj ET
+0 g BT /F2 6.9 Tf 128.57 774.99 Td (NodeMouseClick) Tj ET
+0 g BT /F2 6.9 Tf 128.57 765.79 Td (NodeMouseDoubleClick) Tj ET
+0 g BT /F2 6.9 Tf 128.57 756.59 Td (BeforeExpand) Tj ET
+222.14 686.19 m 222.14 792.89 l S
+0 g BT /F4 6.9 Tf 225.64 784.19 Td (onSelectionChange?: \(n:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 774.99 Td (WfTreeNode\) => void) Tj ET
+0 g BT /F4 6.9 Tf 225.64 765.79 Td (onNodeCheckedChange?:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 756.59 Td (\(n: WfTreeNode, c:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 747.39 Td (boolean\) => void) Tj ET
+0 g BT /F4 6.9 Tf 225.64 738.19 Td (onNodeClick?: \(n:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 728.99 Td (WfTreeNode\) => void) Tj ET
+0 g BT /F4 6.9 Tf 225.64 719.79 Td (onNodeDoubleClick?: \(n:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 710.59 Td (WfTreeNode\) => void) Tj ET
+0 g BT /F4 6.9 Tf 225.64 701.39 Td (onNodeExpand?: \(n:) Tj ET
+0 g BT /F4 6.9 Tf 225.64 692.19 Td (WfTreeNode\) => void) Tj ET
+330.00 686.19 m 330.00 792.89 l S
+0 g BT /F4 6.9 Tf 333.50 784.19 Td (\(wfSelectionChange\)) Tj ET
+0 g BT /F4 6.9 Tf 333.50 774.99 Td (\(wfNodeCheckedChange\)) Tj ET
+0 g BT /F4 6.9 Tf 333.50 765.79 Td (\(wfNodeClick\)) Tj ET
+0 g BT /F4 6.9 Tf 333.50 756.59 Td (\(wfNodeDoubleClick\)) Tj ET
+0 g BT /F4 6.9 Tf 333.50 747.39 Td (\(wfNodeExpand\)) Tj ET
+437.85 686.19 m 437.85 792.89 l S
+0 g BT /F2 6.9 Tf 441.35 784.19 Td (onNodeExpand fires when a node with) Tj ET
+0 g BT /F2 6.9 Tf 441.35 774.99 Td (hasChildren=true is expanded so lazy) Tj ET
+0 g BT /F2 6.9 Tf 441.35 765.79 Td (child nodes can be populated.) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 559.78 13.00 Td (11) Tj ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 27 0 R >>
+endobj
+29 0 obj
+<< /Length 6048 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 6: 6. How to Use These UI Libraries: Installation & Adding References) Tj ET
+0 g BT /F3 7.5 Tf 541.03 823.89 Td (Page 12) Tj ET
+0 G 2 w
+28.00 807.89 m 567.28 807.89 l S
+0 g BT /F4 8.5 Tf 28.00 796.89 Td (CHAPTER 06) Tj ET
+0 g BT /F1 14 Tf 28.00 781.89 Td (6. HOW TO USE THESE UI LIBRARIES: INSTALLATION & ADDING REFERENCES) Tj ET
+0 G 1 w
+28.00 775.89 m 567.28 775.89 l S
+0 g BT /F2 9 Tf 28.00 763.89 Td (The UI library packages live under ui-library/ in the repository and can be linked into any generated or hand-written React,) Tj ET
+0 g BT /F2 9 Tf 28.00 752.29 Td (Angular, or Vanilla JavaScript/HTML project via npm file: dependencies or TypeScript path aliases.) Tj ET
+0 g BT /F1 10.5 Tf 28.00 733.69 Td (6.1 Building the UI Library Packages From Source) Tj ET
+0 G 0.7 w
+28.00 730.69 m 567.28 730.69 l S
+0.96 g 0 G 0.8 w 28.00 638.09 539.28 86.60 re B 0 g
+0 g BT /F3 7.4 Tf 34.00 715.19 Td (# 1. Build the in-memory ADO.NET data package \(@wf-controls/data\)) Tj ET
+0 g BT /F3 7.4 Tf 34.00 705.49 Td (cd ui-library/data && npm install && npm run build) Tj ET
+0 g BT /F3 7.4 Tf 34.00 695.79 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 686.09 Td (# 2. Build the framework-free core package \(@wfm/ui-core\)) Tj ET
+0 g BT /F3 7.4 Tf 34.00 676.39 Td (cd ../ui-core && npm install && npm run build) Tj ET
+0 g BT /F3 7.4 Tf 34.00 666.69 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 656.99 Td (# 3. Build the React 18 component package \(@wfm/ui-react\)) Tj ET
+0 g BT /F3 7.4 Tf 34.00 647.29 Td (cd ../ui-react && npm install && npm run build) Tj ET
+0 g BT /F1 10.5 Tf 28.00 627.09 Td (6.2 Adding References in a React 18 + Vite Project) Tj ET
+0 G 0.7 w
+28.00 624.09 m 567.28 624.09 l S
+0 g BT /F1 9.3 Tf 28.00 612.09 Td (Step 1: Add dependencies in package.json) Tj ET
+0.96 g 0 G 0.8 w 28.00 509.79 539.28 96.30 re B 0 g
+0 g BT /F3 7.4 Tf 34.00 596.59 Td ({) Tj ET
+0 g BT /F3 7.4 Tf 34.00 586.89 Td (  "dependencies": {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 577.19 Td (    "@wf-controls/data": "file:../../ui-library/data",) Tj ET
+0 g BT /F3 7.4 Tf 34.00 567.49 Td (    "@wfm/ui-core": "file:../../ui-library/ui-core",) Tj ET
+0 g BT /F3 7.4 Tf 34.00 557.79 Td (    "@wfm/ui-react": "file:../../ui-library/ui-react",) Tj ET
+0 g BT /F3 7.4 Tf 34.00 548.09 Td (    "react": "^18.3.1",) Tj ET
+0 g BT /F3 7.4 Tf 34.00 538.39 Td (    "react-dom": "^18.3.1") Tj ET
+0 g BT /F3 7.4 Tf 34.00 528.69 Td (  }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 518.99 Td (}) Tj ET
+0 g BT /F1 9.3 Tf 28.00 500.79 Td (Step 2: Configure vite.config.ts \(dedupe React & optional direct source aliases\)) Tj ET
+0.96 g 0 G 0.8 w 28.00 388.79 539.28 106.00 re B 0 g
+0 g BT /F3 7.4 Tf 34.00 485.29 Td (import { defineConfig } from "vite";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 475.59 Td (import react from "@vitejs/plugin-react";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 465.89 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 456.19 Td (export default defineConfig\({) Tj ET
+0 g BT /F3 7.4 Tf 34.00 446.49 Td (  base: "./",) Tj ET
+0 g BT /F3 7.4 Tf 34.00 436.79 Td (  plugins: [react\(\)],) Tj ET
+0 g BT /F3 7.4 Tf 34.00 427.09 Td (  resolve: {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 417.39 Td (    dedupe: ["react", "react-dom"],) Tj ET
+0 g BT /F3 7.4 Tf 34.00 407.69 Td (  },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 397.99 Td (}\);) Tj ET
+0 g BT /F1 9.3 Tf 28.00 379.79 Td (Step 3: Import stylesheet and wrap root in <WfDialogProvider> in src/main.tsx) Tj ET
+0.96 g 0 G 0.8 w 28.00 238.69 539.28 135.10 re B 0 g
+0 g BT /F3 7.4 Tf 34.00 364.29 Td (import { StrictMode } from "react";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 354.59 Td (import { createRoot } from "react-dom/client";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 344.89 Td (import { WfDialogProvider } from "@wfm/ui-react";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 335.19 Td (import "@wfm/ui-react/styles.css"; // Includes tokens.css + wf.css) Tj ET
+0 g BT /F3 7.4 Tf 34.00 325.49 Td (import { CustomerPage } from "./pages/CustomerPage";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 315.79 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 306.09 Td (createRoot\(document.getElementById\("root"\)!\).render\() Tj ET
+0 g BT /F3 7.4 Tf 34.00 296.39 Td (  <StrictMode>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 286.69 Td (    <WfDialogProvider>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 276.99 Td (      <CustomerPage />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 267.29 Td (    </WfDialogProvider>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 257.59 Td (  </StrictMode>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 247.89 Td (\);) Tj ET
+0 g BT /F1 10.5 Tf 28.00 227.69 Td (6.3 Adding References in an Angular Standalone Project) Tj ET
+0 G 0.7 w
+28.00 224.69 m 567.28 224.69 l S
+0 g BT /F1 9.3 Tf 28.00 212.69 Td (Step 1: Add package references and tsconfig.json path mappings) Tj ET
+0 g BT /F2 9 Tf 28.00 202.69 Td (Angular consumes @wfm/ui-angular directly as TypeScript source via tsconfig.json paths so the Angular compiler \(ngc\) compiles) Tj ET
+0 g BT /F2 9 Tf 28.00 191.09 Td (the standalone components alongside your application:) Tj ET
+0.96 g 0 G 0.8 w 28.00 74.49 539.28 106.00 re B 0 g
+0 g BT /F3 7.4 Tf 34.00 170.99 Td (// tsconfig.json) Tj ET
+0 g BT /F3 7.4 Tf 34.00 161.29 Td ({) Tj ET
+0 g BT /F3 7.4 Tf 34.00 151.59 Td (  "compilerOptions": {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 141.89 Td (    "paths": {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 132.19 Td (      "@wfm/ui-core": ["../../ui-library/ui-core/src/index.ts"],) Tj ET
+0 g BT /F3 7.4 Tf 34.00 122.49 Td (      "@wfm/ui-angular": ["../../ui-library/ui-angular/src/public-api.ts"],) Tj ET
+0 g BT /F3 7.4 Tf 34.00 112.79 Td (      "@wf-controls/data": ["../../ui-library/data/src/index.ts"]) Tj ET
+0 g BT /F3 7.4 Tf 34.00 103.09 Td (    }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 93.39 Td (  }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 83.69 Td (}) Tj ET
+0 g BT /F1 9.3 Tf 28.00 65.49 Td (Step 2: Include wf.css in angular.json \(or src/styles.css\)) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 559.78 13.00 Td (12) Tj ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 29 0 R >>
+endobj
+31 0 obj
+<< /Length 3145 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 6: 6. How to Use These UI Libraries: Installation & Adding References) Tj ET
+0 g BT /F3 7.5 Tf 541.03 823.89 Td (Page 13) Tj ET
+0.96 g 0 G 0.8 w 28.00 783.49 539.28 28.40 re B 0 g
+0 g BT /F3 7.4 Tf 34.00 802.39 Td (/* src/styles.css */) Tj ET
+0 g BT /F3 7.4 Tf 34.00 792.69 Td (@import "../../ui-library/ui-core/src/wf.css";) Tj ET
+0 g BT /F1 9.3 Tf 28.00 774.49 Td (Step 3: Import standalone components in your Angular Component) Tj ET
+0.96 g 0 G 0.8 w 28.00 643.09 539.28 125.40 re B 0 g
+0 g BT /F3 7.4 Tf 34.00 758.99 Td (import { Component, inject } from "@angular/core";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 749.29 Td (import { WfForm, WfButton, WfTextBox, WfDataGrid, WfDialogService } from "@wfm/ui-angular";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 739.59 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 729.89 Td (@Component\({) Tj ET
+0 g BT /F3 7.4 Tf 34.00 720.19 Td (  selector: "app-customer-page",) Tj ET
+0 g BT /F3 7.4 Tf 34.00 710.49 Td (  standalone: true,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 700.79 Td (  imports: [WfForm, WfButton, WfTextBox, WfDataGrid],) Tj ET
+0 g BT /F3 7.4 Tf 34.00 691.09 Td (  templateUrl: "./customer-page.component.html",) Tj ET
+0 g BT /F3 7.4 Tf 34.00 681.39 Td (}\)) Tj ET
+0 g BT /F3 7.4 Tf 34.00 671.69 Td (export class CustomerPageComponent {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 661.99 Td (  private readonly dialog = inject\(WfDialogService\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 652.29 Td (}) Tj ET
+0 g BT /F1 10.5 Tf 28.00 632.09 Td (6.4 Adding References in a Plain JavaScript / HTML5 Project) Tj ET
+0 G 0.7 w
+28.00 629.09 m 567.28 629.09 l S
+0 g BT /F2 9 Tf 28.00 619.09 Td (In a plain HTML5/JavaScript project \(without React or Angular\), link ui-library/ui-core/dist/wf.css for authentic WinForms) Tj ET
+0 g BT /F2 9 Tf 28.00 607.49 Td (styling and import @wfm/ui-core and @wf-controls/data as ES modules:) Tj ET
+0.96 g 0 G 0.8 w 28.00 461.79 539.28 135.10 re B 0 g
+0 g BT /F3 7.4 Tf 34.00 587.39 Td (<!DOCTYPE html>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 577.69 Td (<html lang="en">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 567.99 Td (<head>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 558.29 Td (  <meta charset="UTF-8" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 548.59 Td (  <link rel="stylesheet" href="./ui-library/ui-core/dist/wf.css" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 538.89 Td (</head>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 529.19 Td (<body>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 519.49 Td (  <script type="module">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 509.79 Td (    import { wfGridAddRow, applyMask, wfFilterInput, wfRenderReportHtml } from "./ui-library/ui-core/dist/index.js";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 500.09 Td (    import { DataSet, DataTable } from "./ui-library/data/dist/index.js";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 490.39 Td (  </script>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 480.69 Td (</body>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 470.99 Td (</html>) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 559.78 13.00 Td (13) Tj ET
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 31 0 R >>
+endobj
+33 0 obj
+<< /Length 6915 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 7: 7. Practical Examples: Using Control Properties, Methods & Events) Tj ET
+0 g BT /F3 7.5 Tf 541.03 823.89 Td (Page 14) Tj ET
+0 G 2 w
+28.00 807.89 m 567.28 807.89 l S
+0 g BT /F4 8.5 Tf 28.00 796.89 Td (CHAPTER 07) Tj ET
+0 g BT /F1 14 Tf 28.00 781.89 Td (7. PRACTICAL EXAMPLES: USING CONTROL PROPERTIES, METHODS & EVENTS) Tj ET
+0 G 1 w
+28.00 775.89 m 567.28 775.89 l S
+0 g BT /F2 9 Tf 28.00 763.89 Td (This chapter provides side-by-side practical recipes showing how common WinForms C# patterns translate into @wfm/* properties,) Tj ET
+0 g BT /F2 9 Tf 28.00 752.29 Td (methods, and events.) Tj ET
+0 g BT /F1 10.5 Tf 28.00 733.69 Td (7.1 Example 1: Reactive TextBoxes, Input Rules, Masks & Button Click Events) Tj ET
+0 G 0.7 w
+28.00 730.69 m 567.28 730.69 l S
+0.96 g 0 G 0.8 w 28.00 502.29 539.28 222.40 re B 0 g
+0 g BT /F3 7.4 Tf 34.00 715.19 Td (// WinForms C# Original:) Tj ET
+0 g BT /F3 7.4 Tf 34.00 705.49 Td (// txtName.Text = "Acme Corp"; txtAmount.Text = "1250.50"; mskPhone.Mask = "\(000\) 000-0000";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 695.79 Td (// private void btnClear_Click\(object sender, EventArgs e\) { txtName.Text = ""; txtName.Enabled = true; }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 686.09 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 676.39 Td (// React \(@wfm/ui-react\):) Tj ET
+0 g BT /F3 7.4 Tf 34.00 666.69 Td (const vm = useWfModel\({) Tj ET
+0 g BT /F3 7.4 Tf 34.00 656.99 Td (  txtName:   { value: "Acme Corp", readOnly: false, enabled: true },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 647.29 Td (  txtAmount: { value: "1250.50" },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 637.59 Td (  mskPhone:  { value: "\(555\) 234-5678" },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 627.89 Td (}\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 618.19 Td (const handleClearClick = \(\) => {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 608.49 Td (  vm.txtName.value = "";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 598.79 Td (  vm.txtAmount.value = "0.00";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 589.09 Td (};) Tj ET
+0 g BT /F3 7.4 Tf 34.00 579.39 Td (// JSX:) Tj ET
+0 g BT /F3 7.4 Tf 34.00 569.69 Td (<WfTextBox id="txtName" inputRule="letters" value={vm.txtName.value}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 559.99 Td (           disabled={!vm.txtName.enabled} onValueChange={v => { vm.txtName.value = v; }} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 550.29 Td (<WfTextBox id="txtAmount" inputRule="number" allowFloat allowNegative) Tj ET
+0 g BT /F3 7.4 Tf 34.00 540.59 Td (           value={vm.txtAmount.value} onValueChange={v => { vm.txtAmount.value = v; }} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 530.89 Td (<WfMaskedTextBox id="mskPhone" mask="\(000\) 000-0000" value={vm.mskPhone.value}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 521.19 Td (                 onValueChange={v => { vm.mskPhone.value = v; }} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 511.49 Td (<WfButton id="btnClear" text="&Clear" onClick={handleClearClick} />) Tj ET
+0 g BT /F1 10.5 Tf 28.00 491.29 Td (7.2 Example 2: WfDataGrid Properties, Imperative Row/Cell Methods & Grid Events) Tj ET
+0 G 0.7 w
+28.00 488.29 m 567.28 488.29 l S
+0.96 g 0 G 0.8 w 28.00 85.29 539.28 397.00 re B 0 g
+0 g BT /F3 7.4 Tf 34.00 472.79 Td (import { WfDataGrid, useWfModel, wfGridAddColumn, wfGridAddRow, wfGridCell, wfGridSetCell, wfGridRemoveRow } from "@wfm/ui-react";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 463.09 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 453.39 Td (const vm = useWfModel\({) Tj ET
+0 g BT /F3 7.4 Tf 34.00 443.69 Td (  gridOrders: {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 433.99 Td (    columns: [) Tj ET
+0 g BT /F3 7.4 Tf 34.00 424.29 Td (      { field: "OrderId", header: "Order #", width: 90, editable: false },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 414.59 Td (      { field: "Customer", header: "Customer Name", width: 200, editable: true },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 404.89 Td (      { field: "Amount", header: "Amount \($\)", width: 120, format: "number", editable: true },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 395.19 Td (      { field: "Approved", header: "Approved", width: 90, editable: true },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 385.49 Td (    ],) Tj ET
+0 g BT /F3 7.4 Tf 34.00 375.79 Td (    rows: [],) Tj ET
+0 g BT /F3 7.4 Tf 34.00 366.09 Td (    selected: [],) Tj ET
+0 g BT /F3 7.4 Tf 34.00 356.39 Td (  },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 346.69 Td (}\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 336.99 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 327.29 Td (// 1. Add rows imperatively \(WinForms: gridOrders.Rows.Add\(1001, "Danial Packages", 4500.00, true\)\)) Tj ET
+0 g BT /F3 7.4 Tf 34.00 317.59 Td (wfGridAddRow\(vm.gridOrders, [1001, "Danial Packages", 4500.00, true]\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 307.89 Td (wfGridAddRow\(vm.gridOrders, [1002, "Alpha Traders", 1820.50, false]\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 298.19 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 288.49 Td (// 2. Read & write a cell by column name or index \(WinForms: gridOrders.Rows[0].Cells["Amount"].Value = 5000\)) Tj ET
+0 g BT /F3 7.4 Tf 34.00 278.79 Td (const currentAmt = wfGridCell\(vm.gridOrders, vm.gridOrders.rows[0], "Amount"\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 269.09 Td (wfGridSetCell\(vm.gridOrders, vm.gridOrders.rows[0], "Amount", Number\(currentAmt\) + 500\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 259.39 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 249.69 Td (// 3. Remove selected row \(WinForms: gridOrders.Rows.Remove\(gridOrders.SelectedRows[0]\)\)) Tj ET
+0 g BT /F3 7.4 Tf 34.00 239.99 Td (if \(vm.gridOrders.selected.length > 0\) {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 230.29 Td (  wfGridRemoveRow\(vm.gridOrders, vm.gridOrders.selected[0]\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 220.59 Td (}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 210.89 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 201.19 Td (// 4. Bind WfDataGrid events \(SelectionChanged, CellEndEdit, CellDoubleClick\):) Tj ET
+0 g BT /F3 7.4 Tf 34.00 191.49 Td (<WfDataGrid) Tj ET
+0 g BT /F3 7.4 Tf 34.00 181.79 Td (  id="gridOrders") Tj ET
+0 g BT /F3 7.4 Tf 34.00 172.09 Td (  columns={vm.gridOrders.columns}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 162.39 Td (  rows={vm.gridOrders.rows}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 152.69 Td (  selectionMode="single") Tj ET
+0 g BT /F3 7.4 Tf 34.00 142.99 Td (  readOnly={false}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 133.29 Td (  pageSize={10}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 123.59 Td (  onRowSelect={rows => { vm.gridOrders.selected = rows; }}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 113.89 Td (  onCellEdit={e => { e.row[e.field] = e.value; }}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 104.19 Td (  onCellDoubleClick={e => console.log\("Double-clicked row:", e.rowIndex, e.field\)}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 94.49 Td (/>) Tj ET
+0 g BT /F1 10.5 Tf 28.00 74.29 Td (7.3 Example 3: WfTreeView, WfImageList & Lazy Node Expansion) Tj ET
+0 G 0.7 w
+28.00 71.29 m 567.28 71.29 l S
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 559.78 13.00 Td (14) Tj ET
+endstream
+endobj
+34 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 33 0 R >>
+endobj
+35 0 obj
+<< /Length 5751 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 7: 7. Practical Examples: Using Control Properties, Methods & Events) Tj ET
+0 g BT /F3 7.5 Tf 541.03 823.89 Td (Page 15) Tj ET
+0.96 g 0 G 0.8 w 28.00 521.59 539.28 290.30 re B 0 g
+0 g BT /F3 7.4 Tf 34.00 802.39 Td (import { WfTreeView, useWfModel, wfImageList, wfTreeNode, wfSetExpanded, type WfTreeNode } from "@wfm/ui-react";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 792.69 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 782.99 Td (const icons = wfImageList\([["folder", "icons/folder.png"], ["item", "icons/file.png"]]\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 773.29 Td (const vm = useWfModel\({) Tj ET
+0 g BT /F3 7.4 Tf 34.00 763.59 Td (  tvAccounts: {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 753.89 Td (    selectedNode: null as WfTreeNode | null,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 744.19 Td (    nodes: [) Tj ET
+0 g BT /F3 7.4 Tf 34.00 734.49 Td (      { ...wfTreeNode\("Assets"\), imageKey: "folder", expanded: true, nodes: [) Tj ET
+0 g BT /F3 7.4 Tf 34.00 724.79 Td (          { ...wfTreeNode\("1001 - Cash in Hand"\), imageKey: "item", nodes: [] },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 715.09 Td (          { ...wfTreeNode\("1002 - Bank Accounts"\), imageKey: "folder", hasChildren: true, nodes: [] },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 705.39 Td (      ]},) Tj ET
+0 g BT /F3 7.4 Tf 34.00 695.69 Td (    ],) Tj ET
+0 g BT /F3 7.4 Tf 34.00 685.99 Td (  },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 676.29 Td (}\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 666.59 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 656.89 Td (// Expand all nodes \(WinForms: tvAccounts.ExpandAll\(\)\)) Tj ET
+0 g BT /F3 7.4 Tf 34.00 647.19 Td (const expandAll = \(\) => wfSetExpanded\(vm.tvAccounts.nodes, true\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 637.49 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 627.79 Td (// Lazy load children on BeforeExpand \(onNodeExpand\):) Tj ET
+0 g BT /F3 7.4 Tf 34.00 618.09 Td (const handleNodeExpand = \(node: WfTreeNode\) => {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 608.39 Td (  if \(node.nodes.length === 0\) {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 598.69 Td (    node.nodes.push\({ ...wfTreeNode\("1002-01 - HBL Main Branch"\), imageKey: "item", nodes: [] }\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 588.99 Td (  }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 579.29 Td (};) Tj ET
+0 g BT /F3 7.4 Tf 34.00 569.59 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 559.89 Td (<WfTreeView id="tvAccounts" nodes={vm.tvAccounts.nodes} selectedNode={vm.tvAccounts.selectedNode}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 550.19 Td (            imageList={icons} checkBoxes) Tj ET
+0 g BT /F3 7.4 Tf 34.00 540.49 Td (            onSelectionChange={n => { vm.tvAccounts.selectedNode = n; }}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 530.79 Td (            onNodeExpand={handleNodeExpand} />) Tj ET
+0 g BT /F1 10.5 Tf 28.00 510.59 Td (7.4 Example 4: Modal Dialogs \(MessageBox.Show & Form.ShowDialog\) & ADO.NET DataTable) Tj ET
+0 G 0.7 w
+28.00 507.59 m 567.28 507.59 l S
+0.96 g 0 G 0.8 w 28.00 211.29 539.28 290.30 re B 0 g
+0 g BT /F3 7.4 Tf 34.00 492.09 Td (import { useWfDialog } from "@wfm/ui-react";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 482.39 Td (import { DataTable } from "@wf-controls/data";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 472.69 Td (import { CustomerLovDialogPage } from "./CustomerLovDialogPage";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 462.99 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 453.29 Td (const dialog = useWfDialog\(\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 443.59 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 433.89 Td (// 1. MessageBox.Show confirmation \(Yes/No\) and multi-button prompt \(Yes/No/Cancel\)) Tj ET
+0 g BT /F3 7.4 Tf 34.00 424.19 Td (if \(await dialog.confirm\("Post voucher to General Ledger?", "Confirm Post", "question"\)\) {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 414.49 Td (  await dialog.alert\("Voucher posted successfully!", "Success", "info"\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 404.79 Td (}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 395.09 Td (const answer = await dialog.message\("Save changes before closing?", {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 385.39 Td (  title: "Unsaved Changes", buttons: "yesNoCancel", icon: "warning", defaultButton: "Yes") Tj ET
+0 g BT /F3 7.4 Tf 34.00 375.69 Td (}\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 365.99 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 356.29 Td (// 2. Opening a child form as a Modal Popup Window \(WinForms: frmLov.ShowDialog\(\)\)) Tj ET
+0 g BT /F3 7.4 Tf 34.00 346.59 Td (const pickedCustomerCode = await dialog.show<string>\() Tj ET
+0 g BT /F3 7.4 Tf 34.00 336.89 Td (  close => <CustomerLovDialogPage onPick={code => close\(code\)} />,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 327.19 Td (  { title: "Select Customer \(F1\)" }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 317.49 Td (\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 307.79 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 298.09 Td (// 3. Using @wf-controls/data DataTable in the browser \(filtering, sorting & aggregates\)) Tj ET
+0 g BT /F3 7.4 Tf 34.00 288.39 Td (const dt = new DataTable\("Invoices"\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 278.69 Td (dt.columns.add\("InvoiceNo", "number"\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 268.99 Td (dt.columns.add\("Customer", "string"\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 259.29 Td (dt.columns.add\("Total", "number"\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 249.59 Td (dt.rows.add\([101, "Danial Packages", 1200]\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 239.89 Td (dt.rows.add\([102, "Beta Corp", 3400]\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 230.19 Td (const highValueRows = dt.select\("Total >= 1500", "Total DESC"\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 220.49 Td (const sumTotal = dt.compute\("SUM\(Total\)", ""\); // Returns 4600) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 559.78 13.00 Td (15) Tj ET
+endstream
+endobj
+36 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 35 0 R >>
+endobj
+37 0 obj
+<< /Length 1301 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 8: 8. Complete Sample Code: React, Angular & JavaScript/HTML) Tj ET
+0 g BT /F3 7.5 Tf 541.03 823.89 Td (Page 16) Tj ET
+0 G 2 w
+28.00 807.89 m 567.28 807.89 l S
+0 g BT /F4 8.5 Tf 28.00 796.89 Td (CHAPTER 08) Tj ET
+0 g BT /F1 14 Tf 28.00 781.89 Td (8. COMPLETE SAMPLE CODE: REACT, ANGULAR & JAVASCRIPT/HTML) Tj ET
+0 G 1 w
+28.00 775.89 m 567.28 775.89 l S
+0 g BT /F2 9 Tf 28.00 763.89 Td (This chapter provides three complete, self-contained, production-ready implementations of the same "Customer & Order Management) Tj ET
+0 g BT /F2 9 Tf 28.00 752.29 Td (Form" demonstrating menus, toolbars, grouped inputs, masked/numeric text boxes, lookup combo boxes, editable data grids, modal) Tj ET
+0 g BT /F2 9 Tf 28.00 740.69 Td (dialogs, and status bars in \(1\) React 18, \(2\) Angular Standalone, and \(3\) Plain JavaScript + HTML5.) Tj ET
+0 g BT /F1 10.5 Tf 28.00 722.09 Td (8.1 Complete React 18 Sample \(CustomerOrderPage.tsx\)) Tj ET
+0 G 0.7 w
+28.00 719.09 m 567.28 719.09 l S
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 559.78 13.00 Td (16) Tj ET
+endstream
+endobj
+38 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 37 0 R >>
+endobj
+39 0 obj
+<< /Length 6889 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 8: 8. Complete Sample Code: React, Angular & JavaScript/HTML) Tj ET
+0 g BT /F3 7.5 Tf 541.03 823.89 Td (Page 17) Tj ET
+0.96 g 0 G 0.8 w 28.00 55.99 539.28 755.90 re B 0 g
+0 g BT /F3 7.4 Tf 34.00 802.39 Td (import { useEffect } from "react";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 792.69 Td (import {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 782.99 Td (  WfForm, WfMenuBar, WfMenuItem, WfSeparator, WfToolbar, WfToolbarButton,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 773.29 Td (  WfSplit, WfSplitPane, WfGroupBox, WfPanel, WfTabs, WfTabPage,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 763.59 Td (  WfLabel, WfTextBox, WfMaskedTextBox, WfComboBox, WfCheckBox,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 753.89 Td (  WfDateTimePicker, WfNumericUpDown, WfButton, WfDataGrid, WfStatusBar,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 744.19 Td (  useWfModel, useWfDialog, wfGridAddRow, wfGridRemoveRow, wfGridClearRows,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 734.49 Td (  type GridRow,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 724.79 Td (} from "@wfm/ui-react";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 715.09 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 705.39 Td (export function CustomerOrderPage\(\) {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 695.69 Td (  const dialog = useWfDialog\(\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 685.99 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 676.29 Td (  const vm = useWfModel\({) Tj ET
+0 g BT /F3 7.4 Tf 34.00 666.59 Td (    txtCode:     { value: "CUST-001", readOnly: false },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 656.89 Td (    txtName:     { value: "Danial Packages Pvt Ltd" },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 647.19 Td (    mskPhone:    { value: "\(042\) 357-8900" },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 637.49 Td (    cboTier:     { items: ["Standard", "Silver", "Gold", "Enterprise"], value: "Gold" },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 627.79 Td (    dtpOrderDate:{ value: "2026-11-18" },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 618.09 Td (    numDiscount: { value: 5 },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 608.39 Td (    chkTaxExempt:{ checked: false },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 598.69 Td (    txtNotes:    { value: "Priority packaging delivery." },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 588.99 Td (    tabsMain:    { selectedIndex: 0 },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 579.29 Td (    lblStatus:   { text: "Ready" },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 569.59 Td (    gridItems: {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 559.89 Td (      columns: [) Tj ET
+0 g BT /F3 7.4 Tf 34.00 550.19 Td (        { field: "LineNo",   header: "#",        width: 50,  editable: false },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 540.49 Td (        { field: "ItemName", header: "Item",     width: 180, editable: true },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 530.79 Td (        { field: "Qty",      header: "Qty",      width: 70,  format: "number", editable: true },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 521.09 Td (        { field: "UnitPrice",header: "Price",    width: 90,  format: "number", editable: true },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 511.39 Td (        { field: "InStock",  header: "In Stock", width: 80,  editable: true },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 501.69 Td (      ],) Tj ET
+0 g BT /F3 7.4 Tf 34.00 491.99 Td (      rows: [] as GridRow[],) Tj ET
+0 g BT /F3 7.4 Tf 34.00 482.29 Td (      selected: [] as GridRow[],) Tj ET
+0 g BT /F3 7.4 Tf 34.00 472.59 Td (    },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 462.89 Td (  }\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 453.19 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 443.49 Td (  const handleLoad = \(\) => {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 433.79 Td (    if \(vm.gridItems.rows.length === 0\) {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 424.09 Td (      wfGridAddRow\(vm.gridItems, [1, "Corrugated Carton 12x12", 250, 45.0, true]\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 414.39 Td (      wfGridAddRow\(vm.gridItems, [2, "Printed Duplex Box", 500, 18.5, true]\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 404.69 Td (      vm.lblStatus.text = "Loaded 2 order line\(s\).";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 394.99 Td (    }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 385.29 Td (  };) Tj ET
+0 g BT /F3 7.4 Tf 34.00 375.59 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 365.89 Td (  const handleAddLine = \(\) => {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 356.19 Td (    const nextNo = vm.gridItems.rows.length + 1;) Tj ET
+0 g BT /F3 7.4 Tf 34.00 346.49 Td (    wfGridAddRow\(vm.gridItems, [nextNo, "New Packaging Item", 10, 25.0, true]\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 336.79 Td (    vm.lblStatus.text = `Added line #${nextNo}.`;) Tj ET
+0 g BT /F3 7.4 Tf 34.00 327.09 Td (  };) Tj ET
+0 g BT /F3 7.4 Tf 34.00 317.39 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 307.69 Td (  const handleDeleteLine = async \(\) => {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 297.99 Td (    const picked = vm.gridItems.selected[0];) Tj ET
+0 g BT /F3 7.4 Tf 34.00 288.29 Td (    if \(!picked\) {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 278.59 Td (      await dialog.alert\("Please select a row in the grid first.", "Delete Line", "warning"\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 268.89 Td (      return;) Tj ET
+0 g BT /F3 7.4 Tf 34.00 259.19 Td (    }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 249.49 Td (    if \(await dialog.confirm\(`Delete line "${picked.ItemName}"?`, "Confirm Delete", "question"\)\) {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 239.79 Td (      wfGridRemoveRow\(vm.gridItems, picked\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 230.09 Td (      vm.lblStatus.text = "Line removed.";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 220.39 Td (    }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 210.69 Td (  };) Tj ET
+0 g BT /F3 7.4 Tf 34.00 200.99 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 191.29 Td (  const handleSave = async \(\) => {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 181.59 Td (    if \(!vm.txtName.value.trim\(\)\) {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 171.89 Td (      await dialog.alert\("Customer Name is required.", "Validation Error", "error"\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 162.19 Td (      return;) Tj ET
+0 g BT /F3 7.4 Tf 34.00 152.49 Td (    }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 142.79 Td (    const total = vm.gridItems.rows.reduce\() Tj ET
+0 g BT /F3 7.4 Tf 34.00 133.09 Td (      \(sum, r\) => sum + Number\(r.Qty ?? 0\) * Number\(r.UnitPrice ?? 0\), 0) Tj ET
+0 g BT /F3 7.4 Tf 34.00 123.39 Td (    \);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 113.69 Td (    const net = total * \(1 - vm.numDiscount.value / 100\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 103.99 Td (    await dialog.alert\() Tj ET
+0 g BT /F3 7.4 Tf 34.00 94.29 Td (      `Saved Order for ${vm.txtName.value}\\nLines: ${vm.gridItems.rows.length}\\nNet Total: $${net.toFixed\(2\)}`,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 84.59 Td (      "Order Saved", "info") Tj ET
+0 g BT /F3 7.4 Tf 34.00 74.89 Td (    \);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 65.19 Td (    vm.lblStatus.text = `Last saved net total: $${net.toFixed\(2\)}`;) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 559.78 13.00 Td (17) Tj ET
+endstream
+endobj
+40 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 39 0 R >>
+endobj
+41 0 obj
+<< /Length 7818 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 8: 8. Complete Sample Code: React, Angular & JavaScript/HTML) Tj ET
+0 g BT /F3 7.5 Tf 541.03 823.89 Td (Page 18) Tj ET
+0.96 g 0 G 0.8 w 28.00 55.99 539.28 755.90 re B 0 g
+0 g BT /F3 7.4 Tf 34.00 802.39 Td (  };) Tj ET
+0 g BT /F3 7.4 Tf 34.00 792.69 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 782.99 Td (  const handleNewOrder = async \(\) => {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 773.29 Td (    if \(await dialog.confirm\("Clear form and start a new order?", "New Order", "question"\)\) {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 763.59 Td (      vm.txtCode.value = "CUST-NEW";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 753.89 Td (      vm.txtName.value = "";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 744.19 Td (      vm.numDiscount.value = 0;) Tj ET
+0 g BT /F3 7.4 Tf 34.00 734.49 Td (      wfGridClearRows\(vm.gridItems\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 724.79 Td (      vm.lblStatus.text = "Cleared for new entry.";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 715.09 Td (    }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 705.39 Td (  };) Tj ET
+0 g BT /F3 7.4 Tf 34.00 695.69 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 685.99 Td (  return \() Tj ET
+0 g BT /F3 7.4 Tf 34.00 676.29 Td (    <WfForm id="frmCustomerOrder" title="Customer & Order Management" acceptButtonId="btnSave" onLoad={handleLoad}>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 666.59 Td (      <WfMenuBar>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 656.89 Td (        <WfMenuItem text="&File">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 647.19 Td (          <WfMenuItem text="&New Order" shortcut="Ctrl+N" onClick={handleNewOrder} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 637.49 Td (          <WfMenuItem text="&Save Order" shortcut="Ctrl+S" onClick={handleSave} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 627.79 Td (          <WfSeparator />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 618.09 Td (          <WfMenuItem text="E&xit" shortcut="Alt+F4" onClick={\(\) => dialog.close\(\)} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 608.39 Td (        </WfMenuItem>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 598.69 Td (      </WfMenuBar>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 588.99 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 579.29 Td (      <WfToolbar>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 569.59 Td (        <WfToolbarButton text="&New" displayStyle="text" onClick={handleNewOrder} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 559.89 Td (        <WfToolbarButton text="&Save" displayStyle="text" onClick={handleSave} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 550.19 Td (        <WfSeparator />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 540.49 Td (        <WfToolbarButton text="&Add Line" displayStyle="text" onClick={handleAddLine} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 530.79 Td (        <WfToolbarButton text="&Delete Line" displayStyle="text" onClick={handleDeleteLine} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 521.09 Td (      </WfToolbar>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 511.39 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 501.69 Td (      <div className="wfm-body">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 491.99 Td (        <WfGroupBox title="Customer Header">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 482.29 Td (          <div className="wfm-row">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 472.59 Td (            <WfLabel text="Customer &Code:" htmlFor="txtCode" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 462.89 Td (            <WfTextBox id="txtCode" value={vm.txtCode.value} maxLength={12}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 453.19 Td (                       onValueChange={v => { vm.txtCode.value = v; }} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 443.49 Td (            <WfLabel text="Customer &Name:" htmlFor="txtName" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 433.79 Td (            <WfTextBox id="txtName" inputRule="letters" value={vm.txtName.value}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 424.09 Td (                       onValueChange={v => { vm.txtName.value = v; }} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 414.39 Td (            <WfLabel text="&Phone:" htmlFor="mskPhone" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 404.69 Td (            <WfMaskedTextBox id="mskPhone" mask="\(000\) 000-0000" value={vm.mskPhone.value}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 394.99 Td (                             onValueChange={v => { vm.mskPhone.value = v; }} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 385.29 Td (          </div>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 375.59 Td (          <div className="wfm-row">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 365.89 Td (            <WfLabel text="&Tier:" htmlFor="cboTier" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 356.19 Td (            <WfComboBox id="cboTier" items={vm.cboTier.items} value={vm.cboTier.value}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 346.49 Td (                        onSelectionChange={v => { vm.cboTier.value = v; }} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 336.79 Td (            <WfLabel text="Order &Date:" htmlFor="dtpOrderDate" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 327.09 Td (            <WfDateTimePicker id="dtpOrderDate" kind="date" value={vm.dtpOrderDate.value}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 317.39 Td (                              onValueChange={v => { vm.dtpOrderDate.value = v; }} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 307.69 Td (            <WfLabel text="Discount \(%\):" htmlFor="numDiscount" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 297.99 Td (            <WfNumericUpDown id="numDiscount" value={vm.numDiscount.value} min={0} max={50} step={1}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 288.29 Td (                             onValueChange={v => { vm.numDiscount.value = v; }} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 278.59 Td (            <WfCheckBox id="chkTaxExempt" text="&Tax Exempt" checked={vm.chkTaxExempt.checked}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 268.89 Td (                        onCheckedChange={c => { vm.chkTaxExempt.checked = c; }} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 259.19 Td (          </div>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 249.49 Td (        </WfGroupBox>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 239.79 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 230.09 Td (        <WfTabs id="tabsMain" selectedIndex={vm.tabsMain.selectedIndex}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 220.39 Td (                onSelectionChange={i => { vm.tabsMain.selectedIndex = i; }}>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 210.69 Td (          <WfTabPage title="Order Lines">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 200.99 Td (            <WfDataGrid id="gridItems" columns={vm.gridItems.columns} rows={vm.gridItems.rows}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 191.29 Td (                        selectionMode="single" readOnly={false}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 181.59 Td (                        onRowSelect={rows => { vm.gridItems.selected = rows; }}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 171.89 Td (                        onCellEdit={e => { e.row[e.field] = e.value; }} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 162.19 Td (          </WfTabPage>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 152.49 Td (          <WfTabPage title="Delivery Notes">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 142.79 Td (            <WfTextBox id="txtNotes" multiline value={vm.txtNotes.value}) Tj ET
+0 g BT /F3 7.4 Tf 34.00 133.09 Td (                       onValueChange={v => { vm.txtNotes.value = v; }} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 123.39 Td (          </WfTabPage>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 113.69 Td (        </WfTabs>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 103.99 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 94.29 Td (        <div className="wfm-row">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 84.59 Td (          <WfButton id="btnSave" text="&Save Order" variant="primary" onClick={handleSave} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 74.89 Td (          <WfButton id="btnAddLine" text="&Add Line" onClick={handleAddLine} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 65.19 Td (          <WfButton id="btnDeleteLine" text="&Delete Line" onClick={handleDeleteLine} />) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 559.78 13.00 Td (18) Tj ET
+endstream
+endobj
+42 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 41 0 R >>
+endobj
+43 0 obj
+<< /Length 1174 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 8: 8. Complete Sample Code: React, Angular & JavaScript/HTML) Tj ET
+0 g BT /F3 7.5 Tf 541.03 823.89 Td (Page 19) Tj ET
+0.96 g 0 G 0.8 w 28.00 715.59 539.28 96.30 re B 0 g
+0 g BT /F3 7.4 Tf 34.00 802.39 Td (        </div>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 792.69 Td (      </div>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 782.99 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 773.29 Td (      <WfStatusBar>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 763.59 Td (        <WfLabel text={vm.lblStatus.text} />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 753.89 Td (      </WfStatusBar>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 744.19 Td (    </WfForm>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 734.49 Td (  \);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 724.79 Td (}) Tj ET
+0 g BT /F1 10.5 Tf 28.00 704.59 Td (8.2 Complete Angular Standalone Sample \(customer-order-page.component.ts\)) Tj ET
+0 G 0.7 w
+28.00 701.59 m 567.28 701.59 l S
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 559.78 13.00 Td (19) Tj ET
+endstream
+endobj
+44 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 43 0 R >>
+endobj
+45 0 obj
+<< /Length 8134 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 8: 8. Complete Sample Code: React, Angular & JavaScript/HTML) Tj ET
+0 g BT /F3 7.5 Tf 541.03 823.89 Td (Page 20) Tj ET
+0.96 g 0 G 0.8 w 28.00 55.99 539.28 755.90 re B 0 g
+0 g BT /F3 7.4 Tf 34.00 802.39 Td (import { Component, inject } from "@angular/core";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 792.69 Td (import {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 782.99 Td (  WfForm, WfMenuBar, WfMenuItem, WfSeparator, WfToolbar, WfToolbarButton,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 773.29 Td (  WfGroupBox, WfTabs, WfTabPage, WfLabel, WfTextBox, WfMaskedTextBox,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 763.59 Td (  WfComboBox, WfCheckBox, WfDateTimePicker, WfNumericUpDown, WfButton,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 753.89 Td (  WfDataGrid, WfStatusBar, WfDialogService, wfGridAddRow, wfGridRemoveRow,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 744.19 Td (  wfGridClearRows, type GridRow, type WfGridCellEdit,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 734.49 Td (} from "@wfm/ui-angular";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 724.79 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 715.09 Td (@Component\({) Tj ET
+0 g BT /F3 7.4 Tf 34.00 705.39 Td (  selector: "app-customer-order-page",) Tj ET
+0 g BT /F3 7.4 Tf 34.00 695.69 Td (  standalone: true,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 685.99 Td (  imports: [) Tj ET
+0 g BT /F3 7.4 Tf 34.00 676.29 Td (    WfForm, WfMenuBar, WfMenuItem, WfSeparator, WfToolbar, WfToolbarButton,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 666.59 Td (    WfGroupBox, WfTabs, WfTabPage, WfLabel, WfTextBox, WfMaskedTextBox,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 656.89 Td (    WfComboBox, WfCheckBox, WfDateTimePicker, WfNumericUpDown, WfButton,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 647.19 Td (    WfDataGrid, WfStatusBar,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 637.49 Td (  ],) Tj ET
+0 g BT /F3 7.4 Tf 34.00 627.79 Td (  template: `) Tj ET
+0 g BT /F3 7.4 Tf 34.00 618.09 Td (    <wf-form controlId="frmCustomerOrder" title="Customer & Order Management") Tj ET
+0 g BT /F3 7.4 Tf 34.00 608.39 Td (             acceptButtonId="btnSave" \(wfLoad\)="handleLoad\(\)">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 598.69 Td (      <wf-menu-bar>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 588.99 Td (        <wf-menu-item text="&File">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 579.29 Td (          <wf-menu-item text="&New Order" shortcut="Ctrl+N" \(wfClick\)="handleNewOrder\(\)" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 569.59 Td (          <wf-menu-item text="&Save Order" shortcut="Ctrl+S" \(wfClick\)="handleSave\(\)" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 559.89 Td (          <wf-separator />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 550.19 Td (          <wf-menu-item text="E&xit" shortcut="Alt+F4" \(wfClick\)="dialog.close\(\)" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 540.49 Td (        </wf-menu-item>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 530.79 Td (      </wf-menu-bar>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 521.09 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 511.39 Td (      <wf-toolbar>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 501.69 Td (        <wf-toolbar-button text="&New" displayStyle="text" \(wfClick\)="handleNewOrder\(\)" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 491.99 Td (        <wf-toolbar-button text="&Save" displayStyle="text" \(wfClick\)="handleSave\(\)" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 482.29 Td (        <wf-separator />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 472.59 Td (        <wf-toolbar-button text="&Add Line" displayStyle="text" \(wfClick\)="handleAddLine\(\)" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 462.89 Td (        <wf-toolbar-button text="&Delete Line" displayStyle="text" \(wfClick\)="handleDeleteLine\(\)" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 453.19 Td (      </wf-toolbar>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 443.49 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 433.79 Td (      <div class="wfm-body">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 424.09 Td (        <wf-group-box title="Customer Header">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 414.39 Td (          <div class="wfm-row">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 404.69 Td (            <wf-label text="Customer &Code:" htmlFor="txtCode" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 394.99 Td (            <wf-text-box controlId="txtCode" [value]="vm.txtCode.value" [maxLength]="12") Tj ET
+0 g BT /F3 7.4 Tf 34.00 385.29 Td (                         \(wfValueChange\)="vm.txtCode.value = $event" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 375.59 Td (            <wf-label text="Customer &Name:" htmlFor="txtName" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 365.89 Td (            <wf-text-box controlId="txtName" inputRule="letters" [value]="vm.txtName.value") Tj ET
+0 g BT /F3 7.4 Tf 34.00 356.19 Td (                         \(wfValueChange\)="vm.txtName.value = $event" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 346.49 Td (            <wf-label text="&Phone:" htmlFor="mskPhone" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 336.79 Td (            <wf-masked-text-box controlId="mskPhone" mask="\(000\) 000-0000" [value]="vm.mskPhone.value") Tj ET
+0 g BT /F3 7.4 Tf 34.00 327.09 Td (                                \(wfValueChange\)="vm.mskPhone.value = $event" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 317.39 Td (          </div>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 307.69 Td (          <div class="wfm-row">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 297.99 Td (            <wf-label text="&Tier:" htmlFor="cboTier" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 288.29 Td (            <wf-combo-box controlId="cboTier" [items]="vm.cboTier.items" [value]="vm.cboTier.value") Tj ET
+0 g BT /F3 7.4 Tf 34.00 278.59 Td (                          \(wfSelectionChange\)="vm.cboTier.value = $event" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 268.89 Td (            <wf-label text="Order &Date:" htmlFor="dtpOrderDate" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 259.19 Td (            <wf-date-time-picker controlId="dtpOrderDate" kind="date" [value]="vm.dtpOrderDate.value") Tj ET
+0 g BT /F3 7.4 Tf 34.00 249.49 Td (                                 \(wfValueChange\)="vm.dtpOrderDate.value = $event" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 239.79 Td (            <wf-label text="Discount \(%\):" htmlFor="numDiscount" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 230.09 Td (            <wf-numeric-up-down controlId="numDiscount" [value]="vm.numDiscount.value" [min]="0" [max]="50") Tj ET
+0 g BT /F3 7.4 Tf 34.00 220.39 Td (                                \(wfValueChange\)="vm.numDiscount.value = $event" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 210.69 Td (            <wf-check-box controlId="chkTaxExempt" text="&Tax Exempt" [checked]="vm.chkTaxExempt.checked") Tj ET
+0 g BT /F3 7.4 Tf 34.00 200.99 Td (                          \(wfCheckedChange\)="vm.chkTaxExempt.checked = $event" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 191.29 Td (          </div>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 181.59 Td (        </wf-group-box>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 171.89 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 162.19 Td (        <wf-tabs controlId="tabsMain" [selectedIndex]="vm.tabsMain.selectedIndex") Tj ET
+0 g BT /F3 7.4 Tf 34.00 152.49 Td (                 \(wfSelectionChange\)="vm.tabsMain.selectedIndex = $event">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 142.79 Td (          <wf-tab-page title="Order Lines">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 133.09 Td (            <wf-data-grid controlId="gridItems" [columns]="vm.gridItems.columns" [rows]="vm.gridItems.rows") Tj ET
+0 g BT /F3 7.4 Tf 34.00 123.39 Td (                          selectionMode="single" [readOnly]="false") Tj ET
+0 g BT /F3 7.4 Tf 34.00 113.69 Td (                          \(wfRowSelect\)="vm.gridItems.selected = $event") Tj ET
+0 g BT /F3 7.4 Tf 34.00 103.99 Td (                          \(wfCellEdit\)="onCellEdit\($event\)" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 94.29 Td (          </wf-tab-page>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 84.59 Td (          <wf-tab-page title="Delivery Notes">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 74.89 Td (            <wf-text-box controlId="txtNotes" [multiline]="true" [value]="vm.txtNotes.value") Tj ET
+0 g BT /F3 7.4 Tf 34.00 65.19 Td (                         \(wfValueChange\)="vm.txtNotes.value = $event" />) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 559.78 13.00 Td (20) Tj ET
+endstream
+endobj
+46 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 45 0 R >>
+endobj
+47 0 obj
+<< /Length 5967 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 8: 8. Complete Sample Code: React, Angular & JavaScript/HTML) Tj ET
+0 g BT /F3 7.5 Tf 541.03 823.89 Td (Page 21) Tj ET
+0.96 g 0 G 0.8 w 28.00 201.49 539.28 610.40 re B 0 g
+0 g BT /F3 7.4 Tf 34.00 802.39 Td (          </wf-tab-page>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 792.69 Td (        </wf-tabs>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 782.99 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 773.29 Td (        <div class="wfm-row">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 763.59 Td (          <wf-button controlId="btnSave" text="&Save Order" variant="primary" \(wfClick\)="handleSave\(\)" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 753.89 Td (          <wf-button controlId="btnAddLine" text="&Add Line" \(wfClick\)="handleAddLine\(\)" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 744.19 Td (          <wf-button controlId="btnDeleteLine" text="&Delete Line" \(wfClick\)="handleDeleteLine\(\)" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 734.49 Td (        </div>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 724.79 Td (      </div>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 715.09 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 705.39 Td (      <wf-status-bar><wf-label [text]="vm.lblStatus.text" /></wf-status-bar>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 695.69 Td (    </wf-form>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 685.99 Td (  `,) Tj ET
+0 g BT /F3 7.4 Tf 34.00 676.29 Td (}\)) Tj ET
+0 g BT /F3 7.4 Tf 34.00 666.59 Td (export class CustomerOrderPageComponent {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 656.89 Td (  readonly dialog = inject\(WfDialogService\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 647.19 Td (  readonly vm = {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 637.49 Td (    txtCode:      { value: "CUST-001" },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 627.79 Td (    txtName:      { value: "Danial Packages Pvt Ltd" },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 618.09 Td (    mskPhone:     { value: "\(042\) 357-8900" },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 608.39 Td (    cboTier:      { items: ["Standard", "Silver", "Gold", "Enterprise"], value: "Gold" },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 598.69 Td (    dtpOrderDate: { value: "2026-11-18" },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 588.99 Td (    numDiscount:  { value: 5 },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 579.29 Td (    chkTaxExempt: { checked: false },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 569.59 Td (    txtNotes:     { value: "Priority packaging delivery." },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 559.89 Td (    tabsMain:     { selectedIndex: 0 },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 550.19 Td (    lblStatus:    { text: "Ready" },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 540.49 Td (    gridItems: {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 530.79 Td (      columns: [) Tj ET
+0 g BT /F3 7.4 Tf 34.00 521.09 Td (        { field: "LineNo",   header: "#",        width: 50,  editable: false },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 511.39 Td (        { field: "ItemName", header: "Item",     width: 180, editable: true },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 501.69 Td (        { field: "Qty",      header: "Qty",      width: 70,  format: "number", editable: true },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 491.99 Td (        { field: "UnitPrice",header: "Price",    width: 90,  format: "number", editable: true },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 482.29 Td (        { field: "InStock",  header: "In Stock", width: 80,  editable: true },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 472.59 Td (      ],) Tj ET
+0 g BT /F3 7.4 Tf 34.00 462.89 Td (      rows: [] as GridRow[],) Tj ET
+0 g BT /F3 7.4 Tf 34.00 453.19 Td (      selected: [] as GridRow[],) Tj ET
+0 g BT /F3 7.4 Tf 34.00 443.49 Td (    },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 433.79 Td (  };) Tj ET
+0 g BT /F3 7.4 Tf 34.00 424.09 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 414.39 Td (  handleLoad\(\): void {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 404.69 Td (    wfGridAddRow\(this.vm.gridItems, [1, "Corrugated Carton 12x12", 250, 45.0, true]\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 394.99 Td (    wfGridAddRow\(this.vm.gridItems, [2, "Printed Duplex Box", 500, 18.5, true]\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 385.29 Td (  }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 375.59 Td (  handleAddLine\(\): void {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 365.89 Td (    wfGridAddRow\(this.vm.gridItems, [this.vm.gridItems.rows.length + 1, "New Item", 10, 25.0, true]\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 356.19 Td (  }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 346.49 Td (  async handleDeleteLine\(\): Promise<void> {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 336.79 Td (    const picked = this.vm.gridItems.selected[0];) Tj ET
+0 g BT /F3 7.4 Tf 34.00 327.09 Td (    if \(!picked\) { await this.dialog.alert\("Select a row first.", "Warning", "warning"\); return; }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 317.39 Td (    if \(await this.dialog.confirm\("Delete selected line?", "Confirm", "question"\)\) {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 307.69 Td (      wfGridRemoveRow\(this.vm.gridItems, picked\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 297.99 Td (    }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 288.29 Td (  }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 278.59 Td (  onCellEdit\(e: WfGridCellEdit\): void { e.row[e.field] = e.value; }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 268.89 Td (  async handleNewOrder\(\): Promise<void> {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 259.19 Td (    if \(await this.dialog.confirm\("Clear form?", "New Order", "question"\)\) wfGridClearRows\(this.vm.gridItems\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 249.49 Td (  }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 239.79 Td (  async handleSave\(\): Promise<void> {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 230.09 Td (    await this.dialog.alert\(`Order saved for ${this.vm.txtName.value}`, "Saved", "info"\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 220.39 Td (  }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 210.69 Td (}) Tj ET
+0 g BT /F1 10.5 Tf 28.00 190.49 Td (8.3 Complete Plain JavaScript & HTML5 Sample \(index.html\)) Tj ET
+0 G 0.7 w
+28.00 187.49 m 567.28 187.49 l S
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 559.78 13.00 Td (21) Tj ET
+endstream
+endobj
+48 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 47 0 R >>
+endobj
+49 0 obj
+<< /Length 7430 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 8: 8. Complete Sample Code: React, Angular & JavaScript/HTML) Tj ET
+0 g BT /F3 7.5 Tf 541.03 823.89 Td (Page 22) Tj ET
+0.96 g 0 G 0.8 w 28.00 55.99 539.28 755.90 re B 0 g
+0 g BT /F3 7.4 Tf 34.00 802.39 Td (<!DOCTYPE html>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 792.69 Td (<html lang="en">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 782.99 Td (<head>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 773.29 Td (  <meta charset="UTF-8" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 763.59 Td (  <title>Customer & Order Management - Vanilla JS + @wfm/ui-core</title>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 753.89 Td (  <link rel="stylesheet" href="./ui-library/ui-core/dist/wf.css" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 744.19 Td (  <style>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 734.49 Td (    .wfm-body { display: flex; flex-direction: column; gap: 8px; padding: 8px; }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 724.79 Td (    .wfm-row  { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 715.09 Td (  </style>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 705.39 Td (</head>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 695.69 Td (<body>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 685.99 Td (  <section class="wf-form" aria-label="Customer & Order Management">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 676.29 Td (    <h1 class="wf-form-title">Customer &amp; Order Management \(Vanilla JS + HTML5\)</h1>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 666.59 Td (    <div role="toolbar" class="wf-toolbar">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 656.89 Td (      <button type="button" id="btnAdd" class="wf-toolbar-button"><u>A</u>dd Line</button>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 647.19 Td (      <button type="button" id="btnSave" class="wf-toolbar-button"><u>S</u>ave &amp; Preview Report</button>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 637.49 Td (    </div>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 627.79 Td (    <div class="wfm-body">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 618.09 Td (      <fieldset class="wf-groupbox">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 608.39 Td (        <legend>Customer Details</legend>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 598.69 Td (        <div class="wfm-row">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 588.99 Td (          <label class="wf-label" for="txtName">Customer <u>N</u>ame:</label>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 579.29 Td (          <input id="txtName" class="wf-textbox" value="Danial Packages Pvt Ltd" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 569.59 Td (          <label class="wf-label" for="mskPhone"><u>P</u>hone:</label>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 559.89 Td (          <input id="mskPhone" class="wf-textbox" placeholder="\(000\) 000-0000" value="\(042\) 357-8900" />) Tj ET
+0 g BT /F3 7.4 Tf 34.00 550.19 Td (        </div>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 540.49 Td (      </fieldset>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 530.79 Td (      <div class="wf-datagrid"><table role="grid" id="tblGrid"><thead></thead><tbody></tbody></table></div>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 521.09 Td (      <div id="reportPreview"></div>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 511.39 Td (    </div>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 501.69 Td (    <footer role="status" class="wf-statusbar" id="statusBar">Ready</footer>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 491.99 Td (  </section>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 482.29 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 472.59 Td (  <script type="module">) Tj ET
+0 g BT /F3 7.4 Tf 34.00 462.89 Td (    import { wfGridAddRow, applyMask, wfFilterInput, wfCreateBlankReport, wfRenderReportHtml } from "./ui-library/ui-core/dist/index.js";) Tj ET
+0 g BT /F3 7.4 Tf 34.00 453.19 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 443.49 Td (    const grid = {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 433.79 Td (      columns: [) Tj ET
+0 g BT /F3 7.4 Tf 34.00 424.09 Td (        { field: "ID", header: "Line #", width: 70 },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 414.39 Td (        { field: "Name", header: "Item Description", width: 220 },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 404.69 Td (        { field: "Category", header: "Category", width: 140 },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 394.99 Td (        { field: "Amount", header: "Amount \($\)", width: 120 },) Tj ET
+0 g BT /F3 7.4 Tf 34.00 385.29 Td (      ],) Tj ET
+0 g BT /F3 7.4 Tf 34.00 375.59 Td (      rows: [], selected: [],) Tj ET
+0 g BT /F3 7.4 Tf 34.00 365.89 Td (    };) Tj ET
+0 g BT /F3 7.4 Tf 34.00 356.19 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 346.49 Td (    wfGridAddRow\(grid, [1, "Corrugated Carton 12x12", "Cartons", 11250]\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 336.79 Td (    wfGridAddRow\(grid, [2, "Printed Duplex Box", "Boxes", 9250]\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 327.09 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 317.39 Td (    const thead = document.querySelector\("#tblGrid thead"\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 307.69 Td (    const tbody = document.querySelector\("#tblGrid tbody"\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 297.99 Td (    function renderGrid\(\) {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 288.29 Td (      thead.innerHTML = `<tr>${grid.columns.map\(c => `<th>${c.header}</th>`\).join\(""\)}</tr>`;) Tj ET
+0 g BT /F3 7.4 Tf 34.00 278.59 Td (      tbody.innerHTML = grid.rows.map\(r => `<tr>${grid.columns.map\(c => `<td>${r[c.field] ?? ""}</td>`\).join\(""\)}</tr>`\).join\(""\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 268.89 Td (    }) Tj ET
+0 g BT /F3 7.4 Tf 34.00 259.19 Td (    renderGrid\(\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 249.49 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 239.79 Td (    // Wire inputRule \("letters"\) and MaskedTextBox \("\(000\) 000-0000"\)) Tj ET
+0 g BT /F3 7.4 Tf 34.00 230.09 Td (    document.getElementById\("txtName"\).addEventListener\("input", e => {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 220.39 Td (      e.target.value = wfFilterInput\("letters", e.target.value\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 210.69 Td (    }\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 200.99 Td (    document.getElementById\("mskPhone"\).addEventListener\("input", e => {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 191.29 Td (      e.target.value = applyMask\("\(000\) 000-0000", e.target.value\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 181.59 Td (    }\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 171.89 Td () Tj ET
+0 g BT /F3 7.4 Tf 34.00 162.19 Td (    // Add Line & Render Embedded HTML5 Report) Tj ET
+0 g BT /F3 7.4 Tf 34.00 152.49 Td (    document.getElementById\("btnAdd"\).addEventListener\("click", \(\) => {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 142.79 Td (      wfGridAddRow\(grid, [grid.rows.length + 1, "Kraft Paper Roll", "Rolls", 4800]\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 133.09 Td (      renderGrid\(\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 123.39 Td (    }\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 113.69 Td (    document.getElementById\("btnSave"\).addEventListener\("click", \(\) => {) Tj ET
+0 g BT /F3 7.4 Tf 34.00 103.99 Td (      const report = wfCreateBlankReport\("OrderSummary", `Order Report - ${document.getElementById\("txtName"\).value}`\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 94.29 Td (      document.getElementById\("reportPreview"\).innerHTML = wfRenderReportHtml\(report, grid.rows\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 84.59 Td (      document.getElementById\("statusBar"\).textContent = `Rendered HTML report for ${grid.rows.length} rows.`;) Tj ET
+0 g BT /F3 7.4 Tf 34.00 74.89 Td (    }\);) Tj ET
+0 g BT /F3 7.4 Tf 34.00 65.19 Td (  </script>) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 559.78 13.00 Td (22) Tj ET
+endstream
+endobj
+50 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 49 0 R >>
+endobj
+51 0 obj
+<< /Length 597 >>
+stream
+0 G 0.5 w
+28.00 819.89 m 567.28 819.89 l S
+0 g BT /F2 7.5 Tf 28.00 823.89 Td (Chapter 8: 8. Complete Sample Code: React, Angular & JavaScript/HTML) Tj ET
+0 g BT /F3 7.5 Tf 541.03 823.89 Td (Page 23) Tj ET
+0.96 g 0 G 0.8 w 28.00 783.49 539.28 28.40 re B 0 g
+0 g BT /F3 7.4 Tf 34.00 802.39 Td (</body>) Tj ET
+0 g BT /F3 7.4 Tf 34.00 792.69 Td (</html>) Tj ET
+0 G 0.5 w
+28.00 22.00 m 567.28 22.00 l S
+0 g BT /F3 7 Tf 28.00 13.00 Td (@wfm/ui-spec v0.4.0 | @wfm/ui-react | @wfm/ui-angular | @wfm/ui-core | @wf-controls/data | Black & White Print Book) Tj ET
+0 g BT /F1 7.5 Tf 559.78 13.00 Td (23) Tj ET
+endstream
+endobj
+52 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 51 0 R >>
+endobj
+xref
+0 53
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000270 00000 n 
+0000000368 00000 n 
+0000000467 00000 n 
+0000000562 00000 n 
+0000000662 00000 n 
+0000007434 00000 n 
+0000007596 00000 n 
+0000018329 00000 n 
+0000018492 00000 n 
+0000031814 00000 n 
+0000031978 00000 n 
+0000045927 00000 n 
+0000046091 00000 n 
+0000051496 00000 n 
+0000051660 00000 n 
+0000066597 00000 n 
+0000066761 00000 n 
+0000077044 00000 n 
+0000077208 00000 n 
+0000090242 00000 n 
+0000090406 00000 n 
+0000096972 00000 n 
+0000097136 00000 n 
+0000112887 00000 n 
+0000113051 00000 n 
+0000115793 00000 n 
+0000115957 00000 n 
+0000122058 00000 n 
+0000122222 00000 n 
+0000125420 00000 n 
+0000125584 00000 n 
+0000132552 00000 n 
+0000132716 00000 n 
+0000138520 00000 n 
+0000138684 00000 n 
+0000140038 00000 n 
+0000140202 00000 n 
+0000147144 00000 n 
+0000147308 00000 n 
+0000155179 00000 n 
+0000155343 00000 n 
+0000156570 00000 n 
+0000156734 00000 n 
+0000164921 00000 n 
+0000165085 00000 n 
+0000171105 00000 n 
+0000171269 00000 n 
+0000178752 00000 n 
+0000178916 00000 n 
+0000179565 00000 n 
+trailer
+<< /Size 53 /Root 1 0 R >>
+startxref
+179729
+%%EOF

@@ -17,4 +17,6 @@
     <ProjectReference Include="..\Migrator.Target.Api\Migrator.Target.Api.csproj" />
   </ItemGroup>
 
+  <Import Project="$(MSBuildThisFileDirectory)..\..\build\IrReference.props" />
+
 </Project>

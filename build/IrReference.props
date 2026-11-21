@@ -17,9 +17,24 @@
     <WebFormsMigratorRoot Condition="'$(WebFormsMigratorRoot)' == ''">$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', 'MIgration Engine 2'))</WebFormsMigratorRoot>
   </PropertyGroup>
 
-  <ItemGroup Condition="'$(UseSharedIrPackages)' != 'true'">
+  <ItemGroup Condition="'$(UseSharedIrPackages)' != 'true' and '$(SharedIrBinDir)' == ''">
     <ProjectReference Include="$(WebFormsMigratorRoot)WebFormsMigrator.IR\WebFormsMigrator.IR.csproj" />
     <ProjectReference Include="$(WebFormsMigratorRoot)WebFormsMigrator.IR.Contracts\WebFormsMigrator.IR.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(SharedIrBinDir)' != ''">
+    <Reference Include="WebFormsMigrator.IR">
+      <HintPath>$(SharedIrBinDir)\WebFormsMigrator.IR.dll</HintPath>
+    </Reference>
+    <Reference Include="WebFormsMigrator.IR.Contracts">
+      <HintPath>$(SharedIrBinDir)\WebFormsMigrator.IR.Contracts.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeAnalysis" Condition="Exists('$(SharedIrBinDir)\Microsoft.CodeAnalysis.dll')">
+      <HintPath>$(SharedIrBinDir)\Microsoft.CodeAnalysis.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" Condition="Exists('$(SharedIrBinDir)\Microsoft.CodeAnalysis.CSharp.dll')">
+      <HintPath>$(SharedIrBinDir)\Microsoft.CodeAnalysis.CSharp.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
   <ItemGroup Condition="'$(UseSharedIrPackages)' == 'true'">
