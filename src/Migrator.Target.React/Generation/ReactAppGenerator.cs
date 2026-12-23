@@ -17,6 +17,7 @@ public sealed class ReactBackend : ITargetBackend
     public string Key => "react-app";
     public string UiSpecPath => _options.UiSpecPath;
     public string UiLibraryPath => _options.UiLibraryPath;
+    public bool BundleUiLibrary => _options.BundleUiLibrary;
     public string UiLibraryPackage => "@wfm/ui-react";
     public string BypassRulesPath => _options.BypassRulesPath;
     public string ServerBoundRulesPath => _options.ServerBoundRulesPath;
@@ -103,7 +104,7 @@ public sealed class ReactAppGenerator
 
         var projectName = Path.GetFileName((ir.Project.Source.RootPath ?? "").TrimEnd('/', '\\'));
         ViewerShell.Write(outputDirectory, (appShell ? "winform-appshell" : "viewer-" + Naming.Camel(Naming.StripPrefix(ir.Project.Source.Technology)).ToLowerInvariant()),
-            Path.GetFullPath(_options.UiLibraryPath), viewerUnits, projectName.Length > 0 ? projectName : "Application", appShell, result.Files);
+            _options.BundleUiLibrary ? UiLibraryBundle.Deploy(_options.UiLibraryPath, outputDirectory) : Path.GetFullPath(_options.UiLibraryPath), viewerUnits, projectName.Length > 0 ? projectName : "Application", appShell, result.Files);
         AppWriter.Put(outputDirectory, "VIEWER_REPORT.md", ViewerReport(viewerUnits, result), result.Files);
         result.Stats["viewer.units"] = viewerUnits.Count;
         return result;

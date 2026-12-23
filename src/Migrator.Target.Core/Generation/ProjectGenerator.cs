@@ -139,7 +139,7 @@ public sealed class ProjectGenerator
                 : new List<CatalogEntry>();
             if (apiClasses.Count > 0) OutputFiles.Put(outputDirectory, "src/lib/api.ts", ApiClientRuntime.Source, result.Files);
             _backend.WriteApp(outputDirectory, "migrated-" + Naming.Camel(Naming.StripPrefix(entry)).ToLowerInvariant(), entryComponent,
-                Path.GetFullPath(_backend.UiLibraryPath), result.Files, favicon, catalog, apiClasses.Count > 0);
+                _backend.BundleUiLibrary ? UiLibraryBundle.Deploy(_backend.UiLibraryPath, outputDirectory) : Path.GetFullPath(_backend.UiLibraryPath), result.Files, favicon, catalog, apiClasses.Count > 0);
         }
 
         var gate = translate ? RunCompileGate(outputDirectory, options, generator, ir, pages, result, support) : new GateSummary();

@@ -12,6 +12,9 @@ public sealed class AngularTargetOptions
     public string UiSpecPath { get; set; } = "ui-library/ui-spec/controls.json";
     public string UiLibraryPath { get; set; } = "ui-library/ui-angular";
 
+    /// <summary>Copy the ui-library packages into the generated output (`&lt;out&gt;/ui-library`) and link the app to that copy. false: link to <see cref="UiLibraryPath"/> in place.</summary>
+    public bool BundleUiLibrary { get; set; } = true;
+
     /// <summary>Windows-specific APIs to bypass during translation (data file; copy and extend it per project).</summary>
     public string BypassRulesPath { get; set; } = "rules/windows-bypass.json";
 
@@ -29,7 +32,7 @@ public sealed class AngularTargetModule : IEngineModule
     public AngularTargetModule(EngineOptions options)
     {
         var bound = options.Bind<AngularTargetOptions>();
-        _options = new AngularTargetOptions { UiSpecPath = options.ResolvePath(bound.UiSpecPath), UiLibraryPath = options.ResolvePath(bound.UiLibraryPath), BypassRulesPath = options.ResolvePath(bound.BypassRulesPath), ServerBoundRulesPath = options.ResolvePath(bound.ServerBoundRulesPath), ArchetypeRulesPath = options.ResolvePath(bound.ArchetypeRulesPath) };
+        _options = new AngularTargetOptions { UiSpecPath = options.ResolvePath(bound.UiSpecPath), UiLibraryPath = options.ResolvePath(bound.UiLibraryPath), BundleUiLibrary = bound.BundleUiLibrary, BypassRulesPath = options.ResolvePath(bound.BypassRulesPath), ServerBoundRulesPath = options.ResolvePath(bound.ServerBoundRulesPath), ArchetypeRulesPath = options.ResolvePath(bound.ArchetypeRulesPath) };
     }
 
     public void Register(IEngineRegistry registry) => registry.RegisterTarget(new AngularTargetEngine(_options));

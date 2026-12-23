@@ -15,6 +15,8 @@ public static class AppWriter
     {
         var modules = catalog is { Count: > 0 };
         var uiRelative = Path.GetRelativePath(appDir, uiLibraryDir).Replace('\\', '/');
+        // The library's own import of @wfm/ui-core must resolve to the same copy the app links (a bundled copy has no node_modules of its own).
+        var uiCoreRelative = Path.GetRelativePath(appDir, Path.Combine(uiLibraryDir, "..", "ui-core")).Replace('\\', '/');
         var package = new Dictionary<string, object>
         {
             ["name"] = appName,
@@ -33,7 +35,7 @@ public static class AppWriter
             },
             ["devDependencies"] = new Dictionary<string, string>
             {
-                ["@eslint/js"] = "^10.0.1", ["@types/react"] = "^18.3.31", ["@types/react-dom"] = "^18.3.7",
+                ["@eslint/js"] = "^10.0.1", ["@types/node"] = "^22.0.0", ["@types/react"] = "^18.3.31", ["@types/react-dom"] = "^18.3.7",
                 ["@vitejs/plugin-react"] = "^6.1.2", ["eslint"] = "^10.12.0", ["eslint-plugin-react-hooks"] = "^7.1.1",
                 ["globals"] = "^17.13.0", ["typescript"] = "^6.0.3", ["typescript-eslint"] = "^8.71.1", ["vite"] = "^8.3.4"
             }
@@ -70,25 +72,32 @@ public static class AppWriter
                 "isolatedModules": true,
                 "skipLibCheck": true,
                 "noEmit": true,
-                "types": ["vite/client"],
-                "paths": { "react": ["./node_modules/@types/react"], "react/*": ["./node_modules/@types/react/*"] }
+                "types": ["vite/client", "node"],
+                "paths": { "react": ["./node_modules/@types/react"], "react/*": ["./node_modules/@types/react/*"], "@wfm/ui-core": ["@UICORE@/dist/index.d.ts"] }
               },
               "include": ["src", "vite.config.ts"]
             }
-            """, files);
+            """.Replace("@UICORE@", uiCoreRelative), files);
 
         // The UI library is a linked local package with its own React copy: force a single React for the app.
         Put(appDir, "vite.config.ts", """
             import { defineConfig } from 'vite';
             import react from '@vitejs/plugin-react';
+            import { fileURLToPath } from 'node:url';
+
+            const uiCore = fileURLToPath(new URL('@UICORE@/dist/', import.meta.url));
 
             // A relative base: built assets and the <base href> in index.html work wherever the app is hosted (a host must serve index.html for unknown paths).
             export default defineConfig({
               base: './',
               plugins: [react()],
-              resolve: { dedupe: ['react', 'react-dom'] },
+              resolve: {
+                dedupe: ['react', 'react-dom'],
+                // One copy of @wfm/ui-core for the app and for the library that imports it.
+                alias: [{ find: /^@wfm\/ui-core$/, replacement: uiCore + 'index.js' }, { find: /^@wfm\/ui-core\/(.*)$/, replacement: uiCore + '$1' }],
+              },
             });
-            """, files);
+            """.Replace("@UICORE@", uiCoreRelative), files);
 
         Put(appDir, "eslint.config.js", """
             import js from '@eslint/js';

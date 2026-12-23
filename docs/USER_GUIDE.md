@@ -142,6 +142,13 @@ Never commit a DLL, a contract derived from a customer assembly, or any generate
 
 ## 8. Running and checking the generated app
 
+### UI library in the output
+
+The generated app does not link back into the engine's `ui-library/`. Each run copies the packages the app needs (`ui-react` or `ui-angular`, plus `ui-core`, `data` and `ui-spec`, never `node_modules`) to `<out>/ui-library/`, next to the app folder, and the app links to that copy (`file:../ui-library/...`, or tsconfig paths for Angular). The output folder can then be moved or zipped. Build the library packages once first (section 3); the copy includes their `dist/`.
+
+Config: `engines.json` > engine `options` > `bundleUiLibrary` (default `true`). `uiLibraryPath` is the source to copy. With `false` the app links to `uiLibraryPath` in place, as before.
+
+
 ```bash
 npm run dev       # development server
 npm run build     # production build (must pass)
