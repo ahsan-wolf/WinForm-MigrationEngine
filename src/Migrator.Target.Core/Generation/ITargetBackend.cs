@@ -23,6 +23,9 @@ public interface ITargetBackend
     string UiSpecPath { get; }
     string UiLibraryPath { get; }
 
+    /// <summary>Copy the ui-library packages into `&lt;out&gt;/ui-library` and link the app to that copy (default); false links to <see cref="UiLibraryPath"/> in place.</summary>
+    bool BundleUiLibrary { get; }
+
     /// <summary>The package generated code imports library types and helpers from (`@wfm/ui-react`, `@wfm/ui-angular`).</summary>
     string UiLibraryPackage { get; }
     string BypassRulesPath { get; }
