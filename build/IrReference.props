@@ -4,7 +4,7 @@
     Import from any project that needs them:
         <Import Project="$(MSBuildThisFileDirectory)..\..\build\IrReference.props" />
 
-    Default: ProjectReference to a sibling checkout of the real WebFormsMigrator repo (WebFormsMigrator.IR and
+    Default: ProjectReference to the copy vendored in src/Shared (copied from the WebFormsMigrator repo; re-sync by hand) (WebFormsMigrator.IR and
     WebFormsMigrator.IR.Contracts). Nothing is copied. Override the checkout location with:
         dotnet build -p:WebFormsMigratorRoot=<path to WebFormsMigrator checkout>
     Once the packages are published to a feed, switch with:
@@ -14,7 +14,7 @@
   <PropertyGroup>
     <UseSharedIrPackages Condition="'$(UseSharedIrPackages)' == ''">false</UseSharedIrPackages>
     <SharedIrVersion Condition="'$(SharedIrVersion)' == ''">0.1.0</SharedIrVersion>
-    <WebFormsMigratorRoot Condition="'$(WebFormsMigratorRoot)' == ''">$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', 'MIgration Engine 2'))</WebFormsMigratorRoot>
+    <WebFormsMigratorRoot Condition="'$(WebFormsMigratorRoot)' == ''">$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', 'src', 'Shared'))</WebFormsMigratorRoot>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(UseSharedIrPackages)' != 'true'">

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>WebFormsMigrator.IR.Contracts</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WebFormsMigrator.IR\WebFormsMigrator.IR.csproj" />
+    <ProjectReference Include="..\WebFormsMigrator.Translation\WebFormsMigrator.Translation.csproj" />
+  </ItemGroup>
+
+  <!-- statekit sources ship inside the engine so generated projects can vendor them without a network or registry. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\statekit\src\**\*.ts;..\statekit\src\**\*.tsx"
+                      LogicalName="statekit/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="WebFormsMigrator.IR.Contracts.Tests" />
+    <InternalsVisibleTo Include="WebFormsMigrator" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AngleSharp" Version="1.8.3" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.8.0" />
+  </ItemGroup>
+</Project>
