@@ -40,6 +40,9 @@ public sealed partial class PageGenerator : IPageGenerator
     private readonly IReadOnlyDictionary<string, string> _components;
     private readonly ISet<string> _generated;
     private readonly TranslationEnv? _translation;
+
+    /// <summary>Public property names of a project class (row type of a grid's data source); set by the project generator, independent of translation.</summary>
+    public Func<string, IReadOnlyList<string>?>? GridRowProperties { get; set; }
     private readonly bool _preview;
 
     /// <summary>How a page becomes files for a framework other than React; null writes the React pair (markup + code-behind hook).</summary>
@@ -156,6 +159,8 @@ public sealed partial class PageGenerator : IPageGenerator
         var component = _components[unit.Name];
         var c = new Ctx(unit, component);
         ApplyFallbacks(c, root);
+        // Grids (third-party ones included, now WfDataGrid) with no designer columns: columns from the DataTable they are bound to or the row type's properties.
+        GridInference.Apply(unit, root, GridRowProperties ?? _translation?.RowProperties, id => _translation?.Services?.InferGrid(unit, id) is not null);
         foreach (var n in Walk(root)) c.ById.TryAdd(n.Id, n);
         FillParents(c, root);
         Prescan(c, root);
@@ -505,7 +510,7 @@ public sealed partial class PageGenerator : IPageGenerator
             if (effective.EndsWith("UserControl", StringComparison.Ordinal) && node.Children.Count > 0) continue; // inlined user controls render as panels (RenderFallback)
             if (effective.StartsWith("System.", StringComparison.Ordinal) && !effective.StartsWith("System.Windows.Forms.", StringComparison.Ordinal)) continue; // non-visual component
 
-            var fallback = _spec.FindFallback(effective);
+            var fallback = _spec.FindFallback(effective, node.Id);
             var use = fallback?.Use ?? (node.Children.Count > 0 ? _spec.DefaultWithChildren : _spec.DefaultOther);
             if (_spec.ByName(use) is not { WinformsTypes.Length: > 0 } target) continue;
 
@@ -1061,6 +1066,7 @@ public sealed partial class PageGenerator : IPageGenerator
         {
             "invert" => raw == "false" ? "disabled" : null,
             "bool" => raw == "true" ? prop.Name : null,
+            "falseOnly" => raw == "false" ? $"{prop.Name}={{false}}" : null, // a flag that defaults to true: emitted only when the designer turns it off
             "int" => int.TryParse(raw, out var n) ? $"{prop.Name}={{{n}}}" : null,
             _ => Attr(prop.Name, raw)
         };
@@ -1082,6 +1088,9 @@ public sealed partial class PageGenerator : IPageGenerator
         return c.VisualLists[node.Id] = !wired && !used;
     }
 
+    private static string? FirstSet(ControlNodeIr node, params string[] keys) =>
+        keys.Select(k => node.Attributes.GetValueOrDefault(k)).FirstOrDefault(v => !string.IsNullOrEmpty(v));
+
     private static (List<string> Defs, List<GridField> Fields, int DesignerColumns) GridColumns(ControlNodeIr node, bool placeholders)
     {
         var cols = node.Children.Where(ch => ch.Attributes.GetValueOrDefault("ParentSlot") == "Columns").ToList();
@@ -1089,8 +1098,9 @@ public sealed partial class PageGenerator : IPageGenerator
         var fields = new List<GridField>();
         foreach (var col in cols)
         {
-            var field = col.Attributes.GetValueOrDefault("DataPropertyName") is { Length: > 0 } dp ? dp : col.Attributes.GetValueOrDefault("Name") ?? col.Id;
-            var header = col.Attributes.GetValueOrDefault("HeaderText") ?? col.Attributes.GetValueOrDefault("Text") ?? col.Id;
+            // Third-party column types name the same facts differently (FieldName / Caption, DataField / Header).
+            var field = FirstSet(col, "DataPropertyName", "FieldName", "DataField", "DataMember") ?? col.Attributes.GetValueOrDefault("Name") ?? col.Id;
+            var header = FirstSet(col, "HeaderText", "Caption", "Header", "Text", "HeaderCaption") ?? col.Id;
             var format = col.Attributes.GetValueOrDefault("DefaultCellStyle.Format");
             var width = int.TryParse(col.Attributes.GetValueOrDefault("Width"), out var w) ? $", width: {w}" : "";
             // Cells are editable in place only when the designer says so explicitly (ReadOnly = false on the grid or the column, not true on the column);
@@ -1123,6 +1133,9 @@ public sealed partial class PageGenerator : IPageGenerator
         var colsName = c.Names.Unique(baseName + "Columns");
         var (defs, fields, designerColumns) = GridColumns(node, placeholders: _preview || c.ListGrids.Contains(node.Id));
         if (designerColumns == 0 && !_preview && InferGridColumns(node, c, colsName) is { } inferredColumns) (defs, fields) = inferredColumns;
+        else if (!_preview && node.Children.FirstOrDefault(ch => ch.Attributes.ContainsKey("Archetype.Inferred") && ch.Attributes.GetValueOrDefault("ParentSlot") == "Columns") is { } inferredFirst
+            && inferredFirst.Attributes["Archetype.Inferred"] is "datatable" or "type")
+            c.Issue("grid-inferred", $"{node.Id}: {fields.Count} column(s) {(inferredFirst.Attributes["Archetype.Inferred"] == "datatable" ? "taken from the DataTable columns the code defines" : "taken from the properties of the bound row type")} (inferred — check against backend contract)");
 
         if (designerColumns == 0 && !_preview && !c.ListGrids.Contains(node.Id) && !IsGridUsedInCode(node, c) && !c.InferredGrids.ContainsKey(node.Id))
         {
@@ -1192,6 +1205,14 @@ public sealed partial class PageGenerator : IPageGenerator
 
             var model = c.Model[id];
             var fields = Regex.Matches(model["columns"], @"field: ""([^""]+)""").Select(m => m.Groups[1].Value).ToList();
+            // Columns kept in a module constant (`xColumns.map(...)`): their fields are in that constant's lines.
+            if (fields.Count == 0 && Regex.Match(model["columns"], @"^(\w+)\.map\(") is { Success: true } constant)
+            {
+                var start = c.TopLevel.FindIndex(l => l.StartsWith($"const {constant.Groups[1].Value}:", StringComparison.Ordinal));
+                if (start >= 0)
+                    for (var i = start + 1; i < c.TopLevel.Count && c.TopLevel[i] != "];"; i++)
+                        if (Regex.Match(c.TopLevel[i], @"field: ""([^""]+)""") is { Success: true } fm) fields.Add(fm.Groups[1].Value);
+            }
             if (fields.Count == 0 && !writesColumns)
             {
                 model["columns"] = "[" + string.Join(", ", Enumerable.Range(1, 3).Select(i => $"{{ field: 'column{i}', header: 'Column {i}' }}")) + "] as WfGridColumn[]";

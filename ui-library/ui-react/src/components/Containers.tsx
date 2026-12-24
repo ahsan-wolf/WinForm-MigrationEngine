@@ -1,25 +1,44 @@
-import { Children, useEffect, type ReactNode } from 'react';
+import { Children, useContext, useEffect, useState, type ReactNode } from 'react';
+import { WfCaptionBar, WfFrameContext, type WfCaptionFlags } from './Caption';
+import { useWfDialogOptional } from './Dialog';
 
 const cls = (base: string, extra?: string): string => (extra ? `${base} ${extra}` : base);
 
-export interface WfFormProps {
+export interface WfFormProps extends WfCaptionFlags {
   title?: string; acceptButtonId?: string; cancelButtonId?: string; onLoad?: () => void;
+  /** The caption's close button. Default: `dialog.close()` (closes the dialog this form is shown in, or leaves the page). */
+  onClose?: () => void;
   id?: string; className?: string; children?: ReactNode;
 }
-/** Screen root. Enter / Escape click the accept / cancel button by id (WinForms AcceptButton / CancelButton). */
-export function WfForm({ title, acceptButtonId, cancelButtonId, onLoad, id, className, children }: WfFormProps) {
+/**
+ * Screen root with a window caption (title + minimize / maximize / close, sticky at the top). Minimize collapses the form to its caption, maximize fills the
+ * viewport (both toggle back). Inside a dialog the dialog's own caption is used and this form only reports its ControlBox / MinimizeBox / MaximizeBox flags.
+ * Enter / Escape click the accept / cancel button by id (WinForms AcceptButton / CancelButton).
+ */
+export function WfForm({ title, acceptButtonId, cancelButtonId, onLoad, onClose, controlBox = true, minimizeBox = true, maximizeBox = true, id, className, children }: WfFormProps) {
+  const frame = useContext(WfFrameContext);
+  const dialog = useWfDialogOptional();
+  const [minimized, setMinimized] = useState(false);
+  const [maximized, setMaximized] = useState(false);
+
   useEffect(() => { onLoad?.(); // eslint-disable-next-line react-hooks/exhaustive-deps -- Form.Load runs once on mount
   }, []);
+  useEffect(() => { frame?.setFlags({ controlBox, minimizeBox, maximizeBox }); }, [frame, controlBox, minimizeBox, maximizeBox]);
 
+  const close = () => (onClose ? onClose() : dialog?.close());
   return (
-    <section id={id} aria-label={title} className={cls('wf-form', className)}
+    <section id={id} aria-label={title} className={cls(`wf-form${minimized ? ' wf-form-min' : ''}${maximized ? ' wf-form-max' : ''}`, className)}
              onKeyDown={e => {
                const target = e.key === 'Enter' ? acceptButtonId : e.key === 'Escape' ? cancelButtonId : undefined;
                const tag = (e.target as HTMLElement).tagName;
                if (target && tag !== 'TEXTAREA' && tag !== 'BUTTON') document.getElementById(target)?.click();
              }}>
-      {title && <h1 className="wf-form-title">{title}</h1>}
-      {children}
+      {!frame && (title || controlBox) && (
+        <WfCaptionBar className="wf-form-title" title={title} controlBox={controlBox} minimizeBox={minimizeBox} maximizeBox={maximizeBox}
+                      minimized={minimized} maximized={maximized}
+                      onMinimize={() => { setMinimized(m => !m); setMaximized(false); }} onMaximize={() => { setMaximized(m => !m); setMinimized(false); }} onClose={close} />
+      )}
+      <div className="wf-form-content">{children}</div>
     </section>
   );
 }

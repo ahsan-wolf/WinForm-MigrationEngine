@@ -33,16 +33,27 @@ public sealed class SpecCatalog
     public SpecControl? ByName(string componentName) => _byName.GetValueOrDefault(componentName);
 
     private readonly List<(Regex Pattern, SpecFallback Fallback)> _patternFallbacks = new();
+    private readonly List<(Regex Pattern, SpecFallback Fallback)> _typePatterns = new();
+    private readonly List<(Regex Pattern, SpecFallback Fallback)> _idPatterns = new();
     private readonly List<Regex> _nonVisualPatterns = new();
 
     /// <summary>The fallback for a type: an exact entry, else (third-party and custom types only, never `System.*`) the first name pattern that matches its simple name.</summary>
-    public SpecFallback? FindFallback(string winformsType)
+    /// <remarks>
+    /// Order: exact entry, vendor patterns on the full type name (`typePatterns`: namespace families such as ComponentOne / Telerik / DevExpress), patterns on the simple type name
+    /// (`namePatterns`), then, when the control's Id is given, its name prefix (`idPatterns`: `dgvOrders`, `tvwMenu`, `grpFilter`, ...). All data in fallbacks.json.
+    /// </remarks>
+    public SpecFallback? FindFallback(string winformsType, string? controlId = null)
     {
         if (_fallbacks.TryGetValue(winformsType, out var exact)) return exact;
         if (winformsType.StartsWith("System.", StringComparison.Ordinal)) return null;
+        foreach (var (pattern, fallback) in _typePatterns)
+            if (pattern.IsMatch(winformsType)) return fallback;
         var simple = SimpleName(winformsType);
         foreach (var (pattern, fallback) in _patternFallbacks)
             if (pattern.IsMatch(simple)) return fallback;
+        if (!string.IsNullOrEmpty(controlId))
+            foreach (var (pattern, fallback) in _idPatterns)
+                if (pattern.IsMatch(controlId)) return fallback;
         return null;
     }
 
@@ -87,10 +98,16 @@ public sealed class SpecCatalog
                     f.TryGetProperty("note", out var n) ? n.GetString() : null, Map(f, "attributes"));
                 foreach (var type in Strings(f, "winformsTypes")) _fallbacks[type] = fallback;
             }
-        if (doc.RootElement.TryGetProperty("namePatterns", out var patterns))
-            foreach (var p in patterns.EnumerateArray())
-                _patternFallbacks.Add((new Regex(p.GetProperty("pattern").GetString()!, RegexOptions.Compiled), new SpecFallback(p.GetProperty("use").GetString()!,
+        void Patterns(string key, List<(Regex, SpecFallback)> into)
+        {
+            if (!doc.RootElement.TryGetProperty(key, out var list2)) return;
+            foreach (var p in list2.EnumerateArray())
+                into.Add((new Regex(p.GetProperty("pattern").GetString()!, RegexOptions.Compiled), new SpecFallback(p.GetProperty("use").GetString()!,
                     Map(p, "propertyAliases"), Map(p, "eventAliases"), p.TryGetProperty("note", out var pn) ? pn.GetString() : null, Map(p, "attributes"))));
+        }
+        Patterns("namePatterns", _patternFallbacks);
+        Patterns("typePatterns", _typePatterns);
+        Patterns("idPatterns", _idPatterns);
         if (doc.RootElement.TryGetProperty("nonVisualPatterns", out var nonVisual))
             foreach (var p in nonVisual.EnumerateArray()) _nonVisualPatterns.Add(new Regex(p.GetString()!, RegexOptions.Compiled));
         if (doc.RootElement.TryGetProperty("default", out var def))
