@@ -531,7 +531,7 @@ export class CsOrdered<T> extends CsList<T> {
   ThenByDescending<K>(k: (x: T) => K): CsOrdered<T> { return new CsOrdered<T>(this.source, [...this.cmps, (a, b) => csCompare(k(b), k(a))]); }
 }
 /** Any iterable (array, list, set, string, generator) as a CsList, so LINQ members can be called on it. */
-export function csAsList<T, L extends CsList<T>>(x: L): L;
+export function csAsList<L extends CsList<any>>(x: L): L;
 export function csAsList<T>(x: Iterable<T> | null | undefined): CsList<T>;
 export function csAsList<T>(x: Iterable<T> | null | undefined): CsList<T> {
   if (x === null || x === undefined) throw new ArgumentNullException("source");

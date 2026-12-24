@@ -322,7 +322,7 @@ internal sealed class RuntimeInfo
     private RuntimeInfo(string source)
     {
         Source = source;
-        foreach (Match m in Regex.Matches(source, @"^export\s+(?<kind>class|function|enum|const|interface|type)\s+(?<name>\w+)", RegexOptions.Multiline))
+        foreach (Match m in Regex.Matches(source, @"^export\s+(?:async\s+)?(?<kind>class|function|enum|const|interface|type)\s+(?<name>\w+)", RegexOptions.Multiline))
             (m.Groups["kind"].Value is "interface" or "type" ? Types : Values).Add(m.Groups["name"].Value);
     }
 

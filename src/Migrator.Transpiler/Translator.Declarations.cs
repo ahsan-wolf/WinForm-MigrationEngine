@@ -83,11 +83,17 @@ internal sealed partial class Translator
         }
         else
         {
-            if (sym.BaseType is { } b && b.SpecialType is not (SpecialType.System_Object or SpecialType.System_ValueType or SpecialType.System_Enum)) head.Append(" extends ").Append(Ts(b));
+            if (sym.BaseType is { } b && b.SpecialType is not (SpecialType.System_Object or SpecialType.System_ValueType or SpecialType.System_Enum)) head.Append(" extends ").Append(b is IErrorTypeSymbol { Name.Length: > 0 } ? b.Name : Ts(b));
             var impl = sym.Interfaces.Where(i => IsInSource(i) || _rules.Implementable.Contains(TypeKey(i))).Select(Ts).ToList();
             if (impl.Count > 0) head.Append(" implements ").Append(string.Join(", ", impl));
         }
         head.Append(" {");
+        if (!isInterface && sym.BaseType is IErrorTypeSymbol eb && eb.Name.Length > 0 && _placeholders.Add(eb.Name))
+        {
+            // a base class that is not part of the input (a framework or library type): an open placeholder keeps the rest compiling
+            _member.Issues.Add($"base class {eb.Name} is not part of the input: open placeholder, inherited members are untyped");
+            Chunks.Add(new Chunk { Lines = new List<string> { $"// TODO: wire to real API — base class {eb.Name} is not part of the input (open placeholder)", $"declare class {eb.Name} {{ [member: string]: any; }}", "" } });
+        }
         var headerLines = new List<string> { head.ToString() };
         if (!isInterface)
         {

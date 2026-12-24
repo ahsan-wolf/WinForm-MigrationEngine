@@ -42,6 +42,7 @@ internal sealed partial class Translator
     private readonly Stack<string> _catchVars = new();
     private readonly Stack<string> _nullTemps = new();
     private int _counter;
+    private readonly HashSet<string> _placeholders = new(StringComparer.Ordinal);
 
     public Translator(Compilation compilation, SyntaxTree tree, BclRules rules, ServerRules? server, Dictionary<SyntaxTree, string> treePaths)
     {
@@ -182,8 +183,8 @@ internal sealed partial class Translator
             case IDynamicTypeSymbol: return "unknown";
             case IPointerTypeSymbol: return "unknown";
             case IErrorTypeSymbol err:
-                Issue($"unresolved type {err.Name}");
-                return err.Name;
+                Issue($"unresolved type {(err.Name.Length == 0 ? "(inferred)" : err.Name)} (typed any, check against the real type)");
+                return "any";
             case INamedTypeSymbol n: return NamedTs(n);
             default: return "unknown";
         }

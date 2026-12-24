@@ -147,8 +147,7 @@ internal sealed partial class Translator
         {
             var args0 = Args(argSyntax, null);
             if (TypeOf(inv.Expression)?.TypeKind == TypeKind.Delegate) return $"{Wrap(inv.Expression, 20)}({string.Join(", ", args0)})";
-            Issue($"unresolved call {inv.Expression}");
-            Pending($"// TODO: wire to real API — call to {inv.Expression} not resolvable from IR");
+            Unresolved(inv);
             return $"{Wrap(inv.Expression, 20)}({string.Join(", ", args0)})";
         }
 

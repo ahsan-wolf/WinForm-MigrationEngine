@@ -212,9 +212,8 @@ internal sealed partial class Translator
             case ITypeParameterSymbol tp: return tp.Name;
             case null:
                 if (name == "_") return "_";
-                Issue($"unresolved name {name}");
-                Pending($"// TODO: wire to real API — {name} not resolvable");
-                return id.Parent is InvocationExpressionSyntax or MemberAccessExpressionSyntax { Name: not null } && _currentType is not null && !char.IsUpper(name[0]) ? $"{_this}.{name}" : $"{_this}.{name}";
+                Unresolved(id);
+                return $"{_this}.{name}";
             default: return name;
         }
     }
@@ -223,10 +222,28 @@ internal sealed partial class Translator
     private string MethodGroup(IMethodSymbol ms, string? recv, SyntaxNode at)
     {
         if (ms.MethodKind == MethodKind.LocalFunction) return Id(ms.Name);
-        if (!IsInSource(ms)) throw new Unsupported($"library method {ms.ContainingType?.Name}.{ms.Name} used as a delegate");
+        if (!IsInSource(ms))
+        {
+            // a method of a mapped runtime class (list.Add, sb.Append) keeps its name: bind it to the receiver
+            if (ms.ContainingType is { } ct && _rules.Types.TryGetValue(TypeKey(ct), out var runtimeType) && _rules.Member(TypeKey(ct), ms.Name, ms.Parameters.Length, false) is null)
+                return ms.IsStatic ? $"{runtimeType}.{ms.Name}" : $"csBind({recv ?? _this}, {Quote(ms.Name)})";
+            throw new Unsupported($"library method {ms.ContainingType?.Name}.{ms.Name} used as a delegate");
+        }
         var name = MethodName(ms);
         if (ms.IsStatic) return $"{TypeName(ms.ContainingType)}.{name}";
         return $"csBind({recv ?? _this}, {Quote(name)})";
+    }
+
+    /// <summary>One TODO + report entry for the whole chain (`a.b.c(x)`) of which the unresolved name is the start.</summary>
+    private void Unresolved(SyntaxNode n)
+    {
+        var top = n;
+        while (top.Parent is MemberAccessExpressionSyntax ma && ma.Expression == top || top.Parent is InvocationExpressionSyntax inv && inv.Expression == top || top.Parent is ElementAccessExpressionSyntax ea && ea.Expression == top)
+            top = top.Parent!;
+        var text = Regex.Replace(top.ToString(), @"\s+", " ");
+        if (text.Length > 70) text = text[..70] + "…";
+        Issue($"unresolved: {text}");
+        Pending($"// TODO: wire to real API — {text} not resolvable from IR");
     }
 
     private string MemberAccess(MemberAccessExpressionSyntax m)
@@ -246,8 +263,7 @@ internal sealed partial class Translator
         switch (sym)
         {
             case null:
-                Issue($"unresolved member {text}");
-                Pending($"// TODO: wire to real API — {text} not resolvable");
+                Unresolved(at);
                 return $"{(recvIsType ? at.ToString() : recv)}.{text}".Replace("..", ".");
             case IFieldSymbol f when f.ContainingType.TypeKind == TypeKind.Enum: return $"{EnumRef(f.ContainingType)}.{f.Name}";
             case IFieldSymbol { ContainingType.IsTupleType: true } tf:
