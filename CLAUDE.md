@@ -92,6 +92,7 @@ WinFormsMigrator/                         # standalone repo + solution (NOT insi
 │  ├─ Migrator.Target.Api/                # TARGET ENGINE: IProjectTargetEngine -> dotnet-api (server-bound data classes -> .NET 10 minimal API; reads the IR folder only)
 │  ├─ Migrator.Target.Angular/            # TARGET ENGINE: IProjectTargetEngine -> angular-app (standalone components, ngc gate)
 │  ├─ Migrator.Target.Html/               # TARGET ENGINE: IIrGenerator -> html-jquery-app
+│  ├─ Migrator.Transpiler/                # STANDALONE C# -> TypeScript transpiler (Roslyn only; no IR, no WinForms, no engine reference); see docs/TRANSPILER.md
 │  └─ Migrator.Cli/                       # thin console entry point (args -> Engine)
 ├─ ui-library/                            # INDEPENDENT of engine + IR (own build, own versions)
 │  ├─ ui-spec/                            # framework-neutral control contract (JSON) + design tokens
@@ -310,6 +311,8 @@ Small local models (e.g. phi4-mini ≈ 3.8B) are good at mechanical translation,
 | Windows-specific API with no browser equivalent (registry, clipboard, directory services, `Process.Start`, ...) | `// BYPASSED — Windows-specific API ({api}) has no browser equivalent: {original}` (rules in `rules/windows-bypass.json`) + report section |
 | Type inferred from columns/format | `// inferred — check against backend contract` |
 | Mock auth / mock API / in-memory state | `// MOCK — replace with real implementation` |
+| Method that uses data access / file system / configuration (`transpile`, markers of `rules/server-bound.json`) | Original C# kept in `server/<Class>.Server.cs`, the TypeScript is an async call with `// SERVER-BOUND — runs in dotnet-api`; listed in `TRANSPILE_REPORT.md` |
+| `transpile`: C# construct or library member the rules do not translate | Commented original + `// TODO: not translated — {reason}` (member) or `// TODO: wire to real API — call to {Type}.{Method} not resolvable from IR` (call); report entry; unresolved base classes / unmapped types become marked placeholders |
 | Member/method of an external contract that looks like a secret (password, key, license, connection string, credentials) | Omitted from generated services, or a credentials-object parameter is stripped and the operation kept; listed in `MIGRATION_REPORT.md` (SERVER-ONLY). Never in browser code |
 
 Never silently drop code: untranslatable code stays as a commented original C# block + TODO + entry in `MIGRATION_REPORT.md`.
@@ -365,6 +368,7 @@ dotnet run --project src/Migrator.Cli -- migrate --source <path> --out <dir> --u
 dotnet run --project src/Migrator.Cli -- migrate --source <path> --out <dir> --preview   # EXISTS: component viewer -> <out>/react-viewer: a visual-only page per form and user control + a sidebar shell (no handlers, data or logic)
 dotnet run --project src/Migrator.Cli -- migrate --source <path> --out <dir> --appshell  # EXISTS: WinForms-style app shell -> <out>/react-appshell: bordered host window, hyperlink navigation on the left, the selected unit in a form-style frame on the right (visual-only pages, same as --preview)
 dotnet run --project src/Migrator.Cli -- migrate --source <path> --out <dir> --target dotnet-api [--db-provider sqlclient|oledb]   # EXISTS: the server side (data-access classes -> .NET 10 minimal API); add --api to the web target run so the app calls it
+dotnet run --project src/Migrator.Cli -- transpile --source <file|dir> | --code <csharp> --out <dir> [--compile-gate] [--rules <transpile-bcl.json>] [--server-rules <server-bound.json>] [--no-server-split] [--tsc <path>]   # EXISTS: standalone C# -> TypeScript (classes, methods, collections, events, string/Math) -> <out>/*.ts + lib/cs-runtime.ts + TRANSPILE_REPORT.md; data-access methods -> server/<Class>.Server.cs + async client call (docs/TRANSPILER.md)
 pwsh tools/migrator-ui/start.ps1                                              # EXISTS: the Migrator UI (http://127.0.0.1:5280): source/output pickers, mode (IR / app / app shell / viewer), options, run + log + report, install/start the generated app
 set WFM_LLM_TARGET=react-app                                                   # opt-in LLM translation
 cd ui-library/data && npm ci && npm run build && npm run lint      # first: generated apps link it (React: file: dependency, Angular: tsconfig path to its source)

@@ -59,6 +59,7 @@ Use an output folder **outside the repository**. Never commit generated output d
 | `ir --source <dir> --out <dir> [--engine <id>]` | Extract the IR only |
 | `migrate --source <dir> --out <dir> [options]` | IR step, then generate the app into `<out>/react-app` |
 | `contract --assembly <dll> --out <dir>` | Read a managed DLL's public API from metadata only (never loaded or run) |
+| `transpile --source <file\|dir> \| --code <csharp> --out <dir> [--compile-gate] [--rules <file>] [--server-rules <file>] [--no-server-split] [--tsc <path>]` | Standalone C# → TypeScript: classes, interfaces, collections, events, control flow, string / Math → `<out>/*.ts`, `lib/cs-runtime.ts`, `TRANSPILE_REPORT.md`; data-access methods are split into `server/<Class>.Server.cs` + an async client call. Reference: [TRANSPILER.md](TRANSPILER.md) |
 | `backend --source <dir>... [--wsdl <dir>...] --out <dir> [--rules <file>]` | Read-only survey of .NET Framework class libraries / ASMX services and WSDLs (services and operations, SOAP proxies, facade thickness, Windows-specific calls, static mutable state, config key names, data access). Writes `BACKEND_ANALYSIS.md` + `backend-analysis.json`; use a git-ignored `--out`. Rules: `rules/backend-patterns.json` |
 
 `migrate` options:
