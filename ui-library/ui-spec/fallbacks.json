@@ -10,23 +10,144 @@
     }
   ],
   "namePatterns": [
-    { "pattern": "DateTime(Edit|Picker|Box)$", "use": "WfDateTimePicker", "attributes": { "DateKind": "datetime" }, "note": "third-party or custom date-time control" },
-    { "pattern": "Time(Edit|Picker|Box)$", "use": "WfDateTimePicker", "attributes": { "DateKind": "time" }, "note": "third-party or custom time-only control" },
-    { "pattern": "Date(Edit|Picker|Box)$", "use": "WfDateTimePicker", "attributes": { "DateKind": "date" }, "note": "third-party or custom date-only control" },
-    { "pattern": "Colou?r(Edit|Picker|Box|Selector|Combo(Box)?)$", "use": "WfColorPicker", "note": "third-party or custom colour editor: the browser's colour input" },
-    { "pattern": "Font(Edit|Picker|Box|Selector|Combo(Box)?)$", "use": "WfFontPicker", "note": "third-party or custom font editor: a font family drop-down with a preview" },
-    { "pattern": "Calendar(Control|Box)?$", "use": "WfMonthCalendar", "note": "third-party or custom calendar" },
-    { "pattern": "(Spin|UpDown)(Box|Edit)?$", "use": "WfNumericUpDown", "note": "third-party or custom spin box" },
-    { "pattern": "(Numeric|Number|Currency|Decimal|Integer)(Box|Edit|Text)?$", "use": "WfTextBox", "attributes": { "InputRule": "number" }, "note": "numeric text box: digits only; decimals and negatives from AllowFloat / AllowNegative" },
-    { "pattern": "^(Txt|Alpha|Letters?)(Box|Edit|Text)?$|TextOnly$", "use": "WfTextBox", "attributes": { "InputRule": "letters" }, "note": "text-only box: letters and spaces only" },
-    { "pattern": "Check(Box|Edit)$", "use": "WfCheckBox", "note": "third-party or custom check box" },
-    { "pattern": "(Combo(Box)?|LookUp(Edit)?|DropDown(List|Edit)?)$", "use": "WfComboBox", "note": "third-party or custom drop-down" },
-    { "pattern": "(Data|Hierarchical|Banded|Advanced)?Grid(View|Control)?$|FlexGrid$|GridList$", "use": "WfDataGrid", "note": "third-party or custom grid" },
-    { "pattern": "Tree(View|List)?$", "use": "WfTreeView", "note": "third-party or custom tree" },
-    { "pattern": "Button$", "use": "WfButton", "note": "third-party or custom button" },
-    { "pattern": "Mask(ed)?(Text|Edit|Box)$", "use": "WfMaskedTextBox", "note": "third-party or custom masked editor" },
-    { "pattern": "(Memo|MultiLine|Multiline)(Text)?(Box|Edit)?$", "use": "WfTextBox", "attributes": { "Multiline": "true" }, "note": "multi-line text" },
-    { "pattern": "(Text|Txt|Memo|Mask)(Box|Edit)?$|Edit$", "use": "WfTextBox", "note": "third-party or custom text editor" }
+    {
+      "pattern": "DateTime(Edit|Picker|Box)$",
+      "use": "WfDateTimePicker",
+      "attributes": {
+        "DateKind": "datetime"
+      },
+      "note": "third-party or custom date-time control"
+    },
+    {
+      "pattern": "Time(Edit|Picker|Box)$",
+      "use": "WfDateTimePicker",
+      "attributes": {
+        "DateKind": "time"
+      },
+      "note": "third-party or custom time-only control"
+    },
+    {
+      "pattern": "Date(Edit|Picker|Box)$",
+      "use": "WfDateTimePicker",
+      "attributes": {
+        "DateKind": "date"
+      },
+      "note": "third-party or custom date-only control"
+    },
+    {
+      "pattern": "Colou?r(Edit|Picker|Box|Selector|Combo(Box)?)$",
+      "use": "WfColorPicker",
+      "note": "third-party or custom colour editor: the browser's colour input"
+    },
+    {
+      "pattern": "Font(Edit|Picker|Box|Selector|Combo(Box)?)$",
+      "use": "WfFontPicker",
+      "note": "third-party or custom font editor: a font family drop-down with a preview"
+    },
+    {
+      "pattern": "Calendar(Control|Box)?$",
+      "use": "WfMonthCalendar",
+      "note": "third-party or custom calendar"
+    },
+    {
+      "pattern": "(Spin|UpDown)(Box|Edit)?$",
+      "use": "WfNumericUpDown",
+      "note": "third-party or custom spin box"
+    },
+    {
+      "pattern": "(Numeric|Number|Currency|Decimal|Integer)(Box|Edit|Text)?$",
+      "use": "WfTextBox",
+      "attributes": {
+        "InputRule": "number"
+      },
+      "note": "numeric text box: digits only; decimals and negatives from AllowFloat / AllowNegative"
+    },
+    {
+      "pattern": "^(Txt|Alpha|Letters?)(Box|Edit|Text)?$|TextOnly$",
+      "use": "WfTextBox",
+      "attributes": {
+        "InputRule": "letters"
+      },
+      "note": "text-only box: letters and spaces only"
+    },
+    {
+      "pattern": "Check(Box|Edit)$",
+      "use": "WfCheckBox",
+      "note": "third-party or custom check box"
+    },
+    {
+      "pattern": "(Combo(Box)?|LookUp(Edit)?|DropDown(List|Edit)?)$",
+      "use": "WfComboBox",
+      "note": "third-party or custom drop-down"
+    },
+    {
+      "pattern": "(Data|Hierarchical|Banded|Advanced|Bound|Pivot|Tree)?Grid(View|Control|Ex|Table)?s?$|FlexGrid$|GridList$|TrueDBGrid$|(Data|Ultra)Grid$|DBGrid$|TableView$|(Rad|Xtra)?Grid(View)?$",
+      "use": "WfDataGrid",
+      "note": "third-party or custom grid (columns from the designer, else inferred from the DataTable columns or the properties of the bound row type)"
+    },
+    {
+      "pattern": "(Tab|PageView|Wizard)Page$|PageViewPage$|TabSheet$",
+      "use": "WfTabPage",
+      "note": "third-party or custom tab page"
+    },
+    {
+      "pattern": "(Tab(bed)?(Control|Strip|Container|Pane)?|PageView|TabHost|Notebook)$",
+      "use": "WfTabs",
+      "note": "third-party or custom tab control"
+    },
+    {
+      "pattern": "Group(Box|Control|Panel|Bar)?$|Fieldset$",
+      "use": "WfGroupBox",
+      "note": "third-party or custom group box"
+    },
+    {
+      "pattern": "Checked(List)(Box|Control)$|CheckList(Box)?$",
+      "use": "WfCheckedListBox",
+      "note": "third-party or custom check list"
+    },
+    {
+      "pattern": "ListBox(Control|Ex)?$|^(Rad)?ListControl$|ListBoxEdit$",
+      "use": "WfListBox",
+      "note": "third-party or custom list box"
+    },
+    {
+      "pattern": "ListView(Control|Ex)?$|ListViewer$",
+      "use": "WfListView",
+      "note": "third-party or custom list view"
+    },
+    {
+      "pattern": "(Tree(View|List|Control|Ex)?|TreeViewer)$",
+      "use": "WfTreeView",
+      "note": "third-party or custom tree"
+    },
+    {
+      "pattern": "(Panel|Pane|Container|Canvas)(Control|Ex)?$",
+      "use": "WfPanel",
+      "note": "third-party or custom panel"
+    },
+    {
+      "pattern": "Button$",
+      "use": "WfButton",
+      "note": "third-party or custom button"
+    },
+    {
+      "pattern": "Mask(ed)?(Text|Edit|Box)$",
+      "use": "WfMaskedTextBox",
+      "note": "third-party or custom masked editor"
+    },
+    {
+      "pattern": "(Memo|MultiLine|Multiline)(Text)?(Box|Edit)?$",
+      "use": "WfTextBox",
+      "attributes": {
+        "Multiline": "true"
+      },
+      "note": "multi-line text"
+    },
+    {
+      "pattern": "(Text|Txt|Memo|Mask)(Box|Edit)?$|Edit$",
+      "use": "WfTextBox",
+      "note": "third-party or custom text editor"
+    }
   ],
   "nonVisualPatterns": [
     "(Provider|Controller|Manager)$",
@@ -37,5 +158,149 @@
     "note": "any other control (third-party, owner-drawn, a viewer): a panel when it has children, otherwise a label with its text (or its type name)",
     "withChildren": "WfPanel",
     "other": "WfLabel"
-  }
+  },
+  "typePatterns": [
+    {
+      "pattern": "^C1\\.Win\\.[^.]*(Grid|FlexGrid|TrueDBGrid)[^.]*\\.",
+      "use": "WfDataGrid",
+      "note": "ComponentOne grid"
+    },
+    {
+      "pattern": "^C1\\.Win\\.[^.]*(Tree)[^.]*\\.",
+      "use": "WfTreeView",
+      "note": "ComponentOne tree"
+    },
+    {
+      "pattern": "^C1\\.Win\\.[^.]*(Command|Input)[^.]*\\.C1(Button|Command)$",
+      "use": "WfButton",
+      "note": "ComponentOne button"
+    },
+    {
+      "pattern": "^Telerik\\.WinControls\\.UI\\.RadGridView$",
+      "use": "WfDataGrid",
+      "note": "Telerik grid"
+    },
+    {
+      "pattern": "^Telerik\\.WinControls\\.UI\\.RadTreeView$",
+      "use": "WfTreeView",
+      "note": "Telerik tree"
+    },
+    {
+      "pattern": "^Telerik\\.WinControls\\.UI\\.RadDropDown(List)?$",
+      "use": "WfComboBox",
+      "note": "Telerik drop-down"
+    },
+    {
+      "pattern": "^Telerik\\.WinControls\\.UI\\.RadListControl$",
+      "use": "WfListBox",
+      "note": "Telerik list"
+    },
+    {
+      "pattern": "^Telerik\\.WinControls\\.UI\\.RadPageView$",
+      "use": "WfTabs",
+      "note": "Telerik tab control"
+    },
+    {
+      "pattern": "^Telerik\\.WinControls\\.UI\\.RadPageViewPage$",
+      "use": "WfTabPage",
+      "note": "Telerik tab page"
+    },
+    {
+      "pattern": "^Telerik\\.WinControls\\.UI\\.RadGroupBox$",
+      "use": "WfGroupBox",
+      "note": "Telerik group box"
+    },
+    {
+      "pattern": "^DevExpress\\.XtraGrid\\.",
+      "use": "WfDataGrid",
+      "note": "DevExpress grid"
+    },
+    {
+      "pattern": "^DevExpress\\.XtraTreeList\\.",
+      "use": "WfTreeView",
+      "note": "DevExpress tree list"
+    },
+    {
+      "pattern": "^DevExpress\\.XtraTab\\.XtraTabPage$",
+      "use": "WfTabPage",
+      "note": "DevExpress tab page"
+    },
+    {
+      "pattern": "^DevExpress\\.XtraTab\\.",
+      "use": "WfTabs",
+      "note": "DevExpress tab control"
+    },
+    {
+      "pattern": "^DevExpress\\.XtraEditors\\.GroupControl$",
+      "use": "WfGroupBox",
+      "note": "DevExpress group"
+    },
+    {
+      "pattern": "^DevExpress\\.XtraEditors\\.(ListBoxControl)$",
+      "use": "WfListBox",
+      "note": "DevExpress list box"
+    },
+    {
+      "pattern": "^DevExpress\\.XtraEditors\\.CheckedListBoxControl$",
+      "use": "WfCheckedListBox",
+      "note": "DevExpress checked list"
+    },
+    {
+      "pattern": "^DevExpress\\.XtraEditors\\.(ComboBoxEdit|LookUpEdit|GridLookUpEdit|ImageComboBoxEdit)$",
+      "use": "WfComboBox",
+      "note": "DevExpress drop-down"
+    }
+  ],
+  "idPatterns": [
+    {
+      "pattern": "^(dgv|dg|grd|grid|flx|flex|fg|gv|gc|tdb|ug|dbg)[A-Z_0-9]",
+      "use": "WfDataGrid",
+      "note": "name prefix of a grid"
+    },
+    {
+      "pattern": "^(tvw|tv|tree|trv)[A-Z_0-9]",
+      "use": "WfTreeView",
+      "note": "name prefix of a tree"
+    },
+    {
+      "pattern": "^(grp|gb|gbx|grpbx|group)[A-Z_0-9]",
+      "use": "WfGroupBox",
+      "note": "name prefix of a group box"
+    },
+    {
+      "pattern": "^(tabpg|tpg|tp|page)[A-Z_0-9]",
+      "use": "WfTabPage",
+      "note": "name prefix of a tab page"
+    },
+    {
+      "pattern": "^(tab|tbc|tabctl|tabctrl)[A-Z_0-9]",
+      "use": "WfTabs",
+      "note": "name prefix of a tab control"
+    },
+    {
+      "pattern": "^(clb|chklst|chklb)[A-Z_0-9]",
+      "use": "WfCheckedListBox",
+      "note": "name prefix of a check list"
+    },
+    {
+      "pattern": "^(lst|lb|lbx|list)[A-Z_0-9]",
+      "use": "WfListBox",
+      "note": "name prefix of a list box"
+    },
+    {
+      "pattern": "^(lvw|lv)[A-Z_0-9]",
+      "use": "WfListView",
+      "note": "name prefix of a list view"
+    },
+    {
+      "pattern": "^(cbo|cmb|cb|combo|ddl|drp|dd|lkp|lookup)[A-Z_0-9]",
+      "use": "WfComboBox",
+      "note": "name prefix of a drop-down"
+    },
+    {
+      "pattern": "^(pnl|pan|panel)[A-Z_0-9]",
+      "use": "WfPanel",
+      "note": "name prefix of a panel"
+    }
+  ]
 }

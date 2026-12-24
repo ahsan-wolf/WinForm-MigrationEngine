@@ -44,8 +44,9 @@ public sealed class ProjectGenerator
         // under-specifies its archetype gets the missing control or its columns / nodes / items inferred from its code before any page is generated.
         var archetypeRules = ArchetypeRules.Load(options.ArchetypeRulesPath ?? _backend.ArchetypeRulesPath);
         var archetypes = ControlArchetypes.Classify(scope.Keys.ToDictionary(n => n, n => ir.Units[n], StringComparer.Ordinal), archetypeRules);
-        foreach (var (name, info) in archetypes) ControlArchetypes.Synthesize(ir.Units[name], info, type => ir.Support?.Classes
-            .FirstOrDefault(k => k.Name == type && k.Kind != "enum")?.Members.Where(m => m.Kind == MemberKind.Property && m.Visibility == Visibility.Public && !m.IsStatic).Select(m => m.Name).ToList());
+        IReadOnlyList<string>? RowProperties(string type) => ir.Support?.Classes
+            .FirstOrDefault(k => k.Name == type && k.Kind != "enum")?.Members.Where(m => m.Kind == MemberKind.Property && m.Visibility == Visibility.Public && !m.IsStatic).Select(m => m.Name).ToList();
+        foreach (var (name, info) in archetypes) ControlArchetypes.Synthesize(ir.Units[name], info, type => RowProperties(type));
 
         // Only the project classes the generated pages reach (directly or through each other) become part of the app.
         var serverRules = ServerBoundRules.Load(_backend.ServerBoundRulesPath);
@@ -96,7 +97,7 @@ public sealed class ProjectGenerator
             clientServices = new ClientServices(supportForSchema, apiClasses, SqlSchemaExtractor.Extract(supportForSchema.Classes.Where(k => !k.External), schemaRules));
         }
         var env = translate
-            ? new TranslationEnv { Vocabulary = vocabulary, Components = components, Units = ir.Units, Generated = generated, Support = supportRegistry, Resources = new ResourceImages(ir.Resources, options.ImagesFolder), UiLibraryPackage = _backend.UiLibraryPackage, Bypass = BypassRules.Load(_backend.BypassRulesPath), ServerBound = serverRules, ApiClasses = apiClasses, Services = clientServices, UseTranspiler = options.Translate.Equals("transpiler", StringComparison.OrdinalIgnoreCase) }
+            ? new TranslationEnv { Vocabulary = vocabulary, Components = components, Units = ir.Units, Generated = generated, Support = supportRegistry, Resources = new ResourceImages(ir.Resources, options.ImagesFolder), UiLibraryPackage = _backend.UiLibraryPackage, Bypass = BypassRules.Load(_backend.BypassRulesPath), ServerBound = serverRules, ApiClasses = apiClasses, Services = clientServices, RowProperties = RowProperties, UseTranspiler = options.Translate.Equals("transpiler", StringComparison.OrdinalIgnoreCase) }
             : null;
         SupportBuild? support = null;
         if (env is not null && supportRegistry is not null)

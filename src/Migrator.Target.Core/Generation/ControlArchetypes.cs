@@ -254,7 +254,7 @@ public static partial class ControlArchetypes
     }
 
     /// <summary>`CustomerName` / `customer_name` -> `Customer Name`.</summary>
-    private static string Humanize(string field) =>
+    internal static string Humanize(string field) =>
         string.Join(" ", Regex.Replace(field.Replace('_', ' '), "([a-z0-9])([A-Z])", "$1 $2").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(w => char.ToUpperInvariant(w[0]) + w[1..]));
 
     [GeneratedRegex(@"\bColumns\s*\.\s*Add\s*\(\s*""([^""]+)""(?:\s*,\s*""([^""]*)"")?")]

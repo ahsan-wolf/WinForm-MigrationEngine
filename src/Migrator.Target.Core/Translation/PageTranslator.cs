@@ -18,6 +18,9 @@ public sealed class TranslationEnv
     public BypassRules Bypass { get; init; } = BypassRules.Empty;
     public ServerBoundRules ServerBound { get; init; } = ServerBoundRules.Empty;
 
+    /// <summary>Public property names of a project class (the row type of a grid's data source); null when unknown.</summary>
+    public Func<string, IReadOnlyList<string>?>? RowProperties { get; init; }
+
     /// <summary>Translate bodies with Migrator.Transpiler (`--translate transpiler`).</summary>
     public bool UseTranspiler { get; init; }
 
