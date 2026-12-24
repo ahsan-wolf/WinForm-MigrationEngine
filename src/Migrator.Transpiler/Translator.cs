@@ -9,7 +9,16 @@ namespace Migrator.Transpiler;
 /// <summary>A construct the rules do not translate: caught per statement / member, the original stays as a comment + TODO.</summary>
 internal sealed class Unsupported : Exception
 {
-    public Unsupported(string reason) : base(reason) { }
+    public Unsupported(string reason, bool wireToRealApi = false) : base(reason) => WireToRealApi = wireToRealApi;
+
+    /// <summary>The TODO reads "wire to real API" (a call that needs a real implementation) instead of "not translated".</summary>
+    public bool WireToRealApi { get; }
+}
+
+/// <summary>A statement a host drops: no browser equivalent, nothing to keep.</summary>
+internal sealed class Dropped : Exception
+{
+    public Dropped(string reason) : base(reason) { }
 }
 
 /// <summary>
@@ -17,8 +26,11 @@ internal sealed class Unsupported : Exception
 /// string concatenation, overloads, events and library calls are resolved by what they are, not by how they look.
 /// Partial class: Translator.cs (naming, types, bookkeeping) · .Declarations · .Statements · .Expressions · .Calls · .Patterns.
 /// </summary>
-internal sealed partial class Translator
+internal sealed partial class Translator : IHostServices
 {
+    /// <summary>Optional host (see <see cref="ITranspileHost"/>); null for the standalone transpiler.</summary>
+    public ITranspileHost? Host { get; set; }
+
     private readonly Compilation _compilation;
     private readonly SyntaxTree _tree;
     private readonly SemanticModel _model;

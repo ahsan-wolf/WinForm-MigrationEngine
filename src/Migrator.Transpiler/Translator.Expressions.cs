@@ -98,6 +98,7 @@ internal sealed partial class Translator
     // ---------- the expression switch ----------
     internal string Ex(ExpressionSyntax e)
     {
+        if (Host is not null && HostExpression(e) is { } hosted) return hosted;
         switch (e)
         {
             case LiteralExpressionSyntax l: return Literal(l);

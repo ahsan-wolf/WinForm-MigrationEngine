@@ -123,6 +123,9 @@ public static class Transpiler
 
     internal static string OutPath(string sourcePath) => System.IO.Path.ChangeExtension(sourcePath.Replace('\\', '/'), ".ts");
 
+    private static readonly Lazy<List<MetadataReference>> CachedReferences = new(References);
+    internal static List<MetadataReference> SharedReferences => CachedReferences.Value;
+
     private static List<MetadataReference> References()
     {
         var tpa = (string?)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES") ?? "";

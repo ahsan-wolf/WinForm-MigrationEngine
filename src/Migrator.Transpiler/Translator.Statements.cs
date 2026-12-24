@@ -40,11 +40,13 @@ internal sealed partial class Translator
         return lines;
     }
 
-    private List<string> Fail(SyntaxNode s, string reason)
+    private List<string> Fail(SyntaxNode s, string reason, bool wireToRealApi = false)
     {
         var line = s.GetLocation().GetLineSpan().StartLinePosition.Line + 1;
         Issue($"line {line}: {reason}");
-        return CommentOut(s, reason);
+        var lines = CommentOut(s, reason);
+        if (wireToRealApi) lines[0] = $"// TODO: wire to real API — {reason}";
+        return lines;
     }
 
     /// <summary>One statement. Expression-level helpers (out variables, pattern variables, TODO notes) are collected while it is lowered and placed in front of it.</summary>
@@ -55,8 +57,14 @@ internal sealed partial class Translator
         _hoisted = new List<string>();
         _pending = new List<string>();
         List<string> lines;
-        try { lines = StmtCore(s); }
-        catch (Unsupported u) { lines = Fail(s, u.Message); _hoisted.Clear(); }
+        try { lines = (Host is not null ? HostStatement(s) : null) ?? StmtCore(s); }
+        catch (Unsupported u) { lines = Fail(s, u.Message, u.WireToRealApi); _hoisted.Clear(); }
+        catch (Dropped d) when (s is ExpressionStatementSyntax)
+        {
+            lines = new List<string> { $"// dropped (no browser equivalent: {d.Message}): {System.Text.RegularExpressions.Regex.Replace(s.ToString(), @"\s+", " ").Trim()}" };
+            _hoisted.Clear();
+        }
+        catch (Dropped d) { lines = Fail(s, d.Message); _hoisted.Clear(); }
         var result = new List<string>(_pending);
         if (_hoisted.Count > 0)
         {
