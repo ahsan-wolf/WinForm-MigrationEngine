@@ -7,6 +7,9 @@ namespace Migrator.Transpiler;
 // The optional host (ITranspileHost): asked first about statements and about names, member accesses, calls, assignments and creations.
 internal sealed partial class Translator
 {
+    /// <summary>Text input has no placeholder declarations: a name that does not resolve ends its statement as a commented original + TODO instead of emitting code that cannot compile.</summary>
+    public bool StrictUnresolved { get; set; }
+
     SemanticModel IHostServices.Model => _model;
 
     string IHostServices.Translate(ExpressionSyntax expression) => Ex(expression);

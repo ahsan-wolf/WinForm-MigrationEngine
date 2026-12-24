@@ -52,6 +52,9 @@ internal sealed partial class Translator : IHostServices
     private INamedTypeSymbol? _currentType;
     private readonly Dictionary<SyntaxNode, string> _switchLabels = new();
     private readonly Stack<string> _catchVars = new();
+
+    /// <summary>Locals whose declaration statement could not be translated: statements that use them fail too (no dangling references).</summary>
+    private readonly HashSet<string> _poisoned = new(StringComparer.Ordinal);
     private readonly Stack<string> _nullTemps = new();
     private int _counter;
     private readonly Dictionary<string, int> _typePlaceholders = new(StringComparer.Ordinal);   // unmapped library types used as types -> type arity

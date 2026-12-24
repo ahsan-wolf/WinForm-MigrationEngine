@@ -14,9 +14,12 @@ internal sealed partial class Translator
         return l;
     }
 
-    private List<string> BlockInner(BlockSyntax b) => StatementList(b.Statements, 0);
+    private List<string> BlockInner(BlockSyntax b) => NotEmpty(StatementList(b.Statements, 0));
 
-    private List<string> BodyLines(StatementSyntax s) => s is BlockSyntax b ? BlockInner(b) : Stmt(s);
+    private List<string> BodyLines(StatementSyntax s) => s is BlockSyntax b ? BlockInner(b) : NotEmpty(Stmt(s));
+
+    /// <summary>A block with no code keeps a comment (an empty `{ }` is rejected by common lint rules).</summary>
+    private static List<string> NotEmpty(List<string> lines) => lines.Count == 0 ? new List<string> { "// (empty in the original)" } : lines;
 
     /// <summary>A statement sequence; `using var x = …;` wraps the rest of the block in try/finally.</summary>
     private List<string> StatementList(SyntaxList<StatementSyntax> list, int from)
@@ -58,7 +61,7 @@ internal sealed partial class Translator
         _pending = new List<string>();
         List<string> lines;
         try { lines = (Host is not null ? HostStatement(s) : null) ?? StmtCore(s); }
-        catch (Unsupported u) { lines = Fail(s, u.Message, u.WireToRealApi); _hoisted.Clear(); }
+        catch (Unsupported u) { lines = Fail(s, u.Message, u.WireToRealApi); _hoisted.Clear(); Poison(s); }
         catch (Dropped d) when (s is ExpressionStatementSyntax)
         {
             lines = new List<string> { $"// dropped (no browser equivalent: {d.Message}): {System.Text.RegularExpressions.Regex.Replace(s.ToString(), @"\s+", " ").Trim()}" };
@@ -75,6 +78,13 @@ internal sealed partial class Translator
         _hoisted = savedHoist;
         _pending = savedPending;
         return result;
+    }
+
+    private void Poison(StatementSyntax s)
+    {
+        var declaration = s switch { LocalDeclarationStatementSyntax ld => ld.Declaration, UsingStatementSyntax { Declaration: { } d } => d, _ => null };
+        if (declaration is null) return;
+        foreach (var v in declaration.Variables) _poisoned.Add(v.Identifier.ValueText);
     }
 
     private List<string> StmtCore(StatementSyntax s)
@@ -233,9 +243,9 @@ internal sealed partial class Translator
         lines.AddRange(Indent(BlockInner(t.Block)));
         if (t.Catches.Count > 0)
         {
-            lines.Add("} catch ($e) {");
-            lines.Add("  const $x = csCatch($e);");
-            _catchVars.Push("$e");
+            lines.Add("} catch ($err) {");
+            lines.Add("  const $x = csCatch($err);");
+            _catchVars.Push("$err");
             try
             {
                 var anyFilter = t.Catches.Any(c => c.Filter is not null);
@@ -280,8 +290,8 @@ internal sealed partial class Translator
                     lines.AddRange(Indent(Indent(body)));
                     first = false;
                 }
-                if (anyFilter) { if (!closed) lines.Add("    throw $e;"); lines.Add("  }"); }
-                else if (!closed) { lines.Add("  } else {"); lines.Add("    throw $e;"); lines.Add("  }"); }
+                if (anyFilter) { if (!closed) lines.Add("    throw $err;"); lines.Add("  }"); }
+                else if (!closed) { lines.Add("  } else {"); lines.Add("    throw $err;"); lines.Add("  }"); }
             }
             finally { _catchVars.Pop(); }
         }

@@ -102,7 +102,10 @@ internal sealed partial class Translator
         switch (e)
         {
             case LiteralExpressionSyntax l: return Literal(l);
-            case IdentifierNameSyntax or GenericNameSyntax: return Identifier((SimpleNameSyntax)e);
+            case IdentifierNameSyntax or GenericNameSyntax:
+                if (_poisoned.Count > 0 && e is IdentifierNameSyntax poisonedName && _poisoned.Contains(poisonedName.Identifier.ValueText) && SymbolOf(poisonedName) is ILocalSymbol)
+                    throw new Unsupported($"depends on '{poisonedName.Identifier.ValueText}', whose declaration was not translated");
+                return Identifier((SimpleNameSyntax)e);
             case ThisExpressionSyntax: return _this;
             case BaseExpressionSyntax: return "super";
             case ParenthesizedExpressionSyntax p: return "(" + Ex(p.Expression) + ")";
@@ -246,6 +249,7 @@ internal sealed partial class Translator
         var text = Regex.Replace(top.ToString(), @"\s+", " ");
         if (text.Length > 70) text = text[..70] + "…";
         Issue($"unresolved: {text}");
+        if (StrictUnresolved) throw new Unsupported($"{text} not resolvable from IR", wireToRealApi: true);
         Pending($"// TODO: wire to real API — {text} not resolvable from IR");
     }
 
@@ -599,6 +603,7 @@ internal sealed partial class Translator
             else if (type is IErrorTypeSymbol || !_rules.Types.ContainsKey(key))
             {
                 Issue($"unmapped {key} constructor");
+                if (StrictUnresolved) throw new Unsupported($"call to {key}..ctor not resolvable from IR", wireToRealApi: true);
                 Pending($"// TODO: wire to real API — call to {key}..ctor not resolvable from IR");
                 core = $"new {type.Name}({string.Join(", ", args)})";
             }

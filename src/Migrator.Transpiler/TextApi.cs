@@ -66,6 +66,9 @@ public sealed class TextOptions
 
     /// <summary>Asked first about statements, names, member accesses, calls, assignments and creations (see <see cref="ITranspileHost"/>).</summary>
     public ITranspileHost? Host { get; set; }
+
+    /// <summary>True (default): a call, construction or name the input does not declare ends its statement as a commented original + TODO. False: code is emitted for it (it then needs a declaration of the type).</summary>
+    public bool UnresolvedBecomesTodo { get; set; } = true;
 }
 
 public sealed class BodyResult
@@ -150,7 +153,7 @@ public sealed class TextSession
         var compilation = _baseCompilation.AddSyntaxTrees(tree);
         var method = tree.GetRoot().DescendantNodes().OfType<MethodDeclarationSyntax>().First();
 
-        var translator = new Translator(compilation, tree, _rules, null, new Dictionary<SyntaxTree, string>()) { Host = _options.Host };
+        var translator = new Translator(compilation, tree, _rules, null, new Dictionary<SyntaxTree, string>()) { Host = _options.Host, StrictUnresolved = _options.UnresolvedBecomesTodo };
         translator.TranslateMemberBody(method, member.Name, _owner.Name, result);
         return result;
     }
@@ -162,7 +165,28 @@ public sealed class TextSession
         var tree = CSharpSyntaxTree.ParseText(source, Parse, "__E.cs");
         var compilation = _baseCompilation.AddSyntaxTrees(tree);
         var init = tree.GetRoot().DescendantNodes().OfType<VariableDeclaratorSyntax>().First().Initializer!.Value;
-        var translator = new Translator(compilation, tree, _rules, null, new Dictionary<SyntaxTree, string>()) { Host = _options.Host };
+        var translator = new Translator(compilation, tree, _rules, null, new Dictionary<SyntaxTree, string>()) { Host = _options.Host, StrictUnresolved = _options.UnresolvedBecomesTodo };
         return translator.TryTranslateExpression(init, _owner.Name, out typeScript, out reason);
+    }
+}
+
+/// <summary>The runtime the transpiled code imports (`cs-runtime.ts`): its text, and the import line a piece of code needs. For tools that place the output in their own files.</summary>
+public static class TranspilerRuntime
+{
+    private static readonly Lazy<RuntimeInfo> Info = new(RuntimeInfo.Load);
+
+    /// <summary>The TypeScript source of the runtime (write it as `lib/cs-runtime.ts`).</summary>
+    public static string Source => Info.Value.Source;
+
+    /// <summary>The import line for the runtime members the code uses (`import { CsList, csIntDiv } from '../lib/cs-runtime';`), null when it uses none. Comment lines are ignored.</summary>
+    public static string? ImportFor(string code, string modulePath)
+    {
+        var text = string.Join("\n", code.Split('\n').Where(l => !l.TrimStart().StartsWith("//", StringComparison.Ordinal)));
+        var used = new List<string>();
+        foreach (var n in Info.Value.Values.OrderBy(n => n, StringComparer.Ordinal))
+            if (System.Text.RegularExpressions.Regex.IsMatch(text, $@"(?<![\w.$]){System.Text.RegularExpressions.Regex.Escape(n)}\b")) used.Add(n);
+        foreach (var n in Info.Value.Types.OrderBy(n => n, StringComparer.Ordinal))
+            if (System.Text.RegularExpressions.Regex.IsMatch(text, $@"(?<![\w.$]){System.Text.RegularExpressions.Regex.Escape(n)}\b")) used.Add("type " + n);
+        return used.Count == 0 ? null : $"import {{ {string.Join(", ", used)} }} from '{modulePath}';";
     }
 }

@@ -120,6 +120,7 @@ internal sealed partial class Translator
         if (mapped is null && !(type.TypeKind == TypeKind.Enum))
         {
             Issue($"unmapped {key}.{name}");
+            if (StrictUnresolved) throw new Unsupported($"call to {key}.{name} not resolvable from IR", wireToRealApi: true);
             Pending($"// TODO: wire to real API — call to {key}.{name} not resolvable from IR");
         }
         if (isCtor) return $"new {typeText}({string.Join(", ", args)})";

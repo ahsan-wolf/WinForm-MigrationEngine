@@ -10,7 +10,7 @@ internal sealed partial class Translator
     private void BeginMember(string owner, string name)
     {
         _member = new MemberReport { File = _file, Type = owner, Member = name };
-        _hoisted = new(); _pending = new(); _this = "this"; _catchVars.Clear(); _nullTemps.Clear(); _stubOnFail = null;
+        _hoisted = new(); _pending = new(); _this = "this"; _catchVars.Clear(); _poisoned.Clear(); _nullTemps.Clear(); _stubOnFail = null;
         _currentType = _compilation.GetSymbolsWithName(owner, SymbolFilter.Type).OfType<INamedTypeSymbol>().FirstOrDefault();
     }
 
