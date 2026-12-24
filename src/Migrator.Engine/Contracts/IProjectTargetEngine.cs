@@ -51,7 +51,7 @@ public sealed class GenerationOptions
     /// <summary>"used" (default): only types/methods the generated forms reference. "all": every public data type and static method.</summary>
     public string ContractScope { get; init; } = "used";
 
-    /// <summary>"none" (default: handlers stay commented C#), "rules" (deterministic C# -> TS) or "llm" (rules, then a local model for the rest; opt-in).</summary>
+    /// <summary>"none" (default: handlers stay commented C#), "rules" (deterministic C# -> TS) "llm" (rules, then a local model for the rest; opt-in) or "transpiler" (Migrator.Transpiler with the page rules as host; the built-in rules answer when it cannot).</summary>
     public string Translate { get; init; } = "none";
 
     /// <summary>Run the TypeScript compiler on the generated app and demote translated methods that fail it. Installs npm dependencies first if they are missing.</summary>

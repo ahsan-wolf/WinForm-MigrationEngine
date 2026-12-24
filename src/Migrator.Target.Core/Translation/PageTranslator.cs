@@ -18,6 +18,9 @@ public sealed class TranslationEnv
     public BypassRules Bypass { get; init; } = BypassRules.Empty;
     public ServerBoundRules ServerBound { get; init; } = ServerBoundRules.Empty;
 
+    /// <summary>Translate bodies with Migrator.Transpiler (`--translate transpiler`).</summary>
+    public bool UseTranspiler { get; init; }
+
     /// <summary>`--api`: the server-bound classes whose public methods are calls to the generated API (by class name); empty without the option.</summary>
     public IReadOnlyDictionary<string, Migrator.Target.Core.Generation.ServerClass> ApiClasses { get; init; } = new Dictionary<string, Migrator.Target.Core.Generation.ServerClass>();
 
@@ -58,6 +61,7 @@ public static class PageTranslator
             Support = env.Support?.Classes ?? new Dictionary<string, SupportClassInfo>(),
             Resources = env.Resources,
             Bypass = env.Bypass,
+            UseTranspiler = env.UseTranspiler,
             Output = output
         };
         foreach (var node in Walk(root).Skip(1))
@@ -149,7 +153,7 @@ public static class PageTranslator
             string? def = null;
             if (p.DefaultValue is not null)
             {
-                try { def = new MethodTranslator(scope, null, constantContext: true).TranslateConstant(p.DefaultValue); }
+                try { def = MethodTranslatorFactory.Create(scope, null, constantContext: true).TranslateConstant(p.DefaultValue); }
                 catch (Untranslatable) { }
                 if (def == "null") def = null;
             }
@@ -296,7 +300,7 @@ public static class PageTranslator
     private static void TranslateMethod(PageScope scope, MethodTranslation t, MemberFunction fn, bool demoted, IReadOnlyDictionary<string, WiredHandler> wired, IReadOnlySet<int> demotedLines)
     {
         var m = t.Member;
-        var translator = new MethodTranslator(scope, m);
+        var translator = MethodTranslatorFactory.Create(scope, m);
         var body = new List<string>();
         int top = 0, fallbacks = 0;
         if (demoted)
@@ -364,7 +368,7 @@ public static class PageTranslator
             if (p.DefaultValue is null) { parts.Add($"{name}: {type}"); continue; }
             try
             {
-                var constant = new MethodTranslator(scope, null, constantContext: true).TranslateConstant(p.DefaultValue);
+                var constant = MethodTranslatorFactory.Create(scope, null, constantContext: true).TranslateConstant(p.DefaultValue);
                 parts.Add(constant == "null" ? $"{name}?: {type}" : $"{name}: {type} = {constant}");
             }
             catch (Untranslatable)
@@ -395,7 +399,7 @@ public static class PageTranslator
         {
             try
             {
-                var constant = new MethodTranslator(scope, null, constantContext: true).TranslateConstant(field.Body!);
+                var constant = MethodTranslatorFactory.Create(scope, null, constantContext: true).TranslateConstant(field.Body!);
                 var ts0 = scope.Vocabulary.MapType(field.Type, scope.Output.TypeImports);
                 // `[]` / `{}` / `null` need the declared type or later pushes/assignments will not type-check.
                 if (constant is "[]" or "{}" && !ts0.Contains("unknown")) return $"{constant} as {ts0}";

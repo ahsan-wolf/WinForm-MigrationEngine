@@ -143,6 +143,7 @@ public sealed partial class AngularPageAssembler : IPageAssembler
             sb.AppendLine($"import {{ {comp} }} from './{FileBase(comp)}.page';");
         var helpers = CsharpRuntime.Helpers.Where(h => Regex.IsMatch(codeText, $@"\b{h}\(")).ToList();
         if (helpers.Count > 0) sb.AppendLine($"import {{ {string.Join(", ", helpers)} }} from '../lib/csharp';");
+        if (Migrator.Transpiler.TranspilerRuntime.ImportFor(codeText, "../lib/cs-runtime") is { } transpilerRuntime) sb.AppendLine(transpilerRuntime);
         var support = input.SupportClasses.Where(n => Regex.IsMatch(Strip(functions.Concat(input.FieldInitials.Select(f => f.Value)).Concat(props.Select(p => p.Type + " " + p.Default))), $@"(?<![\w.]){Regex.Escape(n)}\b")).OrderBy(n => n, StringComparer.Ordinal).ToList();
         if (support.Count > 0) sb.AppendLine($"import {{ {string.Join(", ", support)} }} from '../support';");
         if (input.NeedsFixtures) sb.AppendLine($"import {{ fixtures }} from '{input.FixturesImportPath}';");

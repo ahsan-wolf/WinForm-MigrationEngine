@@ -690,6 +690,17 @@ Mapping in practice (`docs/guide/v0.4/09-angular.md`): every `Wf*` control is a 
 
 ---
 
+## Skill 20 — C# → TypeScript Transpiler (`migrate` is for forms, `transpile` is for code)
+`dotnet run --project src/Migrator.Cli -- transpile --source <file|dir> --out <dir> [--compile-gate]` converts any C# (custom methods such as `LoadActors()`, classes, interfaces, collections, events, string/Math) with `Migrator.Transpiler` (Roslyn semantic model; no IR, no WinForms). Full reference: `docs/TRANSPILER.md`.
+- **Mapping data, not code:** `rules/transpile-bcl.json` (types → runtime classes, members → templates `{0}` receiver / `{1}…` arguments / `{*}` / `{,*}`). Extend a copy per project (`--rules`). Runtime helpers live in `src/Migrator.Transpiler/Runtime/cs-runtime.ts` and are copied to `<out>/lib`.
+- **Exactness comes from symbols:** integer `/` and `%`, `string +`, overload names (`Foo`, `Foo_2`), constructor factories (`Create_N`), `ref/out` (`Ref<T>`), events (`CsEvent`), patterns, iterators. Never guess from text.
+- **Data-access methods are split:** markers of `rules/server-bound.json` → original C# in `server/<Class>.Server.cs` (UI sinks become a result record), TypeScript `async` call through `csApi`, `operations.json`.
+- **Honesty:** untranslatable → commented original + TODO + `TRANSPILE_REPORT.md`; `--compile-gate` demotes members that do not compile.
+- **Inside `migrate`:** `--translate transpiler` feeds the transpiler the same text the built-in translator gets (`TextSession`: member body + `OwnerContext`); `WinFormsTranspileHost` lets the page rules answer for controls / dialogs / fields / project classes. The built-in translator is the default and the per-method fallback.
+- **Adding support:** a library member → a rule entry; a runtime behaviour → `cs-runtime.ts`; a syntax form → the matching `Translator.*.cs` (Declarations / Statements / Expressions / Calls / Patterns). Verify with the samples in `reference/transpiler-samples` (build, `--compile-gate`, compile the output to JavaScript and run `Run()` with node).
+
+---
+
 ## Skill 19 — Archetype Controls (grid, tree, menu, toolbar) for units code never opens
 
 A user control can be loaded at run time (menu data, a permission check, a database row, `Activator.CreateInstance`) so no `new X()` / `ShowDialog()` reaches it. The generator classifies each generated unit and builds the matching control; `docs/guide/v0.5/10-archetypes.md` has the details.

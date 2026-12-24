@@ -4,6 +4,7 @@ using Migrator.Engine.Contracts;
 using Migrator.Engine.Hosting;
 using Migrator.Engine.Pipeline;
 using Migrator.Source.Backend;
+using Migrator.Transpiler;
 
 return Run(args);
 
@@ -24,6 +25,9 @@ static int Run(string[] args)
                                                   and data-access.json (SQL table/procedure names; connection-string-like literals are only counted)
               backend --source <dir>... [--wsdl <dir>...] --out <dir> [--rules <backend-patterns.json>]
                                                   Read-only survey of .NET Framework class libraries / ASMX services and WSDLs -> BACKEND_ANALYSIS.md + backend-analysis.json (use a git-ignored --out)
+              transpile --source <file|dir> | --code <csharp> --out <dir> [--rules <transpile-bcl.json>] [--server-rules <server-bound.json>] [--no-server-split] [--compile-gate] [--tsc <path>]
+                                                  Standalone C# -> TypeScript: classes, methods, collections, events, string/Math -> <out>/*.ts + lib/cs-runtime.ts + TRANSPILE_REPORT.md;
+                                                  data-access methods become server/<Class>.Server.cs + an async client call
               migrate --source <dir> --out <dir> [--target react-app|angular-app|dotnet-api] [--entry <form>] [--depth <n|all>] [--units all] [--catalog] [--archetypes <rules.json>] [--api] [--db-provider sqlclient|oledb] [--preview|--appshell] [--contract <contract.json>]... [--contract-scope used|all] [--translate none|rules|llm] [--compile-gate] [--config <engines.json>]
                                                   ir step, then generate an app into <out>/<target> (default depth 1: entry form + forms it opens)
             """);
@@ -37,6 +41,7 @@ static int Run(string[] args)
         "migrate" => Migrate(args[1..]),
         "contract" => Contract(args[1..]),
         "backend" => Backend(args[1..]),
+        "transpile" => TranspileCommand(args[1..]),
         _ => Fail($"Unknown command '{args[0]}'. Try 'migrator --help'.")
     };
 }
@@ -110,6 +115,37 @@ static int ExtractIr(string[] args)
     Console.WriteLine($"  index: {summary.ProjectIrPath}");
     var failed = results.Count - ok;
     return failed > 0 ? 2 : 0;
+}
+
+static int TranspileCommand(string[] args)
+{
+    var source = OptionValue(args, "--source");
+    var code = OptionValue(args, "--code");
+    var outDir = OptionValue(args, "--out");
+    if ((source is null && code is null) || outDir is null) return Fail("transpile needs --source <file|dir> (or --code <csharp>) and --out <dir>.");
+
+    List<SourceFile> sources;
+    try { sources = Transpiler.LoadSources(code ?? source!, code is not null); }
+    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return Fail(ex.Message); }
+    if (sources.Count == 0) return Fail("No .cs files found.");
+
+    var options = new TranspileOptions
+    {
+        RulesPath = OptionValue(args, "--rules"),
+        ServerBoundRulesPath = OptionValue(args, "--server-rules"),
+        ServerSplit = !args.Contains("--no-server-split"),
+        CompileGate = args.Contains("--compile-gate"),
+        TscPath = OptionValue(args, "--tsc")
+    };
+    var result = Transpiler.Run(sources, outDir, options);
+
+    Console.WriteLine($"{sources.Count} file(s), {result.Members.Count} member(s): {result.Count(MemberStatus.Complete)} complete, {result.Count(MemberStatus.Partial)} partial, {result.Count(MemberStatus.NotTranslated)} not translated");
+    if (result.Operations.Count > 0) Console.WriteLine($"  server-bound: {result.Operations.Count} operation(s) -> server/");
+    if (result.GateNote is not null) Console.WriteLine("  compile gate: " + result.GateNote);
+    foreach (var d in result.Diagnostics.Take(10)) Console.Error.WriteLine("  [WARN] " + d);
+    Console.WriteLine($"  written: {Path.GetFullPath(outDir)}");
+    Console.WriteLine($"  report: {result.ReportPath}");
+    return result.RemainingErrors.Count > 0 ? 2 : 0;
 }
 
 static int Contract(string[] args)

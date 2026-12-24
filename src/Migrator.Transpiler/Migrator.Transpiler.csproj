@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Migrator.Transpiler</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Standalone C# to TypeScript transpiler (CLAUDE.md 0.4): knows nothing about WinForms, the IR or an application.
+         Its only dependency is Roslyn (same version as the other projects). -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.8.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The runtime written next to the output, and the default rule files (data, a rules file given on the command line overrides). -->
+    <EmbeddedResource Include="Runtime\cs-runtime.ts" LogicalName="cs-runtime.ts" />
+    <EmbeddedResource Include="..\..\rules\transpile-bcl.json" LogicalName="transpile-bcl.json" Link="rules\transpile-bcl.json" />
+    <EmbeddedResource Include="..\..\rules\server-bound.json" LogicalName="server-bound.json" Link="rules\server-bound.json" />
+  </ItemGroup>
+
+</Project>

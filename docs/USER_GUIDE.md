@@ -59,6 +59,7 @@ Use an output folder **outside the repository**. Never commit generated output d
 | `ir --source <dir> --out <dir> [--engine <id>]` | Extract the IR only |
 | `migrate --source <dir> --out <dir> [options]` | IR step, then generate the app into `<out>/react-app` |
 | `contract --assembly <dll> --out <dir>` | Read a managed DLL's public API from metadata only (never loaded or run) |
+| `transpile --source <file\|dir> \| --code <csharp> --out <dir> [--compile-gate] [--rules <file>] [--server-rules <file>] [--no-server-split] [--tsc <path>]` | Standalone C# → TypeScript: classes, interfaces, collections, events, control flow, string / Math → `<out>/*.ts`, `lib/cs-runtime.ts`, `TRANSPILE_REPORT.md`; data-access methods are split into `server/<Class>.Server.cs` + an async client call. Reference: [TRANSPILER.md](TRANSPILER.md) |
 | `backend --source <dir>... [--wsdl <dir>...] --out <dir> [--rules <file>]` | Read-only survey of .NET Framework class libraries / ASMX services and WSDLs (services and operations, SOAP proxies, facade thickness, Windows-specific calls, static mutable state, config key names, data access). Writes `BACKEND_ANALYSIS.md` + `backend-analysis.json`; use a git-ignored `--out`. Rules: `rules/backend-patterns.json` |
 
 `migrate` options:
@@ -72,7 +73,7 @@ Use an output folder **outside the repository**. Never commit generated output d
 | `--catalog` | Also write a `/modules` page (React and Angular) that lists the units no code opens (loaded dynamically or by permission logic in the original) by archetype and opens the selected one; generates those units. Implied by `--units all` |
 | `--archetypes <file>` | A copy of `rules/control-archetypes.json` with project-specific name patterns that classify grid, tree, menu, toolbar and list controls when the designer cannot (kept with the project, outside this repository) |
 | `--depth <n\|all>` | How many `Show/ShowDialog` hops from the entry form to generate (default 1; `all` = everything reachable) |
-| `--translate none\|rules\|llm` | `none`: handlers stay commented C#. `rules`: deterministic C# -> TypeScript. `llm` currently behaves like `rules` (LLM tier planned) |
+| `--translate none\|rules\|llm\|transpiler` | `none`: handlers stay commented C#. `rules`: deterministic C# -> TypeScript. `llm` currently behaves like `rules` (LLM tier planned). `transpiler`: bodies are translated by the standalone transpiler (exact types, classes, collections, LINQ, events) with the page rules answering for controls, dialogs, fields and project classes; the built-in rules are the fallback per method ([TRANSPILER.md](TRANSPILER.md)) |
 | `--compile-gate` | Run `npm install` if needed, then `tsc`; methods that do not compile are demoted back to commented C# and the page is regenerated (up to 5 rounds). Without the flag the gate runs only if dependencies already exist; `--no-compile-gate` skips it |
 | `--contract <file>` (repeatable) | Turn a backend contract into typed services, fixtures and types in the app |
 | `--images <folder>` | Image files named by key (`Name.png`, `Name.ico`, ...) for `Properties.Resources.Name` and image-list entries the engine could not extract |

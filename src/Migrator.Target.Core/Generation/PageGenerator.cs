@@ -328,6 +328,7 @@ public sealed partial class PageGenerator : IPageGenerator
         foreach (var (comp, file) in c.PageImports.Where(p => UsesComponent(codeText, p.Key))) code.AppendLine($"import {{ {comp} }} from './{file}';");
         var csharpHelpers = CsharpRuntime.Helpers.Where(h => Regex.IsMatch(codeText, $@"\b{h}\(")).ToList();
         if (csharpHelpers.Count > 0) code.AppendLine($"import {{ {string.Join(", ", csharpHelpers)} }} from '../lib/csharp';");
+        if (Migrator.Transpiler.TranspilerRuntime.ImportFor(codeText, "../lib/cs-runtime") is { } transpilerRuntime) code.AppendLine(transpilerRuntime);
         // Only code counts for the support classes: a model key or a column field with the same name as a class is not a use.
         var supportCode = SupportUsed(Code(handlerCode
             .Concat(usesFields ? c.Translation!.FieldInitials.Values : Enumerable.Empty<string>())

@@ -29,6 +29,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebFormsMigrator.IR.Contrac
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebFormsMigrator.Translation", "src\Shared\WebFormsMigrator.Translation\WebFormsMigrator.Translation.csproj", "{7CFDF87A-ED8F-4DAE-A446-5874B755B9D3}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Migrator.Transpiler", "src\Migrator.Transpiler\Migrator.Transpiler.csproj", "{AE0FFA4D-3C3B-4081-95B5-51D4942E00E8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -171,6 +173,18 @@ Global
 		{7CFDF87A-ED8F-4DAE-A446-5874B755B9D3}.Release|x64.Build.0 = Release|Any CPU
 		{7CFDF87A-ED8F-4DAE-A446-5874B755B9D3}.Release|x86.ActiveCfg = Release|Any CPU
 		{7CFDF87A-ED8F-4DAE-A446-5874B755B9D3}.Release|x86.Build.0 = Release|Any CPU
+		{AE0FFA4D-3C3B-4081-95B5-51D4942E00E8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AE0FFA4D-3C3B-4081-95B5-51D4942E00E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AE0FFA4D-3C3B-4081-95B5-51D4942E00E8}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{AE0FFA4D-3C3B-4081-95B5-51D4942E00E8}.Debug|x64.Build.0 = Debug|Any CPU
+		{AE0FFA4D-3C3B-4081-95B5-51D4942E00E8}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{AE0FFA4D-3C3B-4081-95B5-51D4942E00E8}.Debug|x86.Build.0 = Debug|Any CPU
+		{AE0FFA4D-3C3B-4081-95B5-51D4942E00E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AE0FFA4D-3C3B-4081-95B5-51D4942E00E8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AE0FFA4D-3C3B-4081-95B5-51D4942E00E8}.Release|x64.ActiveCfg = Release|Any CPU
+		{AE0FFA4D-3C3B-4081-95B5-51D4942E00E8}.Release|x64.Build.0 = Release|Any CPU
+		{AE0FFA4D-3C3B-4081-95B5-51D4942E00E8}.Release|x86.ActiveCfg = Release|Any CPU
+		{AE0FFA4D-3C3B-4081-95B5-51D4942E00E8}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -188,5 +202,6 @@ Global
 		{C0BD9DF3-C411-4119-BDDA-6E15768D1F74} = {C8E42992-5E42-0C2B-DBFE-AA848D06431C}
 		{68861612-D49A-482E-A160-BAF7030FA482} = {C8E42992-5E42-0C2B-DBFE-AA848D06431C}
 		{7CFDF87A-ED8F-4DAE-A446-5874B755B9D3} = {C8E42992-5E42-0C2B-DBFE-AA848D06431C}
+		{AE0FFA4D-3C3B-4081-95B5-51D4942E00E8} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal
