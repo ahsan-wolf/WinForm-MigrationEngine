@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Migrator.Target.Api.Schema;
+namespace Migrator.Target.Core.Schema;
 
 /// <summary>Writes the inferred structure: a T-SQL script (idempotent, batches separated by `GO`) and a report that shows the evidence behind every table.</summary>
 public static class SchemaWriters

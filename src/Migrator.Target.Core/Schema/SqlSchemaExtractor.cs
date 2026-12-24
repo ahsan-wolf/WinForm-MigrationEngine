@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 using Migrator.Engine.Support;
 using WebFormsMigrator.IR.Models;
 
-namespace Migrator.Target.Api.Schema;
+namespace Migrator.Target.Core.Schema;
 
 /// <summary>
 /// Recovers the database structure from the SQL text in the data-access code: tables (FROM / JOIN / INTO / UPDATE / DELETE), columns (INSERT lists, SET lists, SELECT lists,

@@ -1,6 +1,6 @@
 using System.Text;
 using System.Text.RegularExpressions;
-using Migrator.Target.Api.Schema;
+using Migrator.Target.Core.Schema;
 
 namespace Migrator.Target.Api.Generation;
 

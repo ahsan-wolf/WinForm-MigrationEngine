@@ -150,6 +150,9 @@ public sealed class PageScope
     /// <summary>`--translate transpiler`: bodies are translated by Migrator.Transpiler (text API) with a page host; the built-in translator stays the default and the fallback.</summary>
     public bool UseTranspiler { get; init; }
 
+    /// <summary>`--api`: the page's client service; calls on stateless server-bound classes go through it (`svc.Class.Method(...)`). Null otherwise.</summary>
+    public Migrator.Target.Core.Generation.ClientServices.UnitService? Service { get; init; }
+
     /// <summary>Windows-specific APIs to bypass (data file); null disables bypassing.</summary>
     public BypassRules? Bypass { get; init; }
 

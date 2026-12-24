@@ -773,6 +773,7 @@ internal sealed partial class MethodTranslator
     private string CallSupportInstance(SupportClassInfo type, ExpressionSyntax receiver, string method, InvocationExpressionSyntax inv, bool top)
     {
         var fn = type.Resolve(method, inv.ArgumentList.Arguments.Count) ?? throw new Untranslatable($"{type.Name}.{method}(...) not found in the extracted class", wireToRealApi: true);
+        if (TryServiceCall(type, method, inv, top, receiver) is { } viaService) return viaService;
         if (fn.Member.IsStatic) return CallSupport(type, method, inv, top);
         var call = $"{Ex(receiver)}.{fn.TsName}({string.Join(", ", Args(inv))})";
         return fn.IsAsync ? Await(call, top) : call;
@@ -788,6 +789,7 @@ internal sealed partial class MethodTranslator
     private string CallSupport(SupportClassInfo type, string method, InvocationExpressionSyntax inv, bool top)
     {
         var fn = type.Resolve(method, inv.ArgumentList.Arguments.Count) ?? throw new Untranslatable($"{type.Name}.{method}(...) not found in the extracted class", wireToRealApi: true);
+        if (TryServiceCall(type, method, inv, top) is { } viaService) return viaService;
         var call = $"{type.Name}.{fn.TsName}({string.Join(", ", Args(inv))})";
         return fn.IsAsync ? Await(call, top) : call;
     }

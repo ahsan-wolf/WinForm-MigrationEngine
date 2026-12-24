@@ -21,6 +21,9 @@ public sealed class TranslationEnv
     /// <summary>Translate bodies with Migrator.Transpiler (`--translate transpiler`).</summary>
     public bool UseTranspiler { get; init; }
 
+    /// <summary>`--api`: client services, DTOs and grid inference over the generated API.</summary>
+    public Migrator.Target.Core.Generation.ClientServices? Services { get; init; }
+
     /// <summary>`--api`: the server-bound classes whose public methods are calls to the generated API (by class name); empty without the option.</summary>
     public IReadOnlyDictionary<string, Migrator.Target.Core.Generation.ServerClass> ApiClasses { get; init; } = new Dictionary<string, Migrator.Target.Core.Generation.ServerClass>();
 
@@ -62,6 +65,7 @@ public static class PageTranslator
             Resources = env.Resources,
             Bypass = env.Bypass,
             UseTranspiler = env.UseTranspiler,
+            Service = env.Services?.For(unit, env.Components.GetValueOrDefault(unit.Name) ?? unit.Name),
             Output = output
         };
         foreach (var node in Walk(root).Skip(1))
@@ -468,6 +472,8 @@ public static class PageTranslator
                 if (result[i].TrimStart().StartsWith("//", StringComparison.Ordinal)) continue;
                 var renamed = Regex.Replace(result[i], $@"^(\s*(?:const|let) |\s*for \((?:const|let) )({e})\b|(catch \()({e})\)",
                     m => m.Groups[2].Success ? $"{m.Groups[1].Value}_{name}" : $"{m.Groups[3].Value}_{name})");
+                // plain writes of the renamed variable (`x = v;`) follow it, otherwise they would assign an undeclared name
+                if (renamed == result[i]) renamed = Regex.Replace(result[i], $@"^(\s*){e}(\s*=(?!=)\s)", $"$1_{name}$2");
                 if (renamed == result[i]) continue;
                 result[i] = renamed; // every declaration of the name: nothing reads it anywhere in the method
             }
