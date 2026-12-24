@@ -15,6 +15,7 @@
     <ProjectReference Include="..\Migrator.Target.React\Migrator.Target.React.csproj" />
     <ProjectReference Include="..\Migrator.Target.Angular\Migrator.Target.Angular.csproj" />
     <ProjectReference Include="..\Migrator.Target.Api\Migrator.Target.Api.csproj" />
+    <ProjectReference Include="..\Migrator.Transpiler\Migrator.Transpiler.csproj" />
   </ItemGroup>
 
   <Import Project="$(MSBuildThisFileDirectory)..\..\build\IrReference.props" />
