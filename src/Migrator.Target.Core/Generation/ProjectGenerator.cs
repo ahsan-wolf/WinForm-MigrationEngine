@@ -3,6 +3,7 @@ using System.Text.Json;
 using Migrator.Engine.Contracts;
 using Migrator.Target.Core.Contracts;
 using Migrator.Target.Core.Ir;
+using Migrator.Target.Core.Schema;
 using Migrator.Target.Core.Spec;
 using Migrator.Target.Core.Translation;
 using WebFormsMigrator.IR.Models;
@@ -87,8 +88,15 @@ public sealed class ProjectGenerator
             foreach (var name in supportRegistry.Classes.Keys) vocabulary.SupportTypes.Add(name);
             supportRegistry.ColorAsync(vocabulary, apiClasses);
         }
+        // `--api`: client services, DTOs and grid inference over the generated API (schema inferred from the SQL of the server-bound classes).
+        ClientServices? clientServices = null;
+        if (translate && apiClasses.Count > 0 && ir.Support is { Classes.Count: > 0 } supportForSchema)
+        {
+            var schemaRules = SchemaInferRules.Load(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(_backend.ServerBoundRulesPath)) ?? ".", "schema-infer.json"));
+            clientServices = new ClientServices(supportForSchema, apiClasses, SqlSchemaExtractor.Extract(supportForSchema.Classes.Where(k => !k.External), schemaRules));
+        }
         var env = translate
-            ? new TranslationEnv { Vocabulary = vocabulary, Components = components, Units = ir.Units, Generated = generated, Support = supportRegistry, Resources = new ResourceImages(ir.Resources, options.ImagesFolder), UiLibraryPackage = _backend.UiLibraryPackage, Bypass = BypassRules.Load(_backend.BypassRulesPath), ServerBound = serverRules, ApiClasses = apiClasses, UseTranspiler = options.Translate.Equals("transpiler", StringComparison.OrdinalIgnoreCase) }
+            ? new TranslationEnv { Vocabulary = vocabulary, Components = components, Units = ir.Units, Generated = generated, Support = supportRegistry, Resources = new ResourceImages(ir.Resources, options.ImagesFolder), UiLibraryPackage = _backend.UiLibraryPackage, Bypass = BypassRules.Load(_backend.BypassRulesPath), ServerBound = serverRules, ApiClasses = apiClasses, Services = clientServices, UseTranspiler = options.Translate.Equals("transpiler", StringComparison.OrdinalIgnoreCase) }
             : null;
         SupportBuild? support = null;
         if (env is not null && supportRegistry is not null)
@@ -139,6 +147,12 @@ public sealed class ProjectGenerator
                     .OrderBy(e => e.Archetype).ThenBy(e => e.Unit, StringComparer.Ordinal).ToList()
                 : new List<CatalogEntry>();
             if (apiClasses.Count > 0) OutputFiles.Put(outputDirectory, "src/lib/api.ts", ApiClientRuntime.Source, result.Files);
+            if (clientServices is not null)
+            {
+                OutputFiles.Put(outputDirectory, "src/lib/http.ts", HttpClientRuntime.Source, result.Files);
+                foreach (var (servicePath, serviceSource) in clientServices.ServiceFiles().Concat(clientServices.DtoFiles())) OutputFiles.Put(outputDirectory, servicePath, serviceSource, result.Files);
+                result.Stats["services"] = clientServices.Used.Count();
+            }
             if (env?.UseTranspiler == true) OutputFiles.Put(outputDirectory, "src/lib/cs-runtime.ts", Migrator.Transpiler.TranspilerRuntime.Source, result.Files);
             _backend.WriteApp(outputDirectory, "migrated-" + Naming.Camel(Naming.StripPrefix(entry)).ToLowerInvariant(), entryComponent,
                 _backend.BundleUiLibrary ? UiLibraryBundle.Deploy(_backend.UiLibraryPath, outputDirectory) : Path.GetFullPath(_backend.UiLibraryPath), result.Files, favicon, catalog, apiClasses.Count > 0);

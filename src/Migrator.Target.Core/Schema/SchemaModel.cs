@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace Migrator.Target.Api.Schema;
+namespace Migrator.Target.Core.Schema;
 
 /// <summary>The database structure recovered from the SQL text of the application's data-access code. Everything here is inferred, never read from a database.</summary>
 public sealed class DbSchema

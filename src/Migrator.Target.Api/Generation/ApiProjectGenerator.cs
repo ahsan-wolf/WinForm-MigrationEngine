@@ -2,7 +2,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Migrator.Engine.Contracts;
 using Migrator.Engine.Support;
-using Migrator.Target.Api.Schema;
+using Migrator.Target.Core.Schema;
 using Migrator.Target.Core.Generation;
 using Migrator.Target.Core.Ir;
 using Migrator.Target.Core.Translation;
