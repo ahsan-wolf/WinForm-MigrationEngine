@@ -100,9 +100,9 @@ public static partial class GridInference
         {
             if (field.Length > 0 && found.All(f => f.Field != field)) found.Add((field, string.IsNullOrEmpty(header) ? ControlArchetypes.Humanize(field) : header));
         }
-        foreach (Match m in Regex.Matches(code, $@"(?<![\w.]){key}\s*\.\s*Columns\s*\.\s*Add\s*\(\s*(?:new\s+(?:System\.Data\.)?DataColumn\s*\(\s*)?""([^""]+)"""))
+        foreach (Match m in Regex.Matches(code, $@"(?<![\w.])(?:this\.)?{key}\s*\.\s*Columns\s*\.\s*Add\s*\(\s*(?:new\s+(?:System\.Data\.)?DataColumn\s*\(\s*)?""([^""]+)"""))
             Add(m.Groups[1].Value);
-        foreach (Match block in Regex.Matches(code, $@"(?<![\w.]){key}\s*\.\s*Columns\s*\.\s*AddRange\s*\((?<body>[^;]*)\)\s*;"))
+        foreach (Match block in Regex.Matches(code, $@"(?<![\w.])(?:this\.)?{key}\s*\.\s*Columns\s*\.\s*AddRange\s*\((?<body>[^;]*)\)\s*;"))
             foreach (Match m in Regex.Matches(block.Groups["body"].Value, @"new\s+(?:System\.Data\.)?DataColumn\s*\(\s*""([^""]+)"""))
                 Add(m.Groups[1].Value);
         return found;

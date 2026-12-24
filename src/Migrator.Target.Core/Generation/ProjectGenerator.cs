@@ -106,6 +106,7 @@ public sealed class ProjectGenerator
             OutputFiles.Put(outputDirectory, SupportTranslator.ModulePath, support.Module.Source, result.Files);
         }
         var generator = _backend.CreatePageGenerator(spec, ir.Units, components, generated, env);
+        if (generator is PageGenerator pageGenerator) pageGenerator.GridRowProperties = RowProperties;
         var pages = new List<(string Unit, int Depth, GeneratedPage Page)>();
 
         foreach (var (name, depth) in scope)

@@ -126,6 +126,11 @@
       "note": "third-party or custom panel"
     },
     {
+      "pattern": "CommandLink$|(Hyper)?Link(Label|Button)?$",
+      "use": "WfLinkLabel",
+      "note": "third-party or custom link"
+    },
+    {
       "pattern": "Button$",
       "use": "WfButton",
       "note": "third-party or custom button"

@@ -40,6 +40,9 @@ public sealed partial class PageGenerator : IPageGenerator
     private readonly IReadOnlyDictionary<string, string> _components;
     private readonly ISet<string> _generated;
     private readonly TranslationEnv? _translation;
+
+    /// <summary>Public property names of a project class (row type of a grid's data source); set by the project generator, independent of translation.</summary>
+    public Func<string, IReadOnlyList<string>?>? GridRowProperties { get; set; }
     private readonly bool _preview;
 
     /// <summary>How a page becomes files for a framework other than React; null writes the React pair (markup + code-behind hook).</summary>
@@ -157,7 +160,7 @@ public sealed partial class PageGenerator : IPageGenerator
         var c = new Ctx(unit, component);
         ApplyFallbacks(c, root);
         // Grids (third-party ones included, now WfDataGrid) with no designer columns: columns from the DataTable they are bound to or the row type's properties.
-        GridInference.Apply(unit, root, _translation?.RowProperties, id => _translation?.Services?.InferGrid(unit, id) is not null);
+        GridInference.Apply(unit, root, GridRowProperties ?? _translation?.RowProperties, id => _translation?.Services?.InferGrid(unit, id) is not null);
         foreach (var n in Walk(root)) c.ById.TryAdd(n.Id, n);
         FillParents(c, root);
         Prescan(c, root);
@@ -1202,6 +1205,14 @@ public sealed partial class PageGenerator : IPageGenerator
 
             var model = c.Model[id];
             var fields = Regex.Matches(model["columns"], @"field: ""([^""]+)""").Select(m => m.Groups[1].Value).ToList();
+            // Columns kept in a module constant (`xColumns.map(...)`): their fields are in that constant's lines.
+            if (fields.Count == 0 && Regex.Match(model["columns"], @"^(\w+)\.map\(") is { Success: true } constant)
+            {
+                var start = c.TopLevel.FindIndex(l => l.StartsWith($"const {constant.Groups[1].Value}:", StringComparison.Ordinal));
+                if (start >= 0)
+                    for (var i = start + 1; i < c.TopLevel.Count && c.TopLevel[i] != "];"; i++)
+                        if (Regex.Match(c.TopLevel[i], @"field: ""([^""]+)""") is { Success: true } fm) fields.Add(fm.Groups[1].Value);
+            }
             if (fields.Count == 0 && !writesColumns)
             {
                 model["columns"] = "[" + string.Join(", ", Enumerable.Range(1, 3).Select(i => $"{{ field: 'column{i}', header: 'Column {i}' }}")) + "] as WfGridColumn[]";
