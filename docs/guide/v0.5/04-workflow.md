@@ -1,7 +1,7 @@
 # 4. Workflow — from a new application to a checked app
 
 ## 4.1 Prerequisites and one-time setup
-.NET SDK 10, Node.js LTS, a sibling checkout of the shared IR repository (`-p:WebFormsMigratorRoot=<path>` to relocate), the legacy **source**.
+.NET SDK 10, Node.js LTS, the legacy **source** (the shared IR is vendored in `src/Shared`; `-p:WebFormsMigratorRoot=<path>` or `-p:SharedIrBinDir=<folder>` to use another).
 ```bash
 dotnet build WinFormsMigrator.sln
 cd ui-library/ui-react && npm ci && npm run build && cd ../..

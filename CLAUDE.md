@@ -49,7 +49,7 @@ git branch -d <branch>
 ### 0.4 Modularity
 - Everything is a module with one responsibility and an explicit contract. No module reaches into another module's internals.
 - Add capabilities by **adding** a module and registering it — not by editing the host (open/closed).
-- Never copy shared IR models into this repo; reference them (§2.2).
+- Shared IR models live once, in `src/Shared` (vendored, §2.2); never duplicate them elsewhere in this repo.
 
 ### 0.5 Project independence (the engine knows no application)
 - Engine code, `ui-spec`, the UI library, prompts and docs' rules must not contain names from a pilot or customer application (class, namespace, assembly, service, form or property names). Pilot names may appear only in `docs/PILOT_FINDINGS.md` and in examples labelled as pilot data.
@@ -84,6 +84,7 @@ The migration mirrors the Web Forms migrator: analyze once → serialize IR → 
 WinFormsMigrator/                         # standalone repo + solution (NOT inside WebFormsMigrator)
 ├─ WinFormsMigrator.sln
 ├─ src/
+│  ├─ Shared/                             # VENDORED shared IR (WebFormsMigrator.IR, .IR.Contracts, .Translation, statekit/src); hand-synced, see §2.2
 │  ├─ Migrator.Engine/                    # HOST: pipeline, engine registry, plugin loader, config, CLI services
 │  ├─ Migrator.Source.WinForms/           # SOURCE ENGINE: project analyzer, designer parser, extractors
 │  ├─ Migrator.Target.Core/               # SHARED by every target: IR folder loading, ui-spec catalog, C# -> TypeScript translation, contract services, naming, layout, icons
@@ -122,12 +123,12 @@ Engines communicate **only through `PageIr` / `ProjectIr`**.
 > "Engine -> Source/Target" above is logical (the host loads them by name from `engines.json`), not a project reference. `Migrator.Engine`
 > references no engine. `Migrator.Cli` is the composition root: it references the built-in engines only so they land in the app directory.
 
-### 2.2 Shared IR (reference, never copy)
-Consume `WebFormsMigrator.IR` (models) and `WebFormsMigrator.IR.Contracts` (`IIrExtractor`, `IIrGenerator`, `IrPipelineRegistry`, `LlmRegistry`, `ILlmClient`, `PromptTemplate`) as **NuGet packages** (preferred; local `dotnet pack` feed until published), a git submodule, or — **the current interim** — a `ProjectReference` to a sibling checkout of the WebFormsMigrator repo. Do not fork or duplicate them.
+### 2.2 Shared IR (vendored in `src/Shared`)
+The engine consumes `WebFormsMigrator.IR` (models) and `WebFormsMigrator.IR.Contracts` (`IIrExtractor`, `IIrGenerator`, `IrPipelineRegistry`, `LlmRegistry`, `ILlmClient`, `PromptTemplate`). **As built, a copy lives in this repo** under `src/Shared/` (`WebFormsMigrator.IR`, `WebFormsMigrator.IR.Contracts`, `WebFormsMigrator.Translation`, `statekit/src` that IR.Contracts embeds), so the solution builds without a sibling checkout. It is a hand-synced copy of the WebFormsMigrator repo: nothing updates it automatically, and it is the only place the models exist (no other copies). The long-term goal is still NuGet packages.
 
-**How it is wired:** `build/IrReference.props` is the *only* place that decides this; projects `<Import>` it. Default = `ProjectReference` to `..\..\MIgration Engine 2` (override with `-p:WebFormsMigratorRoot=<path>`); once packages exist, `-p:UseSharedIrPackages=true -p:SharedIrVersion=<x.y.z>`. No C# changes either way (same namespaces).
+**How it is wired:** `build/IrReference.props` is the *only* place that decides this; projects `<Import>` it. Default = `ProjectReference` to `src/Shared`. Alternatives, no C# changes (same namespaces): `-p:WebFormsMigratorRoot=<path>` (another checkout), `-p:SharedIrBinDir=<folder>` (prebuilt DLLs), `-p:UseSharedIrPackages=true -p:SharedIrVersion=<x.y.z>` (packages).
 
-**This repo never edits the WebFormsMigrator repo.** If WinForms needs something the shared IR does not model, adapt on our side (see §4.2: `WinNavigation`, attribute conventions) or, only if truly required, make an additive change in the owning project and bump `IrSchema.Version`.
+**Changing the vendored IR:** additive only, bump `IrSchema.Version`, and mirror the change in the WebFormsMigrator repo so the next sync does not lose it. If WinForms needs something the shared IR does not model, adapt on our side (see §4.2: `WinNavigation`, attribute conventions) or, only if truly required, make an additive change in the owning project and bump `IrSchema.Version`.
 
 Real contract shapes: `IIrExtractor { string Facet; void Extract(IrExtractionContext, PageIr) }`, `IIrGenerator { string Target; void Generate(PageIr, string outputDirectory) }`, `IrExtractionContext { FilePath, MarkupContent, CodeBehindContent }` (for WinForms: Designer.cs text, code-behind text).
 
@@ -280,6 +281,8 @@ The controls live in a **separate, UI-independent library** under `ui-library/`.
 | `@wfm/ui-html` | HTML/CSS + vanilla JS web-friendly components; jQuery adapter (`$.fn.wfDataGrid`, …) |
 
 **As built:** `ui-spec` 0.4.0 (`controls.json` + `fallbacks.json` + `tokens.css`) and `@wfm/ui-react` 0.5.0 exist, with 43 spec entries (36 map WinForms controls, two more are reached through name-pattern fallbacks: `WfColorPicker`, `WfFontPicker`; native HTML only, no third-party dependency) plus the dialog service (`dialog.show()` / `dialog.close()`), `useWfModel` and `WfUnsupported`; see `ui-library/README.md` and `docs/UI_CONTROL_MAPPING.md`. `@wfm/ui-core` and `@wfm/ui-angular` 0.5.0 exist too; `ui-html` is not started. Generators read `controls.json` as data (`winformsTypes`, `props[].from/transform`, `events[].from`).
+
+**In the generated output:** by default (`bundleUiLibrary: true` in the engine's `engines.json` options) each run copies the packages the app links to (`ui-react` or `ui-angular`, plus `ui-core`, `data`, `ui-spec`; never `node_modules`) to `<out>/ui-library/`, next to the app folder, and the app links to that copy (`file:../ui-library/...`; Angular: tsconfig paths). The output is self-contained and movable. `uiLibraryPath` is the source to copy; `bundleUiLibrary: false` links in place. Implemented by `UiLibraryBundle` in `Migrator.Target.Core`; the library must be built first (its `dist/` is copied).
 
 Hard rules:
 1. **Library-first generation.** Generated pages import `Wf*` components only. They never import AG Grid / DataTables / Material / jstree etc. directly — those are the library's private implementation detail (peer deps).

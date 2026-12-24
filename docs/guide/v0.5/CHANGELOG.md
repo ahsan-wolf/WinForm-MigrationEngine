@@ -3,6 +3,8 @@
 Reconstructed from the merged slices (PR numbers refer to the repository's pull requests). 0.1 covers 2026-10-10 … 2026-10-13, 0.2 covers 2026-10-13 … 2026-10-17.
 
 ## 0.5 — archetype controls and the modules catalog (23 Oct)
+- Shared IR vendored in `src/Shared` (#54): the solution builds without a sibling checkout; `IrReference.props` defaults to it (`WebFormsMigratorRoot`, `SharedIrBinDir`, packages as alternatives).
+- ui-library bundled into the generated output (#55): `<out>/ui-library/` and app links to it (`bundleUiLibrary`, default `true`); React app aliases `@wfm/ui-core`; `UiLibraryBundle` in `Migrator.Target.Core`.
 - `ControlArchetypes` (`Migrator.Target.Core`): classifies every generated unit as Grid, Tree, Menu, Toolbar, List or Form by its designer first and by name patterns (`rules/control-archetypes.json`, option `--archetypes`) second; `Synthesize` adds the missing primary control or its columns / nodes / items from literals in the code or from the row type of a data source (marked, listed in the report).
 - `/modules` catalog page for React (`src/Modules.tsx`) and Angular (`modules.component.ts`): units no code opens, grouped by archetype, opened in a content area; `--catalog`, implied by `--units all`; `ITargetBackend.WriteApp` takes the catalog entries.
 - Report section "Archetypes". Generated pages of every existing sample and pilot are byte-identical; only reports gain the section and `--units all` apps gain the catalog.

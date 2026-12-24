@@ -25,7 +25,7 @@
 
 **P1 remaining (small):** externalize `SemanticKeywords` (1 PD); populate `Shared.Settings/Resources/Dependencies`; handlers in a third partial file; multi-level workflow steps; flag controls created at runtime (loops, `Controls.Add` in code). The real pilot run is done: 36/36 units extract (892 controls, 420 workflows, 0 unresolved handlers) after three extractor bugs it exposed were fixed (overloaded handlers, navigation in helper methods, file dialogs counted as navigation). M1-lite is met (startup form -> React shell that builds and renders); full M1 needs handler translation (P4).
 
-**Decisions taken so far:** D1 -> engine on `net10.0`; shared IR still `net8.0`. D3 (interim) -> `ProjectReference` to a sibling checkout via `build/IrReference.props`; **the WebFormsMigrator repo is never modified from here**. D6 -> pilot is ECMNavigator (35 forms + 1 user control). NavigationIr gap -> WinForms vocabulary on existing fields via `WinNavigation`. Pilot backend `ECMLibrary` is a SOAP web-service client (not a database layer): the app needs a thin REST layer behind a typed `ecmService`; secrets are never emitted to the browser. Local inputs (assemblies) live in git-ignored `local-inputs/`, derived contracts in `local-outputs/`; neither is ever committed.
+**Decisions taken so far:** D1 -> engine on `net10.0`; shared IR still `net8.0`. D3 (interim) -> the shared IR is vendored in `src/Shared`, wired by `build/IrReference.props` (hand-synced copy; **the WebFormsMigrator repo is never modified from here**). D6 -> pilot is ECMNavigator (35 forms + 1 user control). NavigationIr gap -> WinForms vocabulary on existing fields via `WinNavigation`. Pilot backend `ECMLibrary` is a SOAP web-service client (not a database layer): the app needs a thin REST layer behind a typed `ecmService`; secrets are never emitted to the browser. Local inputs (assemblies) live in git-ignored `local-inputs/`, derived contracts in `local-outputs/`; neither is ever committed.
 
 ---
 
@@ -302,7 +302,7 @@ New control → `ui-spec` → all three libraries → SKILLS row. New engine →
 | R10 | Schema churn breaks consumers | L | M | Additive-only changes, `IrSchema.Version`, engines declare supported schema range. |
 | R11 | Large grids perform poorly in browser | M | M | Virtualization / server-side paging in `WfDataGrid`; flagged in report. |
 | R12 | Parallel-run / change-management friction | M | M | Out of engine scope; include rollout guidance in docs. |
-| R13 | Shared IR repo is a sibling checkout (`ProjectReference`); path drift or net8/net10 divergence breaks the build | M | M | Single switch in `build/IrReference.props`; `WebFormsMigratorRoot` override; move to a NuGet feed (D3). |
+| R13 | The shared IR is a vendored copy (`src/Shared`); it drifts from the WebFormsMigrator repo, and net8/net10 divergence can break the build | M | M | Single switch in `build/IrReference.props`; additive-only changes mirrored upstream; `WebFormsMigratorRoot` / `SharedIrBinDir` overrides; move to a NuGet feed (D3). |
 | R14 | Verification so far used hand-written fixtures; real designers (helper calls, loops, third-party controls) may expose gaps | H | M | Pilot run (D6); `Shared.Unsupported` makes gaps visible instead of silent. |
 
 ---
@@ -313,7 +313,7 @@ New control → `ui-spec` → all three libraries → SKILLS row. New engine →
 |---|---|---|
 | D1 | Runtime target for the new engine and shared IR packages | `net10.0`; multi-target shared packages during transition. **Engine: decided (net10.0). Shared IR packages: still net8.0 — owner of that repo to decide.** |
 | D2 | npm scope/names (`@wfm/*`) and registry (public vs private) | Private registry or local `npm pack` initially. |
-| D3 | How shared IR packages are published | Local NuGet feed first; proper feed later. **Interim in use: `ProjectReference` to sibling checkout (`build/IrReference.props`).** |
+| D3 | How shared IR packages are published | Local NuGet feed first; proper feed later. **Interim in use: vendored copy in `src/Shared` (`build/IrReference.props`).** |
 | D4 | Grid/tree/chart internals and their licenses | Prefer permissive licenses; hide behind `Wf*`. |
 | D5 | Angular baseline version | 17+ standalone (current LTS-supported line at start of work). |
 | D6 | Pilot app selection (small / medium / large) | Choose before P1 starts; drives mapping priorities. **Still open and now blocking P1 sign-off.** |

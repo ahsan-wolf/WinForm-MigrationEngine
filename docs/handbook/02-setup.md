@@ -5,7 +5,7 @@
 |---|---|
 | **.NET SDK 10** | The engine and the Migrator UI host target `net10.0` |
 | **Node.js LTS with npm** | Vite and the generated apps. Angular 21 (the Angular target) needs Node 20.19, 22.12 or newer |
-| **The shared IR checkout** | A sibling folder `..\MIgration Engine 2` of this repository (the engine only references it, never edits it). Another location: `dotnet build -p:WebFormsMigratorRoot=<path>` |
+| **The shared IR** | Vendored in `src/Shared` of this repository: nothing to install. Another checkout: `dotnet build -p:WebFormsMigratorRoot=<path>`; prebuilt DLLs: `-p:SharedIrBinDir=<folder>` |
 | **The legacy source** | `*.cs`, `*.Designer.cs`, `*.resx` of the WinForms project. Binary-only input (EXE/DLL without source) is possible but lossy |
 | Optional: backend client DLL / ASMX source / WSDLs | For typed mock services and the backend survey ([Workflow steps 4–5](04-workflow.md#44-step-4-optional-backend-inputs)) |
 | Optional: PowerShell 7 (`pwsh`) | For `tools/migrator-ui/start.ps1`; you can start the UI by hand without it |
