@@ -42,6 +42,8 @@ internal sealed partial class Translator
     private readonly Stack<string> _catchVars = new();
     private readonly Stack<string> _nullTemps = new();
     private int _counter;
+    private readonly Dictionary<string, int> _typePlaceholders = new(StringComparer.Ordinal);   // unmapped library types used as types -> type arity
+    private List<string>? _stubOnFail;   // set by a lowering once its stub is known: an Unsupported construct in the body then yields this stub, not a bare comment
     private readonly HashSet<string> _placeholders = new(StringComparer.Ordinal);
 
     public Translator(Compilation compilation, SyntaxTree tree, BclRules rules, ServerRules? server, Dictionary<SyntaxTree, string> treePaths)
@@ -66,6 +68,12 @@ internal sealed partial class Translator
     private void Pending(string line)
     {
         if (!_pending.Contains(line)) _pending.Add(line);
+    }
+
+    /// <summary>A variable declared in front of the statement (out variables, pattern bindings); the same declaration is written once.</summary>
+    private void Hoist(string declaration)
+    {
+        if (!_hoisted.Contains(declaration)) _hoisted.Add(declaration);
     }
 
     private static readonly HashSet<string> Reserved = new(StringComparer.Ordinal)
@@ -233,6 +241,7 @@ internal sealed partial class Translator
         if (IsInSource(n)) return TypeName(n) + TypeArgs(n, Ts);
         if (_rules.Types.TryGetValue(key, out var mapped)) return mapped + TypeArgs(n, Ts);
         Issue($"unmapped type {key}");
+        _typePlaceholders[n.Name] = Math.Max(_typePlaceholders.GetValueOrDefault(n.Name), n.TypeArguments.Length);
         return n.Name + TypeArgs(n, Ts);
     }
 
@@ -331,6 +340,14 @@ internal sealed partial class Translator
     {
         var root = (CompilationUnitSyntax)_tree.GetRoot();
         Walk(root.Members);
+        if (_typePlaceholders.Count > 0)
+        {
+            var lines = new List<string> { "// TODO: wire to real API — library types without a mapping, used as types only (typed any):" };
+            foreach (var (name, arity) in _typePlaceholders.OrderBy(k => k.Key, StringComparer.Ordinal))
+                lines.Add($"type {name}{(arity == 0 ? "" : "<" + string.Join(", ", Enumerable.Range(0, arity).Select(i => $"T{i} = any")) + ">")} = any;");
+            lines.Add("");
+            Chunks.Insert(0, new Chunk { Lines = lines });
+        }
     }
 
     private void Walk(SyntaxList<MemberDeclarationSyntax> members)
@@ -353,12 +370,12 @@ internal sealed partial class Translator
     {
         var mr = new MemberReport { File = _file, Type = owner, Member = name };
         _member = mr;
-        _hoisted = new(); _pending = new(); _this = "this"; _catchVars.Clear(); _nullTemps.Clear();
+        _hoisted = new(); _pending = new(); _this = "this"; _catchVars.Clear(); _nullTemps.Clear(); _stubOnFail = null;
         List<string> lines, stub;
         try { (lines, stub) = build(); }
         catch (Unsupported u)
         {
-            lines = CommentOut(node, u.Message);
+            lines = _stubOnFail is null ? CommentOut(node, u.Message) : _stubOnFail.Select(l => l.Replace("see TRANSPILE_REPORT.md", u.Message)).ToList();
             stub = lines;
             mr.Status = MemberStatus.NotTranslated;
             mr.Issues.Add(u.Message);

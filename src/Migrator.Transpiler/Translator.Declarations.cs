@@ -14,14 +14,6 @@ internal sealed partial class Translator
         {
             case EnumDeclarationSyntax e: LowerEnum(e); break;
             case DelegateDeclarationSyntax d: LowerDelegate(d); break;
-            case RecordDeclarationSyntax r:
-            {
-                var mr = new MemberReport { File = _file, Type = r.Identifier.ValueText, Member = "<record>", Status = MemberStatus.NotTranslated };
-                mr.Issues.Add("record types are not supported");
-                Reports.Add(mr);
-                Chunks.Add(new Chunk { Lines = CommentOut(r, "record types are not supported") });
-                break;
-            }
             case TypeDeclarationSyntax t: LowerClassLike(t); break;
         }
     }
@@ -54,7 +46,7 @@ internal sealed partial class Translator
         var parts = new List<string>();
         foreach (var p in tps)
         {
-            var constraints = p.ConstraintTypes.Select(Ts).Where(c => c != "unknown").ToList();
+            var constraints = p.ConstraintTypes.Where(c => !(c is INamedTypeSymbol cn && _rules.Implementable.Contains(TypeKey(cn)))).Select(Ts).Where(c => c != "unknown").ToList();
             parts.Add(constraints.Count == 0 ? p.Name : $"{p.Name} extends {string.Join(" & ", constraints)}");
         }
         return parts.Count == 0 ? "" : "<" + string.Join(", ", parts) + ">";
@@ -83,12 +75,13 @@ internal sealed partial class Translator
         }
         else
         {
-            if (sym.BaseType is { } b && b.SpecialType is not (SpecialType.System_Object or SpecialType.System_ValueType or SpecialType.System_Enum)) head.Append(" extends ").Append(b is IErrorTypeSymbol { Name.Length: > 0 } ? b.Name : Ts(b));
+            if (sym.BaseType is { } b && b.SpecialType is not (SpecialType.System_Object or SpecialType.System_ValueType or SpecialType.System_Enum)) head.Append(" extends ").Append(b is IErrorTypeSymbol { Name.Length: > 0 } || !IsInSource(b) && !_rules.Types.ContainsKey(TypeKey(b)) ? b.Name : Ts(b));
             var impl = sym.Interfaces.Where(i => IsInSource(i) || _rules.Implementable.Contains(TypeKey(i))).Select(Ts).ToList();
             if (impl.Count > 0) head.Append(" implements ").Append(string.Join(", ", impl));
         }
         head.Append(" {");
-        if (!isInterface && sym.BaseType is IErrorTypeSymbol eb && eb.Name.Length > 0 && _placeholders.Add(eb.Name))
+        if (!isInterface && sym.BaseType is { } eb && eb.Name.Length > 0 && eb.SpecialType is not (SpecialType.System_Object or SpecialType.System_ValueType or SpecialType.System_Enum)
+            && (eb is IErrorTypeSymbol || !IsInSource(eb) && !_rules.Types.ContainsKey(TypeKey(eb))) && _placeholders.Add(eb.Name))
         {
             // a base class that is not part of the input (a framework or library type): an open placeholder keeps the rest compiling
             _member.Issues.Add($"base class {eb.Name} is not part of the input: open placeholder, inherited members are untyped");
@@ -104,6 +97,8 @@ internal sealed partial class Translator
         if (_member.Issues.Count > 0) { _member.Status = MemberStatus.Partial; Reports.Add(_member); }
         Chunks.Add(new Chunk { Lines = headerLines });
 
+        if (t is RecordDeclarationSyntax { ParameterList: not null } rec) LowerRecordPrimary(rec, sym, name);
+
         var nested = new List<MemberDeclarationSyntax>();
         foreach (var part in parts)
             foreach (var m in part.Members)
@@ -114,6 +109,34 @@ internal sealed partial class Translator
 
         Chunks.Add(new Chunk { Lines = new List<string> { "}", "" } });
         foreach (var n in nested) LowerType(n);
+    }
+
+    /// <summary>`record R(int A, string B)`: a readonly property and constructor parameter per positional parameter, value equality.</summary>
+    private void LowerRecordPrimary(RecordDeclarationSyntax r, INamedTypeSymbol sym, string name)
+    {
+        EmitMember(name, ".ctor (record)", r, () =>
+        {
+            var declared = r.Members.OfType<PropertyDeclarationSyntax>().Select(p => p.Identifier.ValueText).ToHashSet();
+            var ps = r.ParameterList!.Parameters.Select(p => (Syntax: p, Sym: (IParameterSymbol)_model.GetDeclaredSymbol(p)!)).ToList();
+            var lines = new List<string>();
+            foreach (var (_, s) in ps)
+                if (!declared.Contains(s.Name)) lines.Add($"public readonly {s.Name}: {Ts(s.Type)};");
+            var pars = string.Join(", ", ps.Select(x => $"{Id(x.Sym.Name)}: {Ts(x.Sym.Type)}" + (x.Syntax.Default is not null ? " = " + ExConv(x.Syntax.Default.Value) : "")));
+            lines.Add($"public constructor({pars}) {{");
+            if (sym.BaseType is { } bt && bt.SpecialType is not (SpecialType.System_Object or SpecialType.System_ValueType))
+            {
+                var pcb = r.BaseList?.Types.OfType<PrimaryConstructorBaseTypeSyntax>().FirstOrDefault();
+                var baseArgs = pcb is null ? "" : string.Join(", ", Args(pcb.ArgumentList.Arguments, _model.GetSymbolInfo(pcb).Symbol as IMethodSymbol));
+                lines.Add($"  super({baseArgs});");
+            }
+            foreach (var (_, s) in ps)
+                lines.Add(declared.Contains(s.Name) ? $"  // {s.Name}: explicitly declared property, set by its initializer" : $"  this.{s.Name} = {Id(s.Name)};");
+            lines.Add("}");
+            var eq = string.Join(" && ", new[] { $"o instanceof {name}" }.Concat(ps.Select(x => $"csEquals(this.{x.Sym.Name}, (o as {name}).{x.Sym.Name})")));
+            lines.Add($"public Equals(o: unknown): boolean {{ return {eq}; }}");
+            var stub = new List<string> { $"public constructor({pars}) {{", "  // TODO: not translated — see TRANSPILE_REPORT.md", "}" };
+            return (Flush(lines), stub);
+        });
     }
 
     private static string TypeParamNames(INamedTypeSymbol sym) => sym.TypeParameters.Length == 0 ? "" : "<" + string.Join(", ", sym.TypeParameters.Select(p => p.Name)) + ">";
@@ -168,7 +191,7 @@ internal sealed partial class Translator
             {
                 var lines = new List<string>();
                 if (IsInternalAccess(fs)) lines.Add("/** @internal */");
-                var mods = Access(fs) + (fs.IsStatic || fs.IsConst ? "static " : "") + (fs.IsReadOnly || fs.IsConst ? "readonly " : "");
+                var mods = Access(fs) + (fs.IsStatic || fs.IsConst ? "static " : "") + (fs.IsConst || fs.IsReadOnly && !(fs.IsStatic && v.Initializer is null) ? "readonly " : "");   // a static readonly set in the static constructor cannot be readonly in TypeScript
                 var type = Ts(fs.Type);
                 var init = v.Initializer is not null ? ExConv(v.Initializer.Value) : Default(fs.Type);
                 lines.Add($"{mods}{fs.Name}: {type} = {init};");
@@ -206,7 +229,7 @@ internal sealed partial class Translator
             var acc = isInterface ? "" : Access(ps);
             var getter = p.AccessorList?.Accessors.FirstOrDefault(a => a.IsKind(SyntaxKind.GetAccessorDeclaration));
             var setter = p.AccessorList?.Accessors.FirstOrDefault(a => a.IsKind(SyntaxKind.SetAccessorDeclaration) || a.IsKind(SyntaxKind.InitAccessorDeclaration));
-            var stubField = new List<string> { "// TODO: not translated — compile error, see TRANSPILE_REPORT.md", $"{acc}{stat}{ps.Name}: unknown = null;" };
+            var stubField = new List<string> { "// TODO: not translated — compile error, see TRANSPILE_REPORT.md", isInterface ? $"{ps.Name}: unknown;" : $"{acc}{stat}{ps.Name}: unknown = null;" };
 
             if (isInterface)
             {
@@ -295,7 +318,7 @@ internal sealed partial class Translator
     }
 
     // ---------- methods, constructors, operators ----------
-    private string Params(SeparatedSyntaxList<ParameterSyntax> list)
+    private string Params(SeparatedSyntaxList<ParameterSyntax> list, bool bodiless = false)
     {
         var parts = new List<string>();
         foreach (var p in list)
@@ -304,6 +327,7 @@ internal sealed partial class Translator
             var name = Id(ps.Name);
             var type = ps.RefKind is RefKind.Ref or RefKind.Out ? $"Ref<{Ts(ps.Type)}>" : Ts(ps.Type);
             if (ps.IsParams) { parts.Add($"...{name}: {type}"); continue; }
+            if (bodiless && p.Default is not null) { parts.Add($"{name}?: {type}"); continue; }   // interface / abstract: no initializers
             var def = p.Default is not null ? " = " + ExConv(p.Default.Value) : "";
             parts.Add($"{name}: {type}{def}");
         }
@@ -322,7 +346,8 @@ internal sealed partial class Translator
         var isAsync = m.Modifiers.Any(SyntaxKind.AsyncKeyword);
         var iter = HasYield(m.Body);
         var typeParams = TypeParams(ms.TypeParameters);
-        var pars = Params(m.ParameterList.Parameters);
+        var bodiless = m.Body is null && m.ExpressionBody is null;
+        var pars = Params(m.ParameterList.Parameters, bodiless);
         string ret;
         if (iter) ret = ms.ReturnType is INamedTypeSymbol { TypeArguments.Length: 1 } rn ? $"CsList<{Ts(rn.TypeArguments[0])}>" : "CsList<unknown>";
         else ret = isAsync && ms.ReturnType.SpecialType == SpecialType.System_Void ? "Promise<void>" : Ts(ms.ReturnType);
@@ -338,11 +363,13 @@ internal sealed partial class Translator
         stub.Add("  throw new NotSupportedException(\"not transpiled\");");
         stub.Add("}");
 
-        if (m.Body is null && m.ExpressionBody is null)
+        if (bodiless)
         {
+            if (!inInterface && !ms.IsAbstract) throw new Unsupported("method without a body (partial or extern)");
             lines.Add(head + ";");
-            return (lines, stub);
+            return (lines, lines);
         }
+        _stubOnFail = stub;
 
         lines.Add(head + " {");
         if (iter)
@@ -372,11 +399,12 @@ internal sealed partial class Translator
     {
         var pars = Params(op.ParameterList.Parameters);
         var head = $"{Access(ms)}static {ms.Name}({pars}): {Ts(ms.ReturnType)}";
+        _stubOnFail = new List<string> { head + " {", "  // TODO: not translated — see TRANSPILE_REPORT.md", "  throw new NotSupportedException(\"not transpiled\");", "}" };
         var lines = new List<string> { head + " {" };
         if (op.ExpressionBody is not null) lines.AddRange(Indent(Flush(new List<string> { "return " + ExConv(op.ExpressionBody.Expression) + ";" })));
         else lines.AddRange(Indent(BlockInner(op.Body!)));
         lines.Add("}");
-        var stub = new List<string> { head + " {", "  throw new NotSupportedException(\"not transpiled\");", "}" };
+        var stub = new List<string> { head + " {", "  // TODO: not translated — see TRANSPILE_REPORT.md", "  throw new NotSupportedException(\"not transpiled\");", "}" };
         return (lines, stub);
     }
 

@@ -18,9 +18,11 @@ internal sealed partial class Translator
         if (ms is null || ps.IsDefaultOrEmpty && list.Count > 0)
             return list.Select(a => ArgText(a, null)).ToList();
 
-        // named arguments: place by parameter position, fill gaps with undefined
+        // named arguments: place by parameter position, fill gaps with undefined; `params` extras stay separate arguments (rest parameter)
+        var hasParams = inSource && ps.Length > 0 && ps[^1].IsParams;
+        var arrayPassed = hasParams && IsParamsArrayPassed(list, ps);
         var slots = new string?[Math.Max(ps.Length, list.Count)];
-        var extras = new List<string>();
+        var tail = new List<string>();
         var position = 0;
         var anyNamed = list.Any(a => a.NameColon is not null);
         foreach (var a in list)
@@ -34,23 +36,18 @@ internal sealed partial class Translator
             else idx = position;
             position = idx + 1;
             var p = idx < ps.Length ? ps[idx] : (ps.Length > 0 ? ps[^1] : null);
-            if (inSource && ps.Length > 0 && ps[^1].IsParams && idx >= ps.Length - 1 && !IsParamsArrayPassed(list, ps))
-                extras.Add(ArgText(a, p is { IsParams: true } ? null : p));
+            if (hasParams && idx >= ps.Length - 1)
+            {
+                var text = ArgText(a, null);
+                tail.Add(arrayPassed ? "..." + text : text);
+            }
             else slots[idx] = ArgText(a, p);
         }
 
         var result = new List<string>();
-        var count = anyNamed ? ps.Length : Math.Min(slots.Length, ps.Length == 0 ? slots.Length : Math.Max(ps.Length, list.Count));
-        for (var i = 0; i < count && i < slots.Length; i++)
-        {
-            if (inSource && ps.Length > 0 && ps[^1].IsParams && i == ps.Length - 1 && extras.Count > 0 && !IsParamsArrayPassed(list, ps)) break;
-            result.Add(slots[i] ?? "undefined");
-        }
-        if (inSource && ps.Length > 0 && ps[^1].IsParams && !IsParamsArrayPassed(list, ps))
-        {
-            while (result.Count > ps.Length - 1) result.RemoveAt(result.Count - 1);
-            result.Add("[" + string.Join(", ", extras) + "]");
-        }
+        var fixedCount = hasParams ? ps.Length - 1 : (anyNamed ? ps.Length : Math.Min(slots.Length, list.Count));
+        for (var i = 0; i < fixedCount && i < slots.Length; i++) result.Add(slots[i] ?? "undefined");
+        result.AddRange(tail);
         // trailing undefined are redundant
         while (result.Count > 0 && result[^1] == "undefined") result.RemoveAt(result.Count - 1);
         return result;
@@ -76,7 +73,7 @@ internal sealed partial class Translator
                 {
                     var type = _model.GetTypeInfo(de).Type;
                     var name = Id(sv.Identifier.ValueText);
-                    _hoisted.Add($"let {name}: {Ts(type)};");
+                    Hoist($"let {name}: {Ts(type)};");
                     return $"csRef(() => {name}, ($v) => {{ {name} = $v; }})";
                 }
                 throw new Unsupported("out argument designation");
@@ -112,7 +109,9 @@ internal sealed partial class Translator
         var name = isCtor ? ".ctor" : sym.Name;
         var isCall = sym is IMethodSymbol;
         var template = _rules.Member(key, name, args.Count, lastEnum);
-        if (template is null && key is "System.Enum" or "System.ValueType") template = _rules.Member("System.Object", name, args.Count, lastEnum);
+        // members every object has (ToString, Equals, GetHashCode, GetType) may be redeclared on a library type: the object rule still applies
+        if (template is null && !sym.IsStatic && name is "ToString" or "Equals" or "GetHashCode" or "GetType" && !(_rules.Types.ContainsKey(key) && key is "System.Text.StringBuilder"))
+            template = _rules.Member("System.Object", name, args.Count, lastEnum);
         if (template is not null) return Apply(template, recv, args);
 
         var mapped = _rules.Types.TryGetValue(key, out var m) ? m : null;

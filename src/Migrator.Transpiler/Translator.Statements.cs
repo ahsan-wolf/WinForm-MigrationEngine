@@ -230,30 +230,50 @@ internal sealed partial class Translator
             _catchVars.Push("$e");
             try
             {
+                var anyFilter = t.Catches.Any(c => c.Filter is not null);
                 var first = true;
                 var closed = false;
+                var label = "$c" + (++_counter);
+                if (anyFilter) lines.Add($"  {label}: {{");
                 foreach (var c in t.Catches)
                 {
-                    if (c.Filter is not null) throw new Unsupported("exception filter (when)");
                     var typeSym = c.Declaration is not null ? _model.GetTypeInfo(c.Declaration.Type).Type : null;
                     var catchAll = typeSym is null || typeSym.SpecialType == SpecialType.System_Object || TypeKey((INamedTypeSymbol)typeSym) == "System.Exception";
+                    var nm = c.Declaration?.Identifier.ValueText is { Length: > 0 } n0 ? Id(n0) : null;
                     var body = new List<string>();
-                    if (c.Declaration?.Identifier.ValueText is { Length: > 0 } nm) body.Add($"const {Id(nm)} = $x;");
+                    if (anyFilter)
+                    {
+                        // labeled block: each clause in order, a matching filter leaves the block, no match rethrows
+                        if (nm is not null) body.Add($"const {nm} = $x as {(catchAll ? "Exception" : Ts(typeSym))};");
+                        if (c.Filter is not null)
+                        {
+                            body.Add($"if ({Ex(c.Filter.FilterExpression)}) {{");
+                            body.AddRange(Indent(BlockInner(c.Block)));
+                            body.Add($"  break {label};");
+                            body.Add("}");
+                        }
+                        else { body.AddRange(BlockInner(c.Block)); body.Add($"break {label};"); }
+                        lines.Add($"    if ({(catchAll ? "true" : $"$x instanceof {Ts(typeSym)}")}) {{");
+                        lines.AddRange(Indent(Indent(Indent(body))));
+                        lines.Add("    }");
+                        if (catchAll && c.Filter is null) closed = true;
+                        continue;
+                    }
+                    if (nm is not null) body.Add($"const {nm} = $x;");
                     body.AddRange(BlockInner(c.Block));
                     if (catchAll)
                     {
                         if (first) lines.AddRange(Indent(body));
-                        else { lines.Add("  } else {"); lines.AddRange(Indent(body)); }
-                        closed = !first;
-                        if (!first) lines.Add("  }");
-                        else closed = true;
+                        else { lines.Add("  } else {"); lines.AddRange(Indent(Indent(body))); lines.Add("  }"); }
+                        closed = true;
                         break;
                     }
                     lines.Add((first ? "  if (" : "  } else if (") + $"$x instanceof {Ts(typeSym)}) {{");
-                    lines.AddRange(Indent(body));
+                    lines.AddRange(Indent(Indent(body)));
                     first = false;
                 }
-                if (!closed) { lines.Add("  } else {"); lines.Add("    throw $e;"); lines.Add("  }"); }
+                if (anyFilter) { if (!closed) lines.Add("    throw $e;"); lines.Add("  }"); }
+                else if (!closed) { lines.Add("  } else {"); lines.Add("    throw $e;"); lines.Add("  }"); }
             }
             finally { _catchVars.Pop(); }
         }

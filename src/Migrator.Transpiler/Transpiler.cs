@@ -93,7 +93,9 @@ public static class Transpiler
             foreach (var d in t.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).Take(20))
                 result.Diagnostics.Add($"{t.FilePath}: {d.GetMessage()} {d.Location.GetLineSpan().StartLinePosition}");
 
-        var compilation = CSharpCompilation.Create("Transpile", trees, References(), new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+        // the implicit usings of an SDK-style project (ImplicitUsings) are not in the files: add them as a hidden tree (not translated, not written)
+        var implicitUsings = CSharpSyntaxTree.ParseText("global using System; global using System.Collections.Generic; global using System.IO; global using System.Linq; global using System.Net.Http; global using System.Threading; global using System.Threading.Tasks;", parseOptions, "$implicit.cs");
+        var compilation = CSharpCompilation.Create("Transpile", trees.Append(implicitUsings), References(), new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
         var treePaths = trees.ToDictionary(t => t, t => OutPath(t.FilePath));
 
         var outputs = new List<FileOutput>();

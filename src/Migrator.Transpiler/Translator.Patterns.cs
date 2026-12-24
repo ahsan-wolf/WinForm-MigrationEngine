@@ -26,6 +26,7 @@ internal sealed partial class Translator
             case SpecialType.System_Boolean: return $"typeof {subj} === \"boolean\"";
             case SpecialType.System_DateTime: return $"{subj} instanceof Date";
         }
+        if (IsIntegral(t) && t.SpecialType != SpecialType.System_Char) return $"(typeof {subj} === \"number\" && Number.isInteger({subj}))";   // int vs double cannot be told apart at run time: a whole number counts as int
         if (IsNumeric(t) || t.TypeKind == TypeKind.Enum) return $"typeof {subj} === \"number\"";
         if (t is not INamedTypeSymbol n) return $"{subj} != null";
         if (n.TypeKind == TypeKind.Delegate) return $"typeof {subj} === \"function\"";
@@ -65,7 +66,7 @@ internal sealed partial class Translator
         if (d is not SingleVariableDesignationSyntax sv) return "";
         var name = Id(sv.Identifier.ValueText);
         var type = _model.GetDeclaredSymbol(sv) is ILocalSymbol ls ? ls.Type : t;
-        _hoisted.Add($"let {name}: {Ts(type)};");
+        Hoist($"let {name}: {Ts(type)};");
         return $" && (({name} = {subj} as {Ts(type)}), true)";
     }
 
@@ -99,7 +100,7 @@ internal sealed partial class Translator
                 {
                     var name = Id(sv.Identifier.ValueText);
                     var lt = (_model.GetDeclaredSymbol(sv) as ILocalSymbol)?.Type ?? type;
-                    _hoisted.Add($"let {name}: {Ts(lt)};");
+                    Hoist($"let {name}: {Ts(lt)};");
                     return $"(({name} = {subj}), true)";
                 }
                 return "true";

@@ -134,6 +134,8 @@ internal sealed partial class Translator
             case DefaultExpressionSyntax d: return Default(_model.GetTypeInfo(d.Type).Type);
             case IsPatternExpressionSyntax ip: return IsPattern(ip);
             case SwitchExpressionSyntax sw: return SwitchExpr(sw);
+            case WithExpressionSyntax w:
+                return $"Object.assign(csClone({Ex(w.Expression)}), {{ {string.Join(", ", w.Initializer.Expressions.Select(x => x is AssignmentExpressionSyntax { Left: IdentifierNameSyntax n } a ? $"{n.Identifier.ValueText}: {ExConv(a.Right)}" : throw new Unsupported("with initializer")))} }})";
             case TupleExpressionSyntax tu: return "[" + string.Join(", ", tu.Arguments.Select(a => ExConv(a.Expression))) + "]";
             case AwaitExpressionSyntax aw: return "await " + Wrap(aw.Expression, 15);
             case CheckedExpressionSyntax ck: return Ex(ck.Expression);

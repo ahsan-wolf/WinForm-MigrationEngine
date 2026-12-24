@@ -542,33 +542,39 @@ export function csFill<T, C extends { Add(v: T): unknown }>(c: C, items: T[]): C
 export function csFillDict<K, V>(d: CsDictionary<K, V>, pairs: Array<[K, V]>): CsDictionary<K, V> { for (const [k, v] of pairs) d.set_Item(k, v); return d; }
 
 function csKey(k: unknown): unknown { return k instanceof Date ? "\u0000d" + k.getTime() : k; }
+/** A string comparer given to a dictionary / set: StringComparer.OrdinalIgnoreCase -> "ignoreCase". */
+export type CsComparer = "ordinal" | "ignoreCase";
 export class CsDictionary<K, V> implements Iterable<CsKeyValuePair<K, V>> {
   private map = new Map<unknown, CsKeyValuePair<K, V>>();
-  constructor(src?: Iterable<CsKeyValuePair<K, V>> | number | null) { if (src && typeof src !== "number") for (const p of src) this.map.set(csKey(p.Key), new CsKeyValuePair(p.Key, p.Value)); }
+  private ci = false;
+  private k(x: unknown): unknown { return this.ci && typeof x === "string" ? x.toLowerCase() : csKey(x); }
+  constructor(src?: Iterable<CsKeyValuePair<K, V>> | number | CsComparer | null, cmp?: CsComparer) { this.ci = src === "ignoreCase" || cmp === "ignoreCase"; if (src && typeof src !== "number" && typeof src !== "string") for (const p of src) this.map.set(this.k(p.Key), new CsKeyValuePair(p.Key, p.Value)); }
   [Symbol.iterator](): Iterator<CsKeyValuePair<K, V>> { return [...this.map.values()][Symbol.iterator](); }
   get Count(): number { return this.map.size; }
   get Keys(): CsList<K> { return new CsList<K>([...this.map.values()].map((p) => p.Key)); }
   get Values(): CsList<V> { return new CsList<V>([...this.map.values()].map((p) => p.Value)); }
-  get_Item(k: K): V { const p = this.map.get(csKey(k)); if (!p) throw new KeyNotFoundException("The given key '" + csStr(k) + "' was not present in the dictionary."); return p.Value; }
-  set_Item(k: K, v: V): void { const p = this.map.get(csKey(k)); if (p) p.Value = v; else this.map.set(csKey(k), new CsKeyValuePair(k, v)); }
-  Add(k: K, v: V): void { if (this.map.has(csKey(k))) throw new ArgumentException("An item with the same key has already been added. Key: " + csStr(k)); this.map.set(csKey(k), new CsKeyValuePair(k, v)); }
-  TryAdd(k: K, v: V): boolean { if (this.map.has(csKey(k))) return false; this.map.set(csKey(k), new CsKeyValuePair(k, v)); return true; }
-  ContainsKey(k: K): boolean { return this.map.has(csKey(k)); }
+  get_Item(k: K): V { const p = this.map.get(this.k(k)); if (!p) throw new KeyNotFoundException("The given key '" + csStr(k) + "' was not present in the dictionary."); return p.Value; }
+  set_Item(k: K, v: V): void { const p = this.map.get(this.k(k)); if (p) p.Value = v; else this.map.set(this.k(k), new CsKeyValuePair(k, v)); }
+  Add(k: K, v: V): void { if (this.map.has(this.k(k))) throw new ArgumentException("An item with the same key has already been added. Key: " + csStr(k)); this.map.set(this.k(k), new CsKeyValuePair(k, v)); }
+  TryAdd(k: K, v: V): boolean { if (this.map.has(this.k(k))) return false; this.map.set(this.k(k), new CsKeyValuePair(k, v)); return true; }
+  ContainsKey(k: K): boolean { return this.map.has(this.k(k)); }
   ContainsValue(v: V): boolean { for (const p of this.map.values()) if (csEquals(p.Value, v)) return true; return false; }
-  TryGetValue(k: K, r: Ref<V>): boolean { const p = this.map.get(csKey(k)); if (!p) { r.value = undefined as unknown as V; return false; } r.value = p.Value; return true; }
-  GetValueOrDefault(k: K, d?: V): V { const p = this.map.get(csKey(k)); return p ? p.Value : (d as V); }
-  Remove(k: K): boolean { return this.map.delete(csKey(k)); }
+  TryGetValue(k: K, r: Ref<V>): boolean { const p = this.map.get(this.k(k)); if (!p) { r.value = undefined as unknown as V; return false; } r.value = p.Value; return true; }
+  GetValueOrDefault(k: K, d?: V): V { const p = this.map.get(this.k(k)); return p ? p.Value : (d as V); }
+  Remove(k: K): boolean { return this.map.delete(this.k(k)); }
   Clear(): void { this.map.clear(); }
   ToString(): string { return "System.Collections.Generic.Dictionary"; }
 }
 export class CsHashSet<T> implements Iterable<T> {
   private map = new Map<unknown, T>();
-  constructor(src?: Iterable<T> | null) { if (src) for (const x of src) this.map.set(csKey(x), x); }
+  private ci = false;
+  private k(x: unknown): unknown { return this.ci && typeof x === "string" ? x.toLowerCase() : csKey(x); }
+  constructor(src?: Iterable<T> | CsComparer | null, cmp?: CsComparer) { this.ci = src === "ignoreCase" || cmp === "ignoreCase"; if (src && typeof src !== "string") for (const x of src) this.map.set(this.k(x), x); }
   [Symbol.iterator](): Iterator<T> { return [...this.map.values()][Symbol.iterator](); }
   get Count(): number { return this.map.size; }
-  Add(v: T): boolean { if (this.map.has(csKey(v))) return false; this.map.set(csKey(v), v); return true; }
-  Contains(v: T): boolean { return this.map.has(csKey(v)); }
-  Remove(v: T): boolean { return this.map.delete(csKey(v)); }
+  Add(v: T): boolean { if (this.map.has(this.k(v))) return false; this.map.set(this.k(v), v); return true; }
+  Contains(v: T): boolean { return this.map.has(this.k(v)); }
+  Remove(v: T): boolean { return this.map.delete(this.k(v)); }
   Clear(): void { this.map.clear(); }
   UnionWith(o: Iterable<T>): void { for (const x of o) this.Add(x); }
   IntersectWith(o: Iterable<T>): void { const b = new CsHashSet<T>(o); for (const x of [...this]) if (!b.Contains(x)) this.Remove(x); }
