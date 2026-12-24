@@ -114,6 +114,7 @@ WinFormsMigrator/                         # standalone repo + solution (NOT insi
 ```
 Cli -> Engine -> (Source.* , Target.*) -> IR + IR.Contracts
 Target.React / Target.Angular -> Target.Core -> Engine   # the framework-neutral part lives once, in Target.Core
+Target.Core -> Migrator.Transpiler                        # only for `--translate transpiler` (text API, IMethodTranslator); the transpiler itself references nothing of ours
 Target.* -> ui-spec (read-only, as data)          # never imports ui-react/angular/html code
 ui-library/*  -> nothing from src/ (zero knowledge of IR, WinForms, or the engine)
 Source.* ✗ Target.*   Target.* ✗ Target.*   Source.* ✗ Source.*   (engines never reference each other)
@@ -361,7 +362,7 @@ Migration run steps: Analyze (find Designer/code-behind pairs, UserControls firs
 dotnet build WinFormsMigrator.sln
 dotnet run --project src/Migrator.Cli -- engines [--config engines.json]       # EXISTS: list engines that load
 dotnet run --project src/Migrator.Cli -- ir --source <path> --out <dir>      # EXISTS: IR only -> six files per unit + project.ir.json
-dotnet run --project src/Migrator.Cli -- migrate --source <path> --out <dir> [--target react-app] [--entry <form>] [--depth <n|all>] [--contract <contract.json>]... [--translate none|rules|llm] [--images <folder>] [--compile-gate]   # EXISTS: ir step + app into <out>/react-app; rules = deterministic C#->TS (llm tier planned)
+dotnet run --project src/Migrator.Cli -- migrate --source <path> --out <dir> [--target react-app] [--entry <form>] [--depth <n|all>] [--contract <contract.json>]... [--translate none|rules|llm|transpiler] [--images <folder>] [--compile-gate]   # EXISTS: ir step + app into <out>/react-app; rules = deterministic C#->TS (llm tier planned); transpiler = Migrator.Transpiler text API with the page rules as host, built-in rules as fallback
 dotnet run --project src/Migrator.Cli -- contract --assembly <dll> --out <dir>   # EXISTS: public API of a managed assembly from metadata only (never executed); use a git-ignored folder
 dotnet run --project src/Migrator.Cli -- backend --source <dir>... [--wsdl <dir>...] --out <dir>   # EXISTS: read-only survey of backend code (class libraries, ASMX) -> BACKEND_ANALYSIS.md; rules in rules/backend-patterns.json; git-ignored --out
 dotnet run --project src/Migrator.Cli -- migrate --source <path> --out <dir> --units all [--catalog] [--archetypes <rules.json>]   # EXISTS: also units no code opens; classifies grid/tree/menu/toolbar/list controls and writes the /modules catalog (react-app and angular-app)

@@ -79,6 +79,22 @@ is **not** translated to browser code. Instead:
 - WinForms forms: the generated pages come from `migrate`; the transpiler is for code that is not tied to controls. Control references in a form's
   code become `this.<control>` on an open placeholder base class (marked).
 
+## Text API (code as data) and the `--translate transpiler` mode
+
+Besides files, the transpiler takes **text**: the body of one member and the facts about its owner, the input a tool has when it keeps C# as data (the migration engine keeps method bodies in the IR).
+
+```csharp
+var session = new TextSession(new OwnerContext { Name = "Page", BaseType = "Form", Fields = {...}, Methods = {...} }, new TextOptions { Host = host });
+BodyResult r = session.TranslateBody(new MemberInput { Name = "Save", Parameters = {...}, Body = "{ ... }" });   // r.Lines = statement lines, no braces / signature
+session.TryTranslateExpression("new List<string>()", out var ts, out var reason);
+TranspilerRuntime.Source; TranspilerRuntime.ImportFor(code, "../lib/cs-runtime");   // the runtime text and the import line a piece of code needs
+```
+One session per owner (its fields and other methods are compiled once). In text mode a call, construction or name that the input does not declare ends **its statement** as a commented original + `// TODO: wire to real API` (`TextOptions.UnresolvedBecomesTodo`, default true; there are no placeholder declarations), and locals whose declaration failed poison the statements that use them.
+
+**Host.** `ITranspileHost` (all methods optional, null = "not mine") is asked first about statements, names, member accesses, invocations, assignments and creations; it answers with text, lines, a drop or a failure (`HostResult`). Standalone use needs none.
+
+**In the migration engine** (`migrate --translate transpiler`, default stays `rules`): `Migrator.Target.Core` offers the same surface as the built-in `MethodTranslator` (`IMethodTranslator`, picked by `MethodTranslatorFactory`) backed by `TextSession`. `WinFormsTranspileHost` hands every statement or expression that touches a control, dialog, project class, form, contract facade, field or the page's own functions to the built-in rules (so `vm.x`, `f.x`, `dialog.*`, `await` of async calls stay exactly as before); the rest is translated by the transpiler. Per method the built-in answer is used when it leaves fewer open items (data-access blocks stay one commented block); constants (initializers, defaults) go to the built-in rules first. The runtime is written to `src/lib/cs-runtime.ts` and imported only by pages that use it. The compile gate, report and markers work on the returned lines as before.
+
 ## Layout of the project
 
 `src/Migrator.Transpiler`: `Transpiler.cs` (public API, driver, compile gate, report) · `Translator*.cs` (partial class: core and naming, Declarations,
