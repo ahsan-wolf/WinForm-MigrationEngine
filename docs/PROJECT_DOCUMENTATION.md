@@ -33,6 +33,7 @@ Dependency rule: `Cli → Engine → (Source.*, Target.*) → IR`; engines never
 | `src/Migrator.Engine` | Host: contracts (`IEngine`, `ISourceEngine`, `ITargetEngine`, optional capabilities), `EngineLoader`/`EngineRegistry`, `SourceIrRunner` (per-unit failure isolation), `IrFileWriter`, IR projections, `WinNavigation`, assembly metadata reader, support IR model |
 | `src/Migrator.Source.WinForms` | Source engine: project analyzer, designer parser (Roslyn), extractors (control tree, members, semantics, workflows, navigation), `.resx` reader, layout projection, support-class extractor |
 | `src/Migrator.Target.React` | Target engine: spec catalog, page generator, layout deriver, naming, app writer, compile gate, contract-to-service emitter, rule translator, support-module emitter, report |
+| `src/Shared` | Vendored shared IR: `WebFormsMigrator.IR` (models), `.IR.Contracts`, `.Translation`, `statekit/src`; hand-synced from the WebFormsMigrator repo |
 | `src/Migrator.Cli` | Thin console (`engines`, `ir`, `contract`, `migrate`) and composition root |
 | `ui-library/ui-spec` | `controls.json` (control contract: WinForms types, props, events, a11y, examples) and `tokens.css` |
 | `ui-library/ui-react` | `@wfm/ui-react` 0.3.0 (36 WinForms-mapped controls, dialog service, `useWfModel`) |
@@ -96,7 +97,7 @@ One module (no import cycles; classes ordered so static initializers are valid):
 
 ## 6. UI library
 
-Independent packages with a single contract (`ui-spec`): identical component names (`WfButton`, ...), prop names and canonical events across frameworks; themeable through `--wf-*` CSS variables; accessible by default; versioned and additive. React is built (22 components: form, menu bar/items/separator, toolbar, status bar, panel, group box, split, label, button, text box, combo box, check box, progress, picture box, data grid, list view, context menu, dialog service, `useWfModel`, `WfUnsupported`). Angular and HTML+jQuery libraries are not started. Generated code never imports a third-party widget library directly.
+Independent packages with a single contract (`ui-spec`): identical component names (`WfButton`, ...), prop names and canonical events across frameworks; themeable through `--wf-*` CSS variables; accessible by default; versioned and additive. React is built (22 components: form, menu bar/items/separator, toolbar, status bar, panel, group box, split, label, button, text box, combo box, check box, progress, picture box, data grid, list view, context menu, dialog service, `useWfModel`, `WfUnsupported`). Angular and HTML+jQuery libraries are not started. Generated code never imports a third-party widget library directly. Generated apps carry their own copy: each run copies the needed packages to `<out>/ui-library/` and links the app to it (engine option `bundleUiLibrary`, default `true`; see USER_GUIDE and ENGINE_AUTHORING).
 
 ## 7. Quality gates and honesty
 

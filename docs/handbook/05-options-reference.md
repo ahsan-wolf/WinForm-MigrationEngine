@@ -58,6 +58,7 @@ Read-only survey of .NET Framework class libraries, ASMX services and WSDLs: ser
 | `rules/control-archetypes.json` | Name patterns and the input threshold that classify grid / tree / menu / toolbar / list controls | `archetypeRulesPath`, `--archetypes` |
 | `rules/backend-patterns.json` | What the backend survey looks for | `backend --rules` |
 | `ui-library/ui-spec/fallbacks.json` | The stand-in component for a control without one | |
+| `ui-library/` (the packages) | Copied into the generated output (`<out>/ui-library`) so the app is self-contained | target options `uiLibraryPath` (source) and `bundleUiLibrary` (default `true`) in `engines.json` |
 
 Extend a **copy** per project, keep it with the project (outside this repository), and never put application names in the repository's files.
 

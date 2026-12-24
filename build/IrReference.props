@@ -4,9 +4,10 @@
     Import from any project that needs them:
         <Import Project="$(MSBuildThisFileDirectory)..\..\build\IrReference.props" />
 
-    Default: ProjectReference to the copy vendored in src/Shared (copied from the WebFormsMigrator repo; re-sync by hand) (WebFormsMigrator.IR and
-    WebFormsMigrator.IR.Contracts). Nothing is copied. Override the checkout location with:
+    Default: ProjectReference to the copy vendored in src/Shared (WebFormsMigrator.IR, IR.Contracts and Translation, copied from the
+    WebFormsMigrator repo; re-sync by hand). Point at another checkout instead with:
         dotnet build -p:WebFormsMigratorRoot=<path to WebFormsMigrator checkout>
+    Or reference prebuilt assemblies with -p:SharedIrBinDir=<folder with the DLLs>.
     Once the packages are published to a feed, switch with:
         dotnet build -p:UseSharedIrPackages=true -p:SharedIrVersion=<x.y.z>
     No C# source changes are required either way (same namespaces).

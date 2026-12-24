@@ -19,9 +19,9 @@
 
 ## Shared IR reference
 `build/IrReference.props` is the only place that decides how projects consume `WebFormsMigrator.IR` and `WebFormsMigrator.IR.Contracts`.
-By default it ProjectReferences a sibling checkout of the real WebFormsMigrator repo (`..\..\MIgration Engine 2` relative to this repo);
-override with `-p:WebFormsMigratorRoot=<path>`. Nothing is copied. When the packages are on a feed, use
-`-p:UseSharedIrPackages=true -p:SharedIrVersion=<x.y.z>`. Our contracts use the real `IIrExtractor` (`Facet`, `Extract(context, PageIr)`)
+By default it ProjectReferences the copy vendored in `src/Shared` (`WebFormsMigrator.IR`, `.IR.Contracts`, `.Translation` and the `statekit` sources IR.Contracts embeds; synced by hand from the WebFormsMigrator repo);
+`-p:WebFormsMigratorRoot=<path>` points at another checkout, `-p:SharedIrBinDir=<folder>` at prebuilt DLLs. When the packages are on a feed, use
+`-p:UseSharedIrPackages=true -p:SharedIrVersion=<x.y.z>`. Changes to the vendored IR are additive and must be mirrored in the WebFormsMigrator repo. Our contracts use the real `IIrExtractor` (`Facet`, `Extract(context, PageIr)`)
 and `IIrGenerator` (`Target`, `Generate(PageIr, outputDirectory)`).
 
 ### Known schema gaps for WinForms (changes belong in the WebFormsMigrator repo, additive only)
@@ -236,3 +236,9 @@ dotnet run --project src/Migrator.Cli -- ir --source <winforms-folder> --out <di
 dotnet run --project src/Migrator.Cli -- migrate --source <dir> --out <dir> [--translate rules] [--compile-gate] [--contract <contract.json>] [--entry <form>] [--depth <n|all>]
 dotnet run --project src/Migrator.Cli -- contract --assembly <dll> --out <dir>      # public API from metadata only; use a git-ignored folder
 ```
+
+## UI library in the generated output
+Target engines (React, Angular) take the engine options `uiLibraryPath` (the framework package to link, source) and `bundleUiLibrary` (default `true`).
+With bundling, `UiLibraryBundle.Deploy` (`Migrator.Target.Core`) copies that package and its companions (`ui-core`, `data`, `ui-spec`; never `node_modules`) to `<out>/ui-library/`
+next to the app folder and the app writer links to the copy (`file:../ui-library/...` for React, tsconfig paths for Angular). The React app also aliases `@wfm/ui-core`
+(tsconfig `paths`, Vite `resolve.alias`) so the bundled library and the app share one copy. A new target implements `ITargetBackend.BundleUiLibrary` and passes the deployed path to its app writer.
