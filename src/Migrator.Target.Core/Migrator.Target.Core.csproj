@@ -8,6 +8,8 @@
     <!-- Framework-neutral part of every target engine: IR folder loading, ui-spec catalog, C# -> TypeScript translation, contract services, naming, layout, icons.
          Targets reference this project; they never reference each other (CLAUDE.md 2.1). -->
     <ProjectReference Include="..\Migrator.Engine\Migrator.Engine.csproj" />
+    <!-- Translate option transpiler: C# bodies are translated by the standalone transpiler through its text API (TextSession). -->
+    <ProjectReference Include="..\Migrator.Transpiler\Migrator.Transpiler.csproj" />
   </ItemGroup>
 
   <ItemGroup>

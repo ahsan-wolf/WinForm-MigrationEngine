@@ -147,6 +147,9 @@ public sealed class PageScope
     public bool IsModule { get; init; }
     public string OwnerName { get; init; } = "";
 
+    /// <summary>`--translate transpiler`: bodies are translated by Migrator.Transpiler (text API) with a page host; the built-in translator stays the default and the fallback.</summary>
+    public bool UseTranspiler { get; init; }
+
     /// <summary>Windows-specific APIs to bypass (data file); null disables bypassing.</summary>
     public BypassRules? Bypass { get; init; }
 

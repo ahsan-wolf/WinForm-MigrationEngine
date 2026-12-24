@@ -75,7 +75,8 @@ public sealed class ProjectGenerator
         }
 
         // "llm" runs the rules first; the model tier itself is a later phase, so today it behaves like "rules".
-        var translate = options.Translate.Equals("rules", StringComparison.OrdinalIgnoreCase) || options.Translate.Equals("llm", StringComparison.OrdinalIgnoreCase);
+        var translate = options.Translate.Equals("rules", StringComparison.OrdinalIgnoreCase) || options.Translate.Equals("llm", StringComparison.OrdinalIgnoreCase)
+                        || options.Translate.Equals("transpiler", StringComparison.OrdinalIgnoreCase);
         var generated = new HashSet<string>(scope.Keys);
         // The project's own non-UI classes become src/support/index.ts; their names are valid types in every translated page.
         var vocabulary = new ContractVocabulary(contracts.FirstOrDefault());
@@ -87,7 +88,7 @@ public sealed class ProjectGenerator
             supportRegistry.ColorAsync(vocabulary, apiClasses);
         }
         var env = translate
-            ? new TranslationEnv { Vocabulary = vocabulary, Components = components, Units = ir.Units, Generated = generated, Support = supportRegistry, Resources = new ResourceImages(ir.Resources, options.ImagesFolder), UiLibraryPackage = _backend.UiLibraryPackage, Bypass = BypassRules.Load(_backend.BypassRulesPath), ServerBound = serverRules, ApiClasses = apiClasses }
+            ? new TranslationEnv { Vocabulary = vocabulary, Components = components, Units = ir.Units, Generated = generated, Support = supportRegistry, Resources = new ResourceImages(ir.Resources, options.ImagesFolder), UiLibraryPackage = _backend.UiLibraryPackage, Bypass = BypassRules.Load(_backend.BypassRulesPath), ServerBound = serverRules, ApiClasses = apiClasses, UseTranspiler = options.Translate.Equals("transpiler", StringComparison.OrdinalIgnoreCase) }
             : null;
         SupportBuild? support = null;
         if (env is not null && supportRegistry is not null)
@@ -138,6 +139,7 @@ public sealed class ProjectGenerator
                     .OrderBy(e => e.Archetype).ThenBy(e => e.Unit, StringComparer.Ordinal).ToList()
                 : new List<CatalogEntry>();
             if (apiClasses.Count > 0) OutputFiles.Put(outputDirectory, "src/lib/api.ts", ApiClientRuntime.Source, result.Files);
+            if (env?.UseTranspiler == true) OutputFiles.Put(outputDirectory, "src/lib/cs-runtime.ts", Migrator.Transpiler.TranspilerRuntime.Source, result.Files);
             _backend.WriteApp(outputDirectory, "migrated-" + Naming.Camel(Naming.StripPrefix(entry)).ToLowerInvariant(), entryComponent,
                 _backend.BundleUiLibrary ? UiLibraryBundle.Deploy(_backend.UiLibraryPath, outputDirectory) : Path.GetFullPath(_backend.UiLibraryPath), result.Files, favicon, catalog, apiClasses.Count > 0);
         }

@@ -35,6 +35,7 @@ internal static class SupportTranslator
                 Generated = env.Generated,
                 Support = registry.Classes,
                 Bypass = env.Bypass,
+                UseTranspiler = env.UseTranspiler,
                 ServerBound = env.ServerBound,
                 ApiClasses = env.ApiClasses,
                 Output = output
@@ -61,6 +62,7 @@ internal static class SupportTranslator
         if (Regex.IsMatch(code, @"\bapi\.(call|callStatic)\b")) header.Add("import { api } from '../lib/api';");
         var csharpHelpers = CsharpRuntime.Helpers.Where(h => Regex.IsMatch(code, $@"\b{h}\(")).ToList();
         if (csharpHelpers.Count > 0) header.Add($"import {{ {string.Join(", ", csharpHelpers)} }} from '../lib/csharp';");
+        if (Migrator.Transpiler.TranspilerRuntime.ImportFor(code, "../lib/cs-runtime") is { } transpilerRuntime) header.Add(transpilerRuntime);
         var uiImports = new List<string>();
         if (Regex.IsMatch(code, @"\bWfListItem\b")) uiImports.Add("type WfListItem");
         if (Regex.IsMatch(code, @"\bWfTreeNode\b")) uiImports.Add("type WfTreeNode");
@@ -121,7 +123,7 @@ internal static class SupportTranslator
             string? value = null;
             if (v.Value is not null)
             {
-                try { value = new MethodTranslator(scope, null, constantContext: true).TranslateConstant(v.Value); }
+                try { value = MethodTranslatorFactory.Create(scope, null, constantContext: true).TranslateConstant(v.Value); }
                 catch (Untranslatable) { }
             }
             lines.Add($"  {Member(v.Name)}{(value is null ? "" : $" = {value}")},");
@@ -227,7 +229,7 @@ internal static class SupportTranslator
         {
             try
             {
-                var constant = new MethodTranslator(scope, null, constantContext: true).TranslateConstant(m.Body!);
+                var constant = MethodTranslatorFactory.Create(scope, null, constantContext: true).TranslateConstant(m.Body!);
                 if (constant is "[]" or "{}" && !ts.Contains("unknown")) return $"{constant} as {ts}";
                 if (constant == "null")
                 {
@@ -409,7 +411,7 @@ internal static class SupportTranslator
             return translation;
         }
 
-        var translator = new MethodTranslator(scope, member);
+        var translator = MethodTranslatorFactory.Create(scope, member);
         body = translator.TranslateBody(out var top, out var fallbacks);
         body = PageTranslator.RenameUnusedLocals(body);   // addresses of demoted statements index this first-emission body
         body = LineDemotion.Apply(body, demotedLines ?? new HashSet<int>(), out var demotedCount);
