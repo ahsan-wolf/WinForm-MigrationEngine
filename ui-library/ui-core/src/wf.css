@@ -2,7 +2,16 @@
 
 .wf-form, .wf-form * , .wf-dialog, .wf-dialog * { box-sizing: border-box; }
 .wf-form { font: var(--wf-font-size) var(--wf-font-family); color: var(--wf-color-text); background: var(--wf-color-bg); display: flex; flex-direction: column; min-height: 100%; }
-.wf-form-title { font-size: 15px; margin: 0; padding: var(--wf-space-2) var(--wf-space-3); border-bottom: 1px solid var(--wf-color-border); }
+.wf-form-content { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.wf-form-min { min-height: 0; } .wf-form-min .wf-form-content { display: none; }
+.wf-form-max { position: fixed; inset: 0; z-index: 1000; overflow: auto; }
+/* Window caption (forms and dialogs): title left, minimize / maximize / close right. Sticky, so it stays put while the content scrolls. */
+.wf-caption { display: flex; align-items: center; justify-content: space-between; gap: var(--wf-space-3); position: sticky; top: 0; z-index: 5; flex: none; padding: var(--wf-space-1) var(--wf-space-2) var(--wf-space-1) var(--wf-space-3); background: var(--wf-color-surface, var(--wf-color-bg)); border-bottom: 1px solid var(--wf-color-border); font-weight: 600; user-select: none; }
+.wf-caption-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wf-caption-buttons { display: inline-flex; gap: 2px; flex: none; }
+.wf-caption-btn { border: 0; background: none; color: inherit; font: inherit; line-height: 1; width: 28px; height: 24px; cursor: pointer; border-radius: var(--wf-radius); }
+.wf-caption-btn:hover { background: var(--wf-color-hover); } .wf-caption-close:hover { background: var(--wf-color-danger, #b00020); color: #fff; }
+.wf-form-title { font-size: 15px; margin: 0; }
 
 .wf-label { color: var(--wf-color-text); }
 .wf-button { height: var(--wf-control-height); padding: 0 var(--wf-space-3); border: 1px solid var(--wf-color-border); border-radius: var(--wf-radius); background: var(--wf-color-surface); color: var(--wf-color-text); cursor: pointer; font: inherit; }
@@ -65,9 +74,11 @@ textarea.wf-textbox { height: auto; padding: var(--wf-space-1); }
 .wf-message-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; color: #fff; font-weight: 700; }
 .wf-message-info { background: var(--wf-color-accent, #316ac5); } .wf-message-question { background: var(--wf-color-accent, #316ac5); }
 .wf-message-warning { background: #e0a000; } .wf-message-error { background: var(--wf-color-danger, #b00020); }
-.wf-dialog { min-width: 320px; max-width: 90vw; max-height: 90vh; overflow: auto; background: var(--wf-color-bg); color: var(--wf-color-text); font: var(--wf-font-size) var(--wf-font-family); border: 1px solid var(--wf-color-border); border-radius: var(--wf-radius); box-shadow: var(--wf-shadow); }
-.wf-dialog-title { padding: var(--wf-space-2) var(--wf-space-3); border-bottom: 1px solid var(--wf-color-border); font-weight: 600; }
-.wf-dialog-title { display: flex; align-items: center; justify-content: space-between; gap: var(--wf-space-3); }
+.wf-dialog { min-width: 320px; max-width: 90vw; max-height: 90vh; overflow: hidden; background: var(--wf-color-bg); color: var(--wf-color-text); font: var(--wf-font-size) var(--wf-font-family); border: 1px solid var(--wf-color-border); border-radius: var(--wf-radius); box-shadow: var(--wf-shadow); }
+.wf-dialog[open] { display: flex; flex-direction: column; }
+.wf-dialog-content { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.wf-dialog-min { min-height: 0; } .wf-dialog-min .wf-dialog-content { display: none; }
+.wf-dialog-max { width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; margin: 0; border-radius: 0; }
 .wf-dialog-x { border: 0; background: none; color: inherit; font: inherit; font-size: 1.3em; line-height: 1; padding: 0 var(--wf-space-1); cursor: pointer; border-radius: var(--wf-radius); } .wf-dialog-x:hover { background: var(--wf-color-hover); }
 .wf-dialog-body { padding: var(--wf-space-3); } .wf-dialog-actions { display: flex; gap: var(--wf-space-2); justify-content: flex-end; margin-top: var(--wf-space-3); }
 

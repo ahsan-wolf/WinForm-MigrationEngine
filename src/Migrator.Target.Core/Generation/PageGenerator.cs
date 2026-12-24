@@ -1063,6 +1063,7 @@ public sealed partial class PageGenerator : IPageGenerator
         {
             "invert" => raw == "false" ? "disabled" : null,
             "bool" => raw == "true" ? prop.Name : null,
+            "falseOnly" => raw == "false" ? $"{prop.Name}={{false}}" : null, // a flag that defaults to true: emitted only when the designer turns it off
             "int" => int.TryParse(raw, out var n) ? $"{prop.Name}={{{n}}}" : null,
             _ => Attr(prop.Name, raw)
         };

@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { WfButton } from './Controls';
+import { WfCaptionBar, WfFrameContext, type WfCaptionFlags } from './Caption';
 
 type Render<T> = (close: (result?: T) => void) => ReactNode;
 
@@ -7,6 +8,9 @@ export type WfMessageIcon = 'info' | 'warning' | 'error' | 'question';
 export type WfMessageButtons = 'ok' | 'okCancel' | 'yesNo' | 'yesNoCancel' | 'retryCancel' | 'abortRetryIgnore';
 /** The DialogResult names MessageBox.Show returns. */
 export type WfDialogResult = 'OK' | 'Cancel' | 'Yes' | 'No' | 'Retry' | 'Abort' | 'Ignore';
+
+/** Options of `dialog.show`: the title and which caption buttons the dialog shows (a `WfForm` inside reports its own ControlBox / MinimizeBox / MaximizeBox). */
+export interface WfShowOptions extends WfCaptionFlags { title?: string }
 
 export interface WfMessageOptions { title?: string; buttons?: WfMessageButtons; icon?: WfMessageIcon; defaultButton?: WfDialogResult }
 
@@ -18,12 +22,12 @@ export interface WfDialogService {
   /** MessageBox.Show with any button set -> the DialogResult name; closing with Escape gives the Cancel/No/Ignore/OK result the button set allows. */
   message(message: string, options?: WfMessageOptions): Promise<WfDialogResult>;
   /** Form.ShowDialog(): resolves with whatever the content passes to `close` (DialogResult), or undefined when dismissed. */
-  show<T = void>(render: Render<T>, options?: { title?: string }): Promise<T | undefined>;
+  show<T = void>(render: Render<T>, options?: WfShowOptions): Promise<T | undefined>;
   /** this.Close() / DialogResult: closes the topmost dialog and resolves its `show` promise with `result`. Without an open dialog it calls the provider's `onRootClose` (if any). */
   close(result?: unknown): void;
 }
 
-interface Entry { key: number; title?: string; render: Render<unknown>; resolve: (value: unknown) => void }
+interface Entry { key: number; title?: string; flags?: WfCaptionFlags; render: Render<unknown>; resolve: (value: unknown) => void }
 
 const BUTTONS: Record<WfMessageButtons, { text: string; result: WfDialogResult }[]> = {
   ok: [{ text: 'OK', result: 'OK' }],
@@ -60,10 +64,10 @@ export function WfDialogProvider({ children, onRootClose }: WfDialogProviderProp
   }, []);
 
   const service = useMemo<WfDialogService>(() => {
-    const show = <T,>(render: Render<T>, options?: { title?: string }) =>
+    const show = <T,>(render: Render<T>, options?: WfShowOptions) =>
       new Promise<T | undefined>(resolve => {
         const key = ++counter.current;
-        setStack(s => [...s, { key, title: options?.title, render: render as Render<unknown>, resolve: resolve as (v: unknown) => void }]);
+        setStack(s => [...s, { key, title: options?.title, flags: options, render: render as Render<unknown>, resolve: resolve as (v: unknown) => void }]);
       });
 
     const message = (text: string, options: WfMessageOptions = {}) => {
@@ -76,7 +80,7 @@ export function WfDialogProvider({ children, onRootClose }: WfDialogProviderProp
             {BUTTONS[set].map((b, i) => <WfButton key={b.result} text={b.text} variant={(options.defaultButton ?? BUTTONS[set][0].result) === b.result || (!options.defaultButton && i === 0) ? 'primary' : 'default'} onClick={() => done(b.result)} />)}
           </div>
         </div>
-      ), { title: options.title }).then(r => r ?? DISMISS[set]);
+      ), { title: options.title, minimizeBox: false, maximizeBox: false }).then(r => r ?? DISMISS[set]);
     };
 
     const closeTop = (result?: unknown) => {
@@ -102,9 +106,17 @@ export function WfDialogProvider({ children, onRootClose }: WfDialogProviderProp
   );
 }
 
-/** A modal native <dialog>: the browser provides the top layer, focus containment and the backdrop; Escape asks the content to close with its dismiss result. */
+/**
+ * A modal native <dialog>: the browser provides the top layer, focus containment and the backdrop; Escape asks the content to close with its dismiss result.
+ * The caption (title, minimize, maximize, close) is fixed at the top and the content scrolls beneath it. Minimize collapses the dialog to its caption,
+ * maximize fills the viewport; both toggle back.
+ */
 function DialogFrame({ entry, onClose }: { entry: Entry; onClose: (value?: unknown) => void }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const [flags, setFlags] = useState<WfCaptionFlags>(entry.flags ?? {});
+  const [minimized, setMinimized] = useState(false);
+  const [maximized, setMaximized] = useState(false);
+  const frame = useMemo(() => ({ setFlags }), []);
 
   useEffect(() => {
     const dialog = ref.current;
@@ -119,12 +131,13 @@ function DialogFrame({ entry, onClose }: { entry: Entry; onClose: (value?: unkno
   }, [onClose]);
 
   return (
-    <dialog ref={ref} role="dialog" aria-modal="true" aria-label={entry.title ?? 'Dialog'} className="wf-dialog">
-      <header className="wf-dialog-title">
-        <span>{entry.title ?? ''}</span>
-        <button type="button" className="wf-dialog-x" aria-label="Close" title="Close" onClick={() => onClose()}>×</button>
-      </header>
-      {entry.render(onClose)}
+    <dialog ref={ref} role="dialog" aria-modal="true" aria-label={entry.title ?? 'Dialog'}
+            className={`wf-dialog${minimized ? ' wf-dialog-min' : ''}${maximized ? ' wf-dialog-max' : ''}`}>
+      <WfCaptionBar className="wf-dialog-title" title={entry.title} {...flags} minimized={minimized} maximized={maximized}
+                    onMinimize={() => { setMinimized(m => !m); setMaximized(false); }} onMaximize={() => { setMaximized(m => !m); setMinimized(false); }} onClose={() => onClose()} />
+      <WfFrameContext.Provider value={frame}>
+        <div className="wf-dialog-content">{entry.render(onClose)}</div>
+      </WfFrameContext.Provider>
     </dialog>
   );
 }
@@ -133,4 +146,9 @@ export function useWfDialog(): WfDialogService {
   const service = useContext(DialogContext);
   if (!service) throw new Error('useWfDialog must be used inside <WfDialogProvider>.');
   return service;
+}
+
+/** Like `useWfDialog`, but null outside a provider (a `WfForm` used by hand without one). */
+export function useWfDialogOptional(): WfDialogService | null {
+  return useContext(DialogContext);
 }

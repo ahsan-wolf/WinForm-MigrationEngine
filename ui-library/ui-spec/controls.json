@@ -12,9 +12,12 @@
       "props": [
         { "name": "title", "type": "string", "from": ["Text"] },
         { "name": "acceptButtonId", "type": "string", "from": ["AcceptButton"] },
-        { "name": "cancelButtonId", "type": "string", "from": ["CancelButton"] } ],
+        { "name": "cancelButtonId", "type": "string", "from": ["CancelButton"] },
+        { "name": "controlBox", "type": "boolean", "from": ["ControlBox"], "transform": "falseOnly" },
+        { "name": "minimizeBox", "type": "boolean", "from": ["MinimizeBox"], "transform": "falseOnly" },
+        { "name": "maximizeBox", "type": "boolean", "from": ["MaximizeBox"], "transform": "falseOnly" } ],
       "events": [ { "name": "load", "from": "Load", "react": "onLoad" } ],
-      "a11y": "Renders a landscape region labelled by title; Enter/Escape click the accept/cancel button by id.",
+      "a11y": "Renders a landscape region labelled by title with a sticky caption bar (minimize, maximize/restore, close; ControlBox/MinimizeBox/MaximizeBox = false hide them); Enter/Escape click the accept/cancel button by id.",
       "example": "<WfForm title=\"Navigator\" onLoad={handleLoad}>…</WfForm>" },
 
     { "name": "WfMenuBar", "winformsTypes": ["System.Windows.Forms.MenuStrip", "System.Windows.Forms.MainMenu"], "container": true,

@@ -11,6 +11,12 @@ export interface WfMessageOptions { title?: string; buttons?: WfMessageButtons; 
 /** What a dialog's content component can inject to close its own dialog with a result (the page itself uses `dialog.close(result)`). */
 export const WF_DIALOG_CLOSE = new InjectionToken<(result?: unknown) => void>('WF_DIALOG_CLOSE');
 
+/** Which caption buttons a window shows (WinForms ControlBox / MinimizeBox / MaximizeBox). All default to true. */
+export interface WfCaptionFlags { controlBox?: boolean; minimizeBox?: boolean; maximizeBox?: boolean }
+
+/** Provided inside a dialog: a `wf-form` in it reports its flags here instead of drawing a second caption. */
+export const WF_DIALOG_FRAME = new InjectionToken<{ setFlags(flags: WfCaptionFlags): void }>('WF_DIALOG_FRAME');
+
 const BUTTONS: Record<WfMessageButtons, { text: string; result: WfDialogResult }[]> = {
   ok: [{ text: 'OK', result: 'OK' }],
   okCancel: [{ text: 'OK', result: 'OK' }, { text: 'Cancel', result: 'Cancel' }],
@@ -68,7 +74,7 @@ export class WfDialogService {
   onRootClose?: () => void;
 
   /** Form.ShowDialog(): renders the component in a dialog; resolves with the result passed to `close`, or undefined when dismissed. */
-  show<T = void>(component: Type<unknown>, options?: { title?: string; inputs?: Record<string, unknown> }): Promise<T | undefined> {
+  show<T = void>(component: Type<unknown>, options?: WfCaptionFlags & { title?: string; inputs?: Record<string, unknown> }): Promise<T | undefined> {
     return new Promise<T | undefined>((resolve) => {
       const key = ++this.counter;
       const dialog = document.createElement('dialog');
@@ -77,28 +83,18 @@ export class WfDialogService {
       dialog.setAttribute('aria-modal', 'true');
       dialog.setAttribute('aria-label', options?.title ?? 'Dialog');
 
-      const header = document.createElement('header');
-      header.className = 'wf-dialog-title';
-      const title = document.createElement('span');
-      title.textContent = options?.title ?? '';
-      const x = document.createElement('button');
-      x.type = 'button';
-      x.className = 'wf-dialog-x';
-      x.setAttribute('aria-label', 'Close');
-      x.title = 'Close';
-      x.textContent = '×';
-      header.append(title, x);
+      const caption = this.caption(dialog, options?.title ?? '', { controlBox: options?.controlBox, minimizeBox: options?.minimizeBox, maximizeBox: options?.maximizeBox }, () => this.finish(key));
       const host = document.createElement('div');
-      dialog.append(header, host);
+      host.className = 'wf-dialog-content';
+      dialog.append(caption.header, host);
       document.body.appendChild(dialog);
 
       const close = (value?: unknown) => this.finish(key, value);
-      const injector = Injector.create({ providers: [{ provide: WF_DIALOG_CLOSE, useValue: close }], parent: this.environment });
+      const injector = Injector.create({ providers: [{ provide: WF_DIALOG_CLOSE, useValue: close }, { provide: WF_DIALOG_FRAME, useValue: { setFlags: caption.update } }], parent: this.environment });
       const ref = createComponent(component, { environmentInjector: this.environment, elementInjector: injector, hostElement: host });
       for (const [name, value] of Object.entries(options?.inputs ?? {})) ref.setInput(name, value);
       this.appRef.attachView(ref.hostView);
 
-      x.addEventListener('click', () => close());
       dialog.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
       if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
 
@@ -119,7 +115,7 @@ export class WfDialogService {
   /** MessageBox.Show with any button set -> the DialogResult name; closing with Escape gives the Cancel/No/Ignore/OK result the button set allows. */
   message(text: string, options: WfMessageOptions = {}): Promise<WfDialogResult> {
     const set = options.buttons ?? 'ok';
-    return this.show<WfDialogResult>(WfMessageBody, { title: options.title, inputs: { text, icon: options.icon, set, defaultButton: options.defaultButton } })
+    return this.show<WfDialogResult>(WfMessageBody, { title: options.title, minimizeBox: false, maximizeBox: false, inputs: { text, icon: options.icon, set, defaultButton: options.defaultButton } })
       .then((r) => r ?? DISMISS[set]);
   }
 
@@ -138,6 +134,47 @@ export class WfDialogService {
     const top = this.stack.at(-1);
     if (!top) { this.onRootClose?.(); return; }
     this.finish(top.key, result);
+  }
+
+  /** The window caption: title, minimize (collapse to the caption), maximize / restore (fill the viewport) and close; sticky via wf.css. */
+  private caption(dialog: HTMLDialogElement, text: string, initial: WfCaptionFlags, onClose: () => void): { header: HTMLElement; update: (flags: WfCaptionFlags) => void } {
+    const header = document.createElement('header');
+    header.className = 'wf-caption wf-dialog-title';
+    const title = document.createElement('span');
+    title.className = 'wf-caption-title';
+    title.textContent = text;
+    const buttons = document.createElement('span');
+    buttons.className = 'wf-caption-buttons';
+    header.append(title, buttons);
+
+    const flags: WfCaptionFlags = { ...initial };
+    const button = (kind: string, label: string, glyph: string, click: () => void) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `wf-caption-btn wf-caption-${kind}`;
+      b.setAttribute('aria-label', label);
+      b.title = label;
+      b.textContent = glyph;
+      b.addEventListener('click', click);
+      return b;
+    };
+    const toggle = (cls: 'wf-dialog-min' | 'wf-dialog-max', other: 'wf-dialog-min' | 'wf-dialog-max') => {
+      dialog.classList.remove(other);
+      dialog.classList.toggle(cls);
+      render();
+    };
+    const render = () => {
+      const min = dialog.classList.contains('wf-dialog-min');
+      const max = dialog.classList.contains('wf-dialog-max');
+      buttons.replaceChildren();
+      if (flags.controlBox === false) return;
+      if (flags.minimizeBox !== false) buttons.append(button('min', min ? 'Restore' : 'Minimize', min ? '▭' : '–', () => toggle('wf-dialog-min', 'wf-dialog-max')));
+      if (flags.maximizeBox !== false) buttons.append(button('max', max ? 'Restore' : 'Maximize', max ? '❐' : '□', () => toggle('wf-dialog-max', 'wf-dialog-min')));
+      buttons.append(button('close', 'Close', '×', onClose));
+    };
+    title.addEventListener('dblclick', () => { if (flags.controlBox !== false && flags.maximizeBox !== false) toggle('wf-dialog-max', 'wf-dialog-min'); });
+    render();
+    return { header, update: (next) => { Object.assign(flags, next); render(); } };
   }
 
   private finish(key: number, value?: unknown): void {
