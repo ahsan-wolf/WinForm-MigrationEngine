@@ -29,7 +29,7 @@ All commands accept `--config <engines.json>`; without it the tool looks for `en
 | `--no-compile-gate` | off | Skip the gate even when dependencies exist (shows the raw errors of translated code) | |
 | `--contract <file>` (repeatable) | none | A `contract.json` from `migrator contract`: typed mock services, fixtures and types | Contract files |
 | `--contract-scope used\|all` | `used` | Emit only what the generated code uses, or every public type and static method | Contract scope |
-| `--api` | off | Web targets: keep the server-bound data-access classes and call the generated API for them (`src/lib/api.ts`); generate the server with `--target dotnet-api` | *Call the generated .NET API* |
+| `--api` | off | Web targets: keep server-bound data-access classes and call the generated API for them (`src/lib/api.ts`); with `--translate rules`, also translates supported BindingSource/data-binding flows. This does not generate the server; run separately with `--target dotnet-api` | *Call the generated .NET API* |
 | `--db-provider sqlclient\|oledb` | `sqlclient` | `dotnet-api`: the ADO.NET provider the ported data classes run against | API database |
 | `--images <folder>` | none | Image files named by key (`Name.png`, `Name.ico`, …) for `Properties.Resources.Name` and image-list entries the engine could not extract | Images folder |
 | `--appshell` | off | Write `<out>/react-appshell`: visual-only pages in a WinForms-style window (React only). Implies all units; entry, depth, contracts and translation are ignored | mode *App shell* |
@@ -74,4 +74,4 @@ Extend a **copy** per project, keep it with the project (outside this repository
 | Application with resource images that were not extracted | add `--images <folder>` |
 | Analyse only one part of a big solution | `--entry <form>` with a small `--depth` |
 | Angular instead of React | add `--target angular-app` |
-| Application with data-access classes (ADO.NET, DataSets) | run once with `--target dotnet-api` for the server, then the web target with `--api` |
+| Application with data-access classes (ADO.NET, DataSets) | run with `--target dotnet-api` for the server, then with `--translate rules --api` for the web client; supported BindingSource bindings are translated from the designer IR |

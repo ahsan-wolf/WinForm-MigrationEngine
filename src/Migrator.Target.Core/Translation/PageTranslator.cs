@@ -74,6 +74,7 @@ public static class PageTranslator
         foreach (var node in Walk(root).Skip(1))
         {
             scope.Controls.Add(node.Id);
+            if (DataBindingInfo.IsBindingSource(node)) scope.BindingSources.Add(node.Id);
             if (node.Effective() == "System.Windows.Forms.ListView") scope.ListViews.Add(node.Id);
             if (node.Effective() == "System.Windows.Forms.TabControl") scope.TabControls.Add(node.Id);
             if (node.Effective() == ContainerUsage.ImageListType) scope.ImageLists.Add(node.Id);
@@ -91,6 +92,11 @@ public static class PageTranslator
                 map[key["Fallback.Alias.".Length..]] = value;
             }
         }
+        foreach (var node in Walk(root))
+            foreach (var (key, value) in node.Attributes)
+                if (DataBindingInfo.TryParse(key, value, out var property, out var target)
+                    && scope.BindingSources.Contains(target.SourceId))
+                    scope.DataBindings[(node.Id, property)] = target;
 
         foreach (var (tab, pages) in ContainerUsage.TabPages(root))
         {

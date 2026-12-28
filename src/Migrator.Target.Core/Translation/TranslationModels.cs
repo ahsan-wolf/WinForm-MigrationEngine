@@ -133,7 +133,10 @@ public sealed class PageScope
 
     /// <summary>Controls of type DataGridView: `Rows` / `SelectedRows` / `Columns` / `CurrentRow` and `Cells[k].Value` use the grid model (`vm.<id>.rows`, `.selected`, `.columns`).</summary>
     public HashSet<string> Grids { get; } = new(StringComparer.Ordinal);
-
+    /// <summary>BindingSource ids backed by the page model.</summary>
+    public HashSet<string> BindingSources { get; } = new(StringComparer.Ordinal);
+    /// <summary>WinForms control property -> current member of its BindingSource.</summary>
+    internal Dictionary<(string ControlId, string Property), DataBindingTarget> DataBindings { get; } = new();
     /// <summary>Controls of type TreeView: `Nodes` / `SelectedNode` live in the page model (`vm.&lt;id&gt;.nodes`, `.selectedNode`).</summary>
     public HashSet<string> TreeViews { get; } = new(StringComparer.Ordinal);
 

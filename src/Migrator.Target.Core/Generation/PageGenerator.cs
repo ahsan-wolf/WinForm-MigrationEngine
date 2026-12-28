@@ -101,6 +101,8 @@ public sealed partial class PageGenerator : IPageGenerator
         public List<string> TopLevel { get; } = new();
         public Dictionary<string, Handler> Handlers { get; } = new();
         public HashSet<string> StatefulIds { get; } = new();
+        public HashSet<string> BindingSources { get; } = new(StringComparer.Ordinal);
+        public Dictionary<(string ControlId, string Property), DataBindingTarget> DataBindings { get; } = new();
         public HashSet<string> ListViewIds { get; } = new();
         public HashSet<string> TreeViewIds { get; } = new();
         /// <summary>Grids the code-behind mentions: their columns, rows and selection live in the model (`vm.<id>.columns`, `.rows`, `.selected`).</summary>
@@ -364,6 +366,23 @@ public sealed partial class PageGenerator : IPageGenerator
         if (typesUsed.Count > 0 && _translation is not null)
             code.AppendLine($"import type {{ {string.Join(", ", typesUsed)} }} from '{_translation.Vocabulary.TypesImport}';");
         code.AppendLine();
+        if (c.BindingSources.Any(id => Regex.IsMatch(viewText + "\n" + codeText, $@"\bvm\.{Regex.Escape(id)}\.")))
+        {
+            code.AppendLine("function wfBindingRows(value: unknown, member: string): Record<string, unknown>[] {");
+            code.AppendLine("  const rows = (candidate: unknown): Record<string, unknown>[] | null => Array.isArray(candidate)");
+            code.AppendLine("    ? candidate.filter((item): item is Record<string, unknown> => item !== null && typeof item === 'object' && !Array.isArray(item))");
+            code.AppendLine("    : null;");
+            code.AppendLine("  const direct = rows(value);");
+            code.AppendLine("  if (direct) return direct;");
+            code.AppendLine("  if (value === null || typeof value !== 'object') return [];");
+            code.AppendLine("  const record = value as Record<string, unknown>;");
+            code.AppendLine("  const selected = member ? rows(record[member]) : null;");
+            code.AppendLine("  if (selected) return selected;");
+            code.AppendLine("  for (const candidate of Object.values(record)) { const nested = rows(candidate); if (nested) return nested; }");
+            code.AppendLine("  return [];");
+            code.AppendLine("}");
+            code.AppendLine();
+        }
         if (serviceConst is not null) { code.AppendLine(serviceConst); code.AppendLine(); }
         foreach (var line in body) code.AppendLine(line);
 
@@ -661,6 +680,32 @@ public sealed partial class PageGenerator : IPageGenerator
     /// </summary>
     private void Prescan(Ctx c, ControlNodeIr root)
     {
+        foreach (var source in c.ById.Values.Where(DataBindingInfo.IsBindingSource))
+        {
+            c.BindingSources.Add(source.Id);
+            c.ModelSet(source.Id, "Source", "null as unknown");
+            c.ModelSet(source.Id, "DataMember", Str(source.Attributes.GetValueOrDefault("DataMember") ?? ""));
+            c.ModelSet(source.Id, "Position", "0");
+            c.ModelSet(source.Id, "Rows", "@raw:get rows(): Record<string, unknown>[] { return wfBindingRows(this.source, this.dataMember); }");
+            c.ModelSet(source.Id, "Current", "@raw:get current(): Record<string, unknown> { return this.rows[this.position] ?? this.rows[0] ?? {}; }");
+        }
+        foreach (var node in c.ById.Values)
+            foreach (var (key, value) in node.Attributes)
+            {
+                if (!key.StartsWith("DataBinding.", StringComparison.Ordinal)) continue;
+                if (!DataBindingInfo.TryParse(key, value, out var property, out var target))
+                {
+                    c.Issue("binding-unsupported", $"{node.Id}.{key["DataBinding.".Length..]} has an unsupported data binding: {value}");
+                    continue;
+                }
+                if (!c.BindingSources.Contains(target.SourceId))
+                {
+                    c.Issue("binding-source-unresolved", $"{node.Id}.{property} is bound to {value}, but that BindingSource is not in the extracted control tree");
+                    continue;
+                }
+                c.DataBindings[(node.Id, property)] = target;
+            }
+
         foreach (var node in c.ById.Values)
         {
             if (node == root) continue;
@@ -817,6 +862,22 @@ public sealed partial class PageGenerator : IPageGenerator
                 continue;
             }
             if (prop.Name == "icon") { if (IconAttr(node, c) is { } iconAttr) attrs.Add(iconAttr); continue; }
+
+            var boundProperty = prop.From.FirstOrDefault(f => c.DataBindings.ContainsKey((node.Id, f)));
+            if (boundProperty is not null && c.DataBindings.TryGetValue((node.Id, boundProperty), out var binding))
+            {
+                c.UsesModel = true;
+                var access = $"vm.{binding.SourceId}.current[{Str(binding.Member)}]";
+                var value = prop.Type switch
+                {
+                    "boolean" => $"Boolean({access})",
+                    "number" => $"Number({access} ?? 0)",
+                    "string" => $"String({access} ?? '')",
+                    _ => access
+                };
+                attrs.Add(prop.Transform == "invert" ? $"disabled={{!{value}}}" : $"{prop.Name}={{{value}}}");
+                continue;
+            }
 
             // A property that code reads/writes (or that is user-editable state) is bound to the model: vm.<id>.<prop>.
             var modelProp = prop.From.FirstOrDefault(f => c.ModelHas(node.Id, f));
@@ -1402,6 +1463,12 @@ public sealed partial class PageGenerator : IPageGenerator
             {
                 c.UsesModel = true;
                 var target = $"vm.{node.Id}.{ModelKey(StatefulProp(spec.Name))}";
+                if (c.DataBindings.TryGetValue((node.Id, StatefulProp(spec.Name)), out var binding))
+                {
+                    var call = handlerName is null ? "" : $" {handlerName}();";
+                    attrs.Add($"{ev.React}={{(v) => {{ vm.{binding.SourceId}.current[{Str(binding.Member)}] = v;{call} }}}}");
+                    continue;
+                }
                 // Radio buttons of one container are mutually exclusive: selecting one clears the others that are in the model.
                 var clears = spec.Name == "WfRadioButton" ? string.Concat(RadioSiblings(node, c).Select(s => $" vm.{s}.checked = false;")) : "";
                 var after = clears.Length > 0 ? $" if (v) {{{clears} }}" : "";

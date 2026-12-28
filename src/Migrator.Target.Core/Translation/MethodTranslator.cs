@@ -523,7 +523,7 @@ internal sealed partial class MethodTranslator
             case ArrayCreationExpressionSyntax ac: return ArrayCreate(ac);
             case ImplicitArrayCreationExpressionSyntax ia: return "[" + string.Join(", ", ia.Initializer.Expressions.Select(x => Ex(x))) + "]";
             case InitializerExpressionSyntax { RawKind: (int)SyntaxKind.ArrayInitializerExpression } init: return "[" + string.Join(", ", init.Expressions.Select(x => Ex(x))) + "]";
-            case AwaitExpressionSyntax aw: return "await " + Ex(aw.Expression);
+            case AwaitExpressionSyntax aw: return ExplicitAwait(aw.Expression);
             case ConditionalAccessExpressionSyntax ca: return ConditionalAccess(ca);
             case IsPatternExpressionSyntax ip: return IsPattern(ip);
             case ThisExpressionSyntax: throw new Untranslatable("`this` used as a value");
@@ -575,6 +575,13 @@ internal sealed partial class MethodTranslator
         var name = ma.Name.Identifier.ValueText;
         var left = ma.Expression;
 
+        if (left is MemberAccessExpressionSyntax { Name.Identifier.ValueText: "Current", Expression: var currentOwner }
+            && ControlOf(currentOwner) is { } currentSource && _scope.BindingSources.Contains(currentSource))
+        {
+            _scope.Output.UsesViewModel = true;
+            return $"vm.{currentSource}.current[{Str(name)}]";
+        }
+
         if (ResourceImage(ma) is { } resourceImage) return resourceImage;
         if (name is "RowIndex" or "ColumnIndex" or "Value" && left is IdentifierNameSyntax eventArgument && IsGridEventArgument(eventArgument.Identifier.ValueText))
             return $"{eventArgument.Identifier.ValueText}.{char.ToLowerInvariant(name[0])}{name[1..]}";
@@ -615,6 +622,31 @@ internal sealed partial class MethodTranslator
         var controlId = ControlOf(left);
         if (controlId is not null)
         {
+            if (_scope.DataBindings.TryGetValue((controlId, name), out var binding))
+            {
+                _scope.Output.UsesViewModel = true;
+                var value = $"vm.{binding.SourceId}.current[{Str(binding.Member)}]";
+                return name switch
+                {
+                    "Text" => $"String({value} ?? '')",
+                    "Checked" => $"Boolean({value})",
+                    "Value" => $"Number({value} ?? 0)",
+                    _ => value
+                };
+            }
+            if (_scope.BindingSources.Contains(controlId))
+            {
+                _scope.Output.UsesViewModel = true;
+                return name switch
+                {
+                    "Current" => $"vm.{controlId}.current",
+                    "Position" => $"vm.{controlId}.position",
+                    "Count" => $"vm.{controlId}.rows.length",
+                    "DataSource" => $"vm.{controlId}.source",
+                    "DataMember" => $"vm.{controlId}.dataMember",
+                    _ => throw new Untranslatable($"BindingSource member {name} is not supported")
+                };
+            }
             // A control rendered by a fallback component reads the replacement's member (DateTimePicker.Value -> text box state).
             if (_scope.Aliases.TryGetValue(controlId, out var aliasMap) && aliasMap.TryGetValue(name, out var aliased)) name = aliased;
             if (_scope.ListViews.Contains(controlId) && name is "Items" or "SelectedItems" or "CheckedItems" or "Columns" or "SelectedIndices")
@@ -1282,6 +1314,31 @@ internal sealed partial class MethodTranslator
     {
         var op = a.OperatorToken.Text;
 
+        if (a.IsKind(SyntaxKind.SimpleAssignmentExpression) && a.Left is MemberAccessExpressionSyntax bindingSourceLeft
+            && ControlOf(bindingSourceLeft.Expression) is { } bindingSourceId && _scope.BindingSources.Contains(bindingSourceId))
+        {
+            _scope.Output.UsesViewModel = true;
+            var target = bindingSourceLeft.Name.Identifier.ValueText switch
+            {
+                "DataSource" => "source",
+                "DataMember" => "dataMember",
+                "Position" => "position",
+                _ => null
+            };
+            if (target is not null) return $"vm.{bindingSourceId}.{target} = {Ex(a.Right, top: true)}";
+            throw new Untranslatable($"BindingSource assignment to {bindingSourceLeft.Name.Identifier.ValueText} is not supported");
+        }
+
+        if (a.Left is MemberAccessExpressionSyntax bindingLeft
+            && ControlOf(bindingLeft.Expression) is { } boundControlId
+            && _scope.DataBindings.TryGetValue((boundControlId, bindingLeft.Name.Identifier.ValueText), out var bindingTarget))
+        {
+            if (!a.IsKind(SyntaxKind.SimpleAssignmentExpression))
+                throw new Untranslatable($"compound assignment to bound property {boundControlId}.{bindingLeft.Name.Identifier.ValueText}");
+            _scope.Output.UsesViewModel = true;
+            return $"vm.{bindingTarget.SourceId}.current[{Str(bindingTarget.Member)}] = {Ex(a.Right, top: true)}";
+        }
+
         // grid.DataSource = list: the rows of the grid (a null source empties it)
         if (a.IsKind(SyntaxKind.SimpleAssignmentExpression) && a.Left is MemberAccessExpressionSyntax { Name.Identifier.ValueText: "DataSource" } sourceLeft && GridControl(sourceLeft.Expression) is { } sourceGrid)
         {
@@ -1424,6 +1481,14 @@ internal sealed partial class MethodTranslator
 
     private static string Await(string call, bool top) => top ? $"await {call}" : $"(await {call})";
 
+    private string ExplicitAwait(ExpressionSyntax expression)
+    {
+        var translated = Ex(expression);
+        if (translated.StartsWith("(await ", StringComparison.Ordinal) && translated.EndsWith(")", StringComparison.Ordinal))
+            return translated[1..^1];
+        return translated.StartsWith("await ", StringComparison.Ordinal) ? translated : $"await {translated}";
+    }
+
     private List<string> Args(InvocationExpressionSyntax inv) => Args(inv.ArgumentList);
 
     private List<string> Args(ArgumentListSyntax arguments, MemberFunction? callee = null)
@@ -1464,6 +1529,22 @@ internal sealed partial class MethodTranslator
             if (method is "Close" or "Hide" && !_scope.Functions.ContainsKey(method)) return CloseCall();
             if (method is "Show" or "ShowDialog" or "Activate" or "Focus") throw new Untranslatable($"this.{method}()");
             return CallOwn(method, inv, top);
+        }
+
+        if (ControlOf(receiver) is { } bindingSourceId && _scope.BindingSources.Contains(bindingSourceId))
+        {
+            _scope.Output.UsesViewModel = true;
+            var position = $"vm.{bindingSourceId}.position";
+            var count = $"vm.{bindingSourceId}.rows.length";
+            return method switch
+            {
+                "MoveNext" => $"{position} = Math.min({position} + 1, Math.max(0, {count} - 1))",
+                "MovePrevious" => $"{position} = Math.max(0, {position} - 1)",
+                "MoveFirst" => $"{position} = 0",
+                "MoveLast" => $"{position} = Math.max(0, {count} - 1)",
+                "ResetBindings" or "ResetCurrentItem" or "EndEdit" => throw new Dropped($"BindingSource.{method} has no separate browser operation"),
+                _ => throw new Untranslatable($"BindingSource.{method}(...) is not supported")
+            };
         }
 
         // MessageBox.Show(...)
