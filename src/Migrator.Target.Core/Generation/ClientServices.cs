@@ -154,11 +154,26 @@ public sealed class ClientServices
             sb.AppendLine($"// DTO of table {t.Table.Name} as the generated API serializes it (camelCase). Columns and types are inferred from the application's SQL - check against the real schema.");
             sb.AppendLine($"export interface {t.Dto} {{");
             foreach (var c in t.Table.Columns)
-                sb.AppendLine($"  {t.Props[c.Name]}{(c.IsKey ? "" : "?")}: {SchemaNaming.TsType(c.SqlType)};{(c.IsKey ? "   // key" : "   // inferred")}");
+                sb.AppendLine($"  {t.Props[c.Name]}{(c.IsKey ? "" : "?")}: {SchemaNaming.TsType(c.SqlType)}{(c.IsKey ? "" : " | null")};{(c.IsKey ? "   // key" : "   // inferred")}");
             sb.AppendLine("}");
             sb.AppendLine();
             sb.AppendLine($"/** Database column name -> DTO property, so grids keep the column names of the original DataTable. */");
             sb.AppendLine($"export const {t.Dto}Columns: Record<string, keyof {t.Dto} & string> = {{ {string.Join(", ", t.Table.Columns.Select(c => $"{Quote(c.Name)}: '{t.Props[c.Name]}'"))} }};");
+            sb.AppendLine();
+            sb.AppendLine($"export type {RowType(t)} = Partial<{t.Dto}> & Record<string, unknown>;");
+            sb.AppendLine($"export function {RowMapper(t)}(row: Record<string, unknown>): {RowType(t)} {{");
+            sb.AppendLine("  const mapped: Record<string, unknown> = { ...row };");
+            var index = 0;
+            foreach (var c in t.Table.Columns)
+            {
+                var property = t.Props[c.Name];
+                sb.AppendLine($"  const value{index} = Object.prototype.hasOwnProperty.call(row, {Quote(c.Name)}) ? row[{Quote(c.Name)}] : row[{Quote(property)}];");
+                sb.AppendLine($"  mapped[{Quote(c.Name)}] = value{index};");
+                sb.AppendLine($"  mapped[{Quote(property)}] = value{index};");
+                index++;
+            }
+            sb.AppendLine("  return mapped as " + RowType(t) + ";");
+            sb.AppendLine("}");
             files.Add(($"src/dto/{t.Dto}.ts", sb.ToString()));
         }
         files.Add(("src/dto/index.ts", string.Join("\n", tables.Select(t => $"export * from './{t.Dto}';")) + (tables.Count > 0 ? "\n" : "export {};\n")));
@@ -176,6 +191,28 @@ public sealed class ClientServices
     internal ServerClass? Class(string name) => _api.GetValueOrDefault(name);
     internal bool IsProjectType(string name) => _support.Classes.Any(c => !c.External && c.Name == name && c.Kind != "enum");
     internal IEnumerable<DbTable> TablesOf(string cls, string method) => _schema.Tables.Where(t => t.UsedBy.Contains($"{cls}.{method}"));
+    internal SchemaNaming.TableName? DataTableResult(ServerClass cls, ServerMethod method)
+    {
+        if (SimpleType(method.ReturnType) != "DataTable") return null;
+        var tables = TablesOf(cls.Name, method.Name)
+            .Select(t => _naming.Find(t.Name))
+            .Where(t => t is not null)
+            .Cast<SchemaNaming.TableName>()
+            .DistinctBy(t => t.Table.Name, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        return tables.Count == 1 ? tables[0] : null;
+    }
+
+    internal static string SimpleType(string type)
+    {
+        var simple = type.Trim().TrimEnd('?');
+        var task = Regex.Match(simple, @"^(?:\w+\.)*Task<(.+)>$");
+        if (task.Success) simple = task.Groups[1].Value.Trim();
+        return simple[(simple.LastIndexOf('.') + 1)..];
+    }
+
+    internal static string RowType(SchemaNaming.TableName table) => table.Dto[..^3] + "Row";
+    internal static string RowMapper(SchemaNaming.TableName table) => "map" + table.Dto[..^3] + "Row";
 
     private static string Quote(string s) => "'" + s.Replace("\\", "\\\\").Replace("'", "\\'") + "'";
 
@@ -249,12 +286,19 @@ public sealed class ClientServices
                     if (stateful) args.Insert(0, $"self: {cls}");
                     if (stateful) projectTypes.Add(cls);
                     var names = string.Join(", ", m.Parameters.Select(p => PageTranslator.ParameterName(p.Name)));
-                    var ret = ReturnTs(m.ReturnType, projectTypes);
+                    var mappedTable = _owner.DataTableResult(server, m);
+                    var ret = mappedTable is null ? ReturnTs(m.ReturnType, projectTypes) : ClientServices.RowType(mappedTable) + "[]";
                     var call = m.IsStatic || server.IsStatic
-                        ? $"api.callStatic<{ret}>('{cls}', '{m.Route}', [{names}])"
-                        : $"api.call<{ret}>('{cls}', '{m.Route}', {(stateful ? "self" : "{}")}, [{names}], [{string.Join(", ", server.State.Select(s => "'" + s.Name + "'"))}])";
+                        ? $"api.callStatic<{(mappedTable is null ? ret : "Record<string, unknown>[]")}>('{cls}', '{m.Route}', [{names}])"
+                        : $"api.call<{(mappedTable is null ? ret : "Record<string, unknown>[]")}>('{cls}', '{m.Route}', {(stateful ? "self" : "{}")}, [{names}], [{string.Join(", ", server.State.Select(s => "'" + s.Name + "'"))}])";
                     sb.AppendLine($"    /** POST /api/{cls}/{m.Route} */");
-                    sb.AppendLine($"    {MemberName(m)}: ({string.Join(", ", args)}): Promise<{ret}> => {call},");
+                    if (ClientServices.SimpleType(m.ReturnType) == "DataSet")
+                        sb.AppendLine("    // TODO: DataSet table names must be checked against the inferred DTOs before mapping.");
+                    if (ClientServices.SimpleType(m.ReturnType) == "DataTable" && mappedTable is null)
+                        sb.AppendLine("    // TODO: DataTable return has no single inferred SQL table for a safe DTO mapping.");
+                    sb.AppendLine(mappedTable is null
+                        ? $"    {MemberName(m)}: ({string.Join(", ", args)}): Promise<{ret}> => {call},"
+                        : $"    {MemberName(m)}: async ({string.Join(", ", args)}): Promise<{ret}> => (await {call}).map({ClientServices.RowMapper(mappedTable)}),");
                 }
                 sb.AppendLine("  };");
             }
@@ -275,7 +319,16 @@ public sealed class ClientServices
             if (tables.Count > 0)
             {
                 sbHeader.AppendLine("import { resource } from '../lib/http';");
-                sbHeader.AppendLine($"import {{ {string.Join(", ", tables.SelectMany(n => new[] { "type " + n.Dto, n.Dto + "Columns" }))} }} from '../dto';");
+                var mappedResults = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (var (className, methods) in _ops)
+                    if (_owner.Class(className) is { } apiClass)
+                        foreach (var method in methods)
+                            if (_owner.DataTableResult(apiClass, method) is { } resultTable)
+                                mappedResults.Add(resultTable.Table.Name);
+                var imports = tables.SelectMany(n => mappedResults.Contains(n.Table.Name)
+                    ? new[] { "type " + n.Dto, n.Dto + "Columns", "type " + ClientServices.RowType(n), ClientServices.RowMapper(n) }
+                    : new[] { "type " + n.Dto, n.Dto + "Columns" });
+                sbHeader.AppendLine($"import {{ {string.Join(", ", imports)} }} from '../dto';");
             }
             sbHeader.AppendLine();
             return sbHeader.Append(body).ToString();
