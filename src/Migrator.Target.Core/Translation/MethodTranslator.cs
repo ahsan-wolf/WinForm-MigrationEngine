@@ -48,6 +48,8 @@ internal sealed partial class MethodTranslator
     private readonly bool _constantContext;
     private readonly HashSet<string> _locals = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> _formLocals = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, string> _dialogResultAliases = new(StringComparer.Ordinal);
+    private readonly HashSet<string> _dialogResultVariables = new(StringComparer.Ordinal);
 
     /// <summary>Locals holding an instance of a project (support) class: `BankMaster m = new BankMaster();` / `var m = new BankMaster();` -> their methods are called on the instance.</summary>
     private readonly Dictionary<string, string> _supportLocals = new(StringComparer.Ordinal);
@@ -133,6 +135,16 @@ internal sealed partial class MethodTranslator
             lines.AddRange(translated);
         }
         return lines;
+    }
+
+    private string UniqueGeneratedName(string preferred)
+    {
+        var name = preferred;
+        var suffix = 2;
+        while (_locals.Contains(name) || _formLocals.ContainsKey(name) || _scope.Fields.ContainsKey(name) || _scope.Controls.Contains(name))
+            name = preferred + suffix++;
+        _locals.Add(name);
+        return name;
     }
 
     /// <summary>Translates a stand-alone constant expression (field initializer, parameter default). Throws <see cref="Untranslatable"/> when it is not constant-like.</summary>
@@ -486,6 +498,23 @@ internal sealed partial class MethodTranslator
 
     private List<string> If(IfStatementSyntax i)
     {
+        if (TryFindShowDialog(i.Condition, out var call, out var formLocal, out _)
+            && formLocal is not null)
+        {
+            var resultName = UniqueGeneratedName(formLocal + "DialogResult");
+            _dialogResultAliases.Remove(formLocal);
+            var show = Ex(call, top: true);
+            _dialogResultAliases[formLocal] = resultName;
+            _dialogResultVariables.Add(resultName);
+            var lines = new List<string> { $"const {resultName} = {show};" };
+            lines.AddRange(IfBody(i));
+            return lines;
+        }
+        return IfBody(i);
+    }
+
+    private List<string> IfBody(IfStatementSyntax i)
+    {
         var lines = Wrap($"if ({Ex(i.Condition)}) {{", Body(i.Statement), "}");
         for (var e = i.Else; e is not null;)
         {
@@ -631,6 +660,15 @@ internal sealed partial class MethodTranslator
                 continue;
             }
 
+            if (init is not null && TryGetShowDialog(init, out _, out var dialogLocal, out _))
+            {
+                if (dialogLocal is not null) _dialogResultAliases.Remove(dialogLocal);
+                lines.Add($"const {name} = {Ex(init, top: true)};");
+                _dialogResultVariables.Add(name);
+                if (dialogLocal is not null) _dialogResultAliases[dialogLocal] = name;
+                continue;
+            }
+
             var annotation = Annotation(decl.Type, init);
             if (init is null) lines.Add($"let {name}{annotation};");
             else lines.Add($"{keyword} {name}{annotation} = {Ex(init, top: true)};");
@@ -722,6 +760,7 @@ internal sealed partial class MethodTranslator
     private string Identifier(string name)
     {
         if (_poisoned.Contains(name)) throw new Untranslatable($"depends on '{name}', whose declaration was not translated");
+        if (_dialogResultVariables.Contains(name)) return name + "?.dialogResult";
         if (_locals.Contains(name)) return name;
         if (_formLocals.ContainsKey(name)) throw new Untranslatable($"dialog variable '{name}' used as a value (its properties/results are not translated)");
         if (_scope.IsModule && _scope.Fields.TryGetValue(name, out var ownField))
@@ -740,6 +779,8 @@ internal sealed partial class MethodTranslator
     {
         var name = ma.Name.Identifier.ValueText;
         var left = ma.Expression;
+
+        if (TryModalResultAccess(ma, out var modalValue)) return modalValue;
 
         if (name == "Date"
             && left is MemberAccessExpressionSyntax { Name.Identifier.ValueText: "Value", Expression: var datePicker }
@@ -773,15 +814,39 @@ internal sealed partial class MethodTranslator
             throw new Dropped($"e.{name} is appearance-only");
         if (left is IdentifierNameSyntax eventArg && _eventArguments.Contains(eventArg.Identifier.ValueText))
         {
-            var eventType = name switch
+            var payload = CurrentEventPayload();
+            var property = payload switch
             {
-                "Cancel" => "boolean",
-                "KeyChar" => "string",
-                "KeyCode" => "number",
-                _ => "unknown"
+                EventPayloadKind.Keyboard => name switch
+                {
+                    "KeyCode" or "KeyData" or "KeyValue" or "KeyChar" => "key",
+                    "Handled" or "SuppressKeyPress" => "handled",
+                    "Alt" => "altKey",
+                    "Control" => "ctrlKey",
+                    "Shift" => "shiftKey",
+                    _ => null
+                },
+                EventPayloadKind.Mouse => name switch
+                {
+                    "X" => "x",
+                    "Y" => "y",
+                    "Button" => "button",
+                    "Clicks" => "clicks",
+                    "Delta" => "deltaY",
+                    "Alt" => "altKey",
+                    "Control" => "ctrlKey",
+                    "Shift" => "shiftKey",
+                    _ => null
+                },
+                _ => null
             };
-            return $"({eventArg.Identifier.ValueText} as {{ {name}: {eventType} }}).{name}";
+            if (property is not null) return $"{eventArg.Identifier.ValueText}.{property}";
+            if (name == "Cancel") return $"{eventArg.Identifier.ValueText}.cancel";
+            throw new Untranslatable($"event argument member {name} has no browser mapping");
         }
+        if (left.ToString() is "System.Windows.Forms.DialogResult" or "Windows.Forms.DialogResult"
+            or "System.Windows.Forms.Keys" or "Windows.Forms.Keys")
+            return Str(name);
         if (ImageListMember(ma) is { } imageListMember) return imageListMember;
         if (TabCount(ma) is { } tabCount) return tabCount;
         if (HostCount(ma) is { } hostCount) return hostCount;
@@ -908,6 +973,7 @@ internal sealed partial class MethodTranslator
                 case ("DateTime", "Now" or "UtcNow"): return "new Date().toISOString()";
                 case ("DateTime", "Today"): return "new Date().toISOString().slice(0, 10)";
                 case ("DialogResult", _): return Str(name);
+                case ("Keys", _): return Str(name);
                 case ("Application", "ProductName"): return "document.title";
                 case ("Application", "ProductVersion" or "StartupPath" or "ExecutablePath"):
                     throw new Untranslatable($"Application.{name} (no browser equivalent)");
@@ -962,6 +1028,43 @@ internal sealed partial class MethodTranslator
             "Length" or "Count" => $"{receiver}.length",
             _ => $"{receiver}.{name}"
         };
+    }
+
+    private bool TryModalResultAccess(MemberAccessExpressionSyntax access, out string value)
+    {
+        value = "";
+        var path = new List<string>();
+        ExpressionSyntax expression = access;
+        while (expression is MemberAccessExpressionSyntax member)
+        {
+            path.Insert(0, member.Name.Identifier.ValueText);
+            expression = member.Expression;
+        }
+        if (expression is not IdentifierNameSyntax local
+            || !_formLocals.TryGetValue(local.Identifier.ValueText, out var formType)
+            || !_dialogResultAliases.TryGetValue(local.Identifier.ValueText, out var resultName)
+            || !_scope.DialogResults.TryGetValue(formType, out var shape)
+            || path.Count == 0)
+            return false;
+
+        var first = path[0];
+        if (shape.Controls.TryGetValue(first, out var properties) && path.Count >= 2)
+        {
+            var modelProperty = ModalDialogResultAnalysis.ControlProperty(path[1]);
+            if (!properties.ContainsKey(modelProperty)) return false;
+            var propertyValue = $"{resultName}.values[{Str(first)}][{Str(modelProperty)}]";
+            value = path.Count > 2 && path[1] == "Value" && path[2] == "Date"
+                ? $"{propertyValue}.slice(0, 10)"
+                : propertyValue;
+            return true;
+        }
+
+        if (shape.Fields.ContainsKey(first) && path.Count == 1)
+        {
+            value = $"{resultName}.fields[{Str(first)}]";
+            return true;
+        }
+        return false;
     }
 
     // -------------------------------------------------------------------------------------------- support classes
@@ -1253,6 +1356,11 @@ internal sealed partial class MethodTranslator
     /// <summary>The `e` of a handler wired to a grid cell event: `e.RowIndex` / `e.ColumnIndex` read the grid's cell event.</summary>
     private bool IsGridEventArgument(string name) =>
         _method is { Parameters.Count: 2 } m && m.Parameters[1].Name == name && _scope.Functions.TryGetValue(m.Name, out var functions) && functions.Any(f => f.Member == m && f.GridEvent);
+
+    private EventPayloadKind CurrentEventPayload() =>
+        _method is not null && _scope.Functions.TryGetValue(_method.Name, out var functions)
+            ? functions.FirstOrDefault(f => f.Member == _method)?.EventPayload ?? EventPayloadKind.None
+            : EventPayloadKind.None;
 
     private string? GridControl(ExpressionSyntax e) => ControlOf(e) is { } id && _scope.Grids.Contains(id) ? id : null;
 
@@ -1714,7 +1822,9 @@ internal sealed partial class MethodTranslator
     private static bool IsDialogResultMember(ExpressionSyntax e, out string name)
     {
         name = "";
-        if (e is MemberAccessExpressionSyntax { Expression: IdentifierNameSyntax { Identifier.ValueText: "DialogResult" } } m)
+        if (e is MemberAccessExpressionSyntax m
+            && (m.Expression is IdentifierNameSyntax { Identifier.ValueText: "DialogResult" }
+                || m.Expression.ToString() is "System.Windows.Forms.DialogResult" or "Windows.Forms.DialogResult"))
         {
             name = m.Name.Identifier.ValueText;
             return true;
@@ -1993,8 +2103,11 @@ internal sealed partial class MethodTranslator
                 IdentifierNameSyntax id when _formLocals.TryGetValue(id.Identifier.ValueText, out var t) => t,
                 _ => null
             };
-            if (formType is not null) return ShowForm(formType, receiver is ObjectCreationExpressionSyntax { ArgumentList.Arguments.Count: > 0 }, top);
+            if (formType is not null) return ShowForm(formType, receiver, receiver is ObjectCreationExpressionSyntax { ArgumentList.Arguments.Count: > 0 }, top);
         }
+
+        if (method == "Dispose" && receiver is IdentifierNameSyntax form && _formLocals.ContainsKey(form.Identifier.ValueText))
+            throw new Dropped("form disposal has no browser equivalent");
 
         if (SupportTypeOf(receiver) is { IsEnum: false } supportClass) return CallSupport(supportClass, method, inv, top);
         if (SupportInstanceOf(receiver) is { } instanceType) return CallSupportInstance(instanceType, receiver, method, inv, top);
@@ -2051,6 +2164,7 @@ internal sealed partial class MethodTranslator
         _scope.Output.UsesDialog = true;
         var result = _pendingResult is null ? "" : Str(_pendingResult);
         _pendingResult = null;
+        if (_scope.Output.DialogResultShape is not null) return $"closeForm({(result.Length == 0 ? "undefined" : result)})";
         return $"dialog.close({result})";
     }
 
@@ -2097,10 +2211,12 @@ internal sealed partial class MethodTranslator
         return Await(call, top);
     }
 
-    private string ShowForm(string formType, bool hasArgs, bool top)
+    private string ShowForm(string formType, ExpressionSyntax receiver, bool hasArgs, bool top)
     {
         if (_scope.IsModule) throw new Untranslatable("opening a form from a non-form class");
         _scope.Output.UsesDialog = true;
+        if (receiver is IdentifierNameSyntax local && _dialogResultAliases.TryGetValue(local.Identifier.ValueText, out var resultName))
+            return resultName + "?.dialogResult";
         if (!_scope.Generated.Contains(formType))
         {
             _after.Add($"// TODO: form {formType} is outside the generated scope (see MIGRATION_REPORT.md)");
@@ -2109,9 +2225,47 @@ internal sealed partial class MethodTranslator
 
         var component = _scope.Components[formType];
         _scope.Output.PageImports.Add(component);
+        var resultType = _scope.DialogResults.TryGetValue(formType, out var shape) ? shape.TypeName : "unknown";
+        if (resultType != "unknown") _scope.Output.DialogResultImports[resultType] = component;
         if (hasArgs) _after.Add($"// TODO: constructor arguments of {formType} are not passed to {component}");
         var title = Str(_scope.Units[formType].Title);
-        return Await($"dialog.show<unknown>(() => <{component} />, {{ title: {title} }})", top);
+        return Await($"dialog.show<{resultType}>(() => <{component} />, {{ title: {title} }})", top);
+    }
+
+    private bool TryGetShowDialog(ExpressionSyntax expression, out InvocationExpressionSyntax call, out string? local, out string formType)
+    {
+        while (expression is ParenthesizedExpressionSyntax parenthesized) expression = parenthesized.Expression;
+        if (expression is InvocationExpressionSyntax invocation
+            && invocation.Expression is MemberAccessExpressionSyntax { Name.Identifier.ValueText: "ShowDialog", Expression: var receiver })
+        {
+            var type = receiver switch
+            {
+                ObjectCreationExpressionSyntax creation when _scope.Units.ContainsKey(SimpleTypeName(creation.Type)) => SimpleTypeName(creation.Type),
+                IdentifierNameSyntax identifier when _formLocals.TryGetValue(identifier.Identifier.ValueText, out var found) => found,
+                _ => null
+            };
+            if (type is not null)
+            {
+                call = invocation;
+                local = receiver is IdentifierNameSyntax formLocal ? formLocal.Identifier.ValueText : null;
+                formType = type;
+                return true;
+            }
+        }
+        call = null!;
+        local = null;
+        formType = "";
+        return false;
+    }
+
+    private bool TryFindShowDialog(ExpressionSyntax condition, out InvocationExpressionSyntax call, out string? local, out string formType)
+    {
+        foreach (var invocation in condition.DescendantNodesAndSelf().OfType<InvocationExpressionSyntax>())
+            if (TryGetShowDialog(invocation, out call, out local, out formType)) return true;
+        call = null!;
+        local = null;
+        formType = "";
+        return false;
     }
 
     private string StaticCall(string type, string method, InvocationExpressionSyntax inv, bool top)
