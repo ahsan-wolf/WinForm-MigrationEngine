@@ -21,4 +21,15 @@ cd ../ui-core && npm ci && npm run build && npm run lint
 cd ../ui-react && npm ci && npm run build && npm run lint
 ```
 Use `@wfm/ui-react/styles.css` (tokens inlined) next to the JS import. Theme through the `--wf-*` CSS variables. Spec changes are additive; a breaking
-change needs a major bump and a note in `docs/`. Mnemonics (`&File`) become an underline + `accessKey`. No tests, Storybook or demo here (the separate demo project covers that).
+change needs a major bump and a note in `docs/`. Mnemonics (`&File`) become an underline + `accessKey`.
+
+The React package has a Playwright browser suite for the generic grid and controlled form interactions. It uses a test-only Vite harness under `ui-react/e2e`; this is not a demo app:
+
+```bash
+cd ui-library/ui-core && npm ci && npm run build
+cd ../ui-react && npm ci
+npx playwright install chromium
+npm run test:e2e
+```
+
+Playwright tests are browser-level feature checks, not unit tests. No other test, Storybook, or demo projects are part of the UI library.
