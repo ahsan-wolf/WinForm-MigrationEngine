@@ -41,10 +41,10 @@ git branch -d <branch>
 ```
 5. End every task report with: **Branch**, **commits made**, **files changed (summary)**, **what to verify**, and the block above.
 
-### 0.3 No test projects
-- **Do not create unit-test, integration-test, Storybook, or demo projects** in this repo.
+### 0.3 Test-project boundary
+- Do not create test, Storybook, or demo projects in this repo, except for the explicitly approved Playwright browser tests and test-only Vite harness under `ui-library/ui-react/e2e`.
 - A **separate demo project** will be created later to showcase generated apps and the UI library. Do not scaffold it, do not reference it.
-- Verification = build + lint + smoke-run of generated output (see §9). No test frameworks added to any `package.json` / `.csproj`.
+- Verification = build + lint + smoke-run of generated output (see §9); the approved React browser suite is an additional UI-library check. Do not add test frameworks to `.csproj` files or other packages.
 
 ### 0.4 Modularity
 - Everything is a module with one responsibility and an explicit contract. No module reaches into another module's internals.
@@ -297,7 +297,7 @@ Hard rules:
 5. **Accessible by default** (labels, roles, keyboard, `accesskey` from `&` mnemonics).
 6. **Versioned & backward compatible.** Spec changes are additive; breaking changes require a major bump and a migration note in `docs/`.
 7. A control not in the library → the generator renders the **closest available library component** (`ui-spec/fallbacks.json`, data; default: a panel when it has children, else a label), marked `/* FALLBACK: <Type> */` and listed in the report. `WfUnsupported` + TODO remains only for controls that cannot even be given a fallback. Never raw third-party markup. To make a fallback a real control: add it to `ui-spec` and implement it in all three packages (Skill 18) and drop its fallback entry.
-8. No tests, Storybook or demo app inside `ui-library/` — the separate demo project covers that.
+8. No Storybook or demo app inside `ui-library/`; the approved Playwright test harness is limited to `ui-library/ui-react/e2e` and is not a demo.
 
 The control catalog and WinForms → `Wf*` mapping is in **SKILLS.md (Skill 0)**.
 
@@ -388,4 +388,4 @@ cd ../ui-react && npm ci && npm run build && npm run lint
 - **New semantic keyword:** `SemanticKeywords` (first match wins); long-term externalize to JSON.
 
 ## 12. Non-goals
-Pixel-perfect reproduction · browser-side DB access · production-grade auth · MAUI/mobile targets · automatic translation of P/Invoke/COM/GDI+ painting · test projects · demo/showcase apps (separate project) · pushing or merging git changes.
+Pixel-perfect reproduction · browser-side DB access · production-grade auth · MAUI/mobile targets · automatic translation of P/Invoke/COM/GDI+ painting · test projects other than the approved React Playwright suite · demo/showcase apps (separate project) · pushing or merging git changes.

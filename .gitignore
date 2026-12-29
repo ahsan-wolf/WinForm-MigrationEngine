@@ -4,6 +4,9 @@ obj/
 node_modules/
 dist/
 *.user
+/ui-library/ui-react/test-results/
+/ui-library/ui-react/playwright-report/
+/ui-library/ui-react/blob-report/
 
 local-inputs/
 local-outputs/
