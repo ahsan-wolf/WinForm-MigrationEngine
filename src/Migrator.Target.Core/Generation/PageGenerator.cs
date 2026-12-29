@@ -1248,7 +1248,7 @@ public sealed partial class PageGenerator : IPageGenerator
     /// <summary>A grid that some method of the form mentions: translated code can then add rows, read cells or use the selection.</summary>
     private static bool IsGridUsedInCode(ControlNodeIr node, Ctx c)
     {
-        var mention = new Regex($@"(?<![\w.]){Regex.Escape(node.Id)}\b");
+        var mention = new Regex($@"(?<!\w){Regex.Escape(node.Id)}\b");
         return c.Unit.Page.Members.Any(m => m.Body is { } body && mention.IsMatch(body));
     }
 

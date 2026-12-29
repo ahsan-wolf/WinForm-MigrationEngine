@@ -146,6 +146,8 @@ public sealed class PageScope
 
     /// <summary>Controls of type MonthCalendar: `SelectionStart` is `vm.<id>.selectionStart` (ISO date text).</summary>
     public HashSet<string> Calendars { get; } = new(StringComparer.Ordinal);
+    /// <summary>Controls of type DateTimePicker: `Value` is ISO date text in the page model.</summary>
+    public HashSet<string> DatePickers { get; } = new(StringComparer.Ordinal);
 
     /// <summary>The project's own non-UI classes (`main`, `Preferences`, enums, data classes), emitted as <c>src/support</c>.</summary>
     public IReadOnlyDictionary<string, SupportClassInfo> Support { get; init; } = new Dictionary<string, SupportClassInfo>();

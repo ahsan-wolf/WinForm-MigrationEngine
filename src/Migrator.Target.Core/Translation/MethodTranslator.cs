@@ -55,6 +55,8 @@ internal sealed partial class MethodTranslator
     private readonly HashSet<string> _catchVars = new(StringComparer.Ordinal);
     private readonly HashSet<string> _dataRowLocals = new(StringComparer.Ordinal);
     private readonly Dictionary<string, IReadOnlyList<string>> _dataRowColumns = new(StringComparer.Ordinal);
+    private readonly HashSet<string> _nullableLocals = new(StringComparer.Ordinal);
+    private readonly HashSet<string> _eventArguments = new(StringComparer.Ordinal);
 
     /// <summary>Locals and parameters that hold a ListViewItem (declared as one, or initialised from a ListView collection).</summary>
     private readonly HashSet<string> _itemLocals = new(StringComparer.Ordinal);
@@ -117,6 +119,8 @@ internal sealed partial class MethodTranslator
             if (p.Type == "ListViewItem") _itemLocals.Add(p.Name);
             if (p.Type == "TreeNode") _nodeLocals.Add(p.Name);
         }
+        if (_method.Parameters.Count == 2 && _method.Parameters[0].Type == "object")
+            _eventArguments.Add(_method.Parameters[1].Name);
         CollectLocals(declaration);
 
         var lines = new List<string>();
@@ -194,6 +198,10 @@ internal sealed partial class MethodTranslator
 
         foreach (var v in root.DescendantNodes().OfType<VariableDeclaratorSyntax>())
         {
+            if (v.Initializer?.Value is ConditionalExpressionSyntax conditional
+                && (conditional.WhenTrue.IsKind(SyntaxKind.NullLiteralExpression) || conditional.WhenFalse.IsKind(SyntaxKind.NullLiteralExpression)))
+                _nullableLocals.Add(v.Identifier.ValueText);
+
             if (v.Initializer?.Value is ElementAccessExpressionSyntax selection && ComboSelectedSubItemAccess(selection) is not null)
             {
                 _itemLocals.Add(v.Identifier.ValueText);
@@ -215,9 +223,12 @@ internal sealed partial class MethodTranslator
             if (simpleType == "DataTable")
             {
                 _dataTableLocals.Add(v.Identifier.ValueText);
-                if (DataSourceGrid(initialValue) is { } grid
-                    && _scope.DataTableColumns.TryGetValue(grid, out var columns))
-                    _scope.DataTableColumns[v.Identifier.ValueText] = columns;
+                if (DataSourceGrid(initialValue) is { } grid)
+                {
+                    _nullableLocals.Add(v.Identifier.ValueText);
+                    if (_scope.DataTableColumns.TryGetValue(grid, out var columns))
+                        _scope.DataTableColumns[v.Identifier.ValueText] = columns;
+                }
             }
             if (simpleType == "DataRow")
                 _dataRowLocals.Add(v.Identifier.ValueText);
@@ -668,7 +679,10 @@ internal sealed partial class MethodTranslator
                 return tableRows;
             case ElementAccessExpressionSyntax rowCell when DataRowCellAccess(rowCell) is { } cell:
                 return cell;
-            case ElementAccessExpressionSyntax el: return $"{Ex(el.Expression)}[{string.Join(", ", el.ArgumentList.Arguments.Select(a2 => Ex(a2.Expression)))}]";
+            case ElementAccessExpressionSyntax el:
+                var target = Ex(el.Expression);
+                var optional = NullableLocal(el.Expression) is not null ? "?." : "";
+                return $"{target}{optional}[{string.Join(", ", el.ArgumentList.Arguments.Select(a2 => Ex(a2.Expression)))}]";
             case CastExpressionSyntax cast: return Cast(cast);
             case InterpolatedStringExpressionSyntax interp: return Interpolated(interp);
             case ObjectCreationExpressionSyntax oc: return Create(oc);
@@ -727,6 +741,12 @@ internal sealed partial class MethodTranslator
         var name = ma.Name.Identifier.ValueText;
         var left = ma.Expression;
 
+        if (name == "Date"
+            && left is MemberAccessExpressionSyntax { Name.Identifier.ValueText: "Value", Expression: var datePicker }
+            && ControlOf(datePicker) is { } calendarId
+            && (_scope.Calendars.Contains(calendarId) || _scope.DatePickers.Contains(calendarId)))
+            return $"String({Ex(left)}).slice(0, 10)";
+
         if (name == "Rows" && DataTableName(left) is not null) return Ex(left);
         if (name == "Columns" && DataTableName(left) is not null)
             throw new Dropped("DataTable.Columns is schema metadata; row shape comes from the inferred columns");
@@ -751,6 +771,17 @@ internal sealed partial class MethodTranslator
             return $"{eventArgument.Identifier.ValueText}.{char.ToLowerInvariant(name[0])}{name[1..]}";
         if (name is "CellStyle" or "FormattingApplied" or "DesiredType" && left is IdentifierNameSyntax styleArgument && IsGridEventArgument(styleArgument.Identifier.ValueText))
             throw new Dropped($"e.{name} is appearance-only");
+        if (left is IdentifierNameSyntax eventArg && _eventArguments.Contains(eventArg.Identifier.ValueText))
+        {
+            var eventType = name switch
+            {
+                "Cancel" => "boolean",
+                "KeyChar" => "string",
+                "KeyCode" => "number",
+                _ => "unknown"
+            };
+            return $"({eventArg.Identifier.ValueText} as {{ {name}: {eventType} }}).{name}";
+        }
         if (ImageListMember(ma) is { } imageListMember) return imageListMember;
         if (TabCount(ma) is { } tabCount) return tabCount;
         if (HostCount(ma) is { } hostCount) return hostCount;
@@ -769,6 +800,12 @@ internal sealed partial class MethodTranslator
         {
             if (name is "DialogResult" or "Cursor") throw new Dropped(name);
             if (_scope.Controls.Contains(name)) throw new Untranslatable($"control '{name}' used as a value");
+            if (_scope.Fields.ContainsKey(name))
+            {
+                if (_scope.IsModule) return Identifier(name);
+                _scope.Output.UsesFieldModel = true;
+                return $"f.{name}";
+            }
             if (!_scope.Fields.ContainsKey(name) && !_scope.Functions.ContainsKey(name))
             {
                 // this.Text / this.Enabled ...: properties of the form itself live in the root control's model entry.
@@ -1124,16 +1161,18 @@ internal sealed partial class MethodTranslator
         string Arg(int i) => Ex(args[i].Expression);
         return (method, args.Count) switch
         {
-            ("Add", 1) when IsListItem(args[0].Expression) =>
-                $"({items}.push({Arg(0)}.text), {subItems}.push({Arg(0)}.subItems), {items}.length - 1)",
-            ("Add", 1) =>
-                $"({items}.push(String({Arg(0)})), {subItems}.push([]), {items}.length - 1)",
+            ("Add", 1) when IsListItem(args[0].Expression) => ReferenceEquals(inv, _statementCall)
+                ? $"((item) => {{ {items}.push(item.text); {subItems}.push(item.subItems); }})({Arg(0)})"
+                : $"((item) => ({items}.push(item.text), {subItems}.push(item.subItems), {items}.length - 1))({Arg(0)})",
+            ("Add", 1) => ReferenceEquals(inv, _statementCall)
+                ? $"((value) => {{ {items}.push(String(value)); {subItems}.push([]); }})({Arg(0)})"
+                : $"((value) => ({items}.push(String(value)), {subItems}.push([]), {items}.length - 1))({Arg(0)})",
             ("AddRange", 1) =>
                 $"((values) => {{ {items}.push(...values.map(String)); {subItems}.push(...values.map(() => [])); }})({Arg(0)})",
             ("Insert", 2) =>
-                $"({items}.splice({Arg(0)}, 0, String({Arg(1)})), {subItems}.splice({Arg(0)}, 0, []))",
+                $"((index, value) => {{ {items}.splice(index, 0, String(value)); {subItems}.splice(index, 0, []); }})({Arg(0)}, {Arg(1)})",
             ("RemoveAt", 1) =>
-                $"({items}.splice({Arg(0)}, 1), {subItems}.splice({Arg(0)}, 1))",
+                $"((index) => {{ {items}.splice(index, 1); {subItems}.splice(index, 1); }})({Arg(0)})",
             ("Remove", 1) =>
                 $"((index) => {{ if (index >= 0) {{ {items}.splice(index, 1); {subItems}.splice(index, 1); }} }})({items}.indexOf(String({Arg(0)})))",
             ("Clear", 0) => $"vm.{id}.clear()",
@@ -1446,17 +1485,32 @@ internal sealed partial class MethodTranslator
         if (index is LiteralExpressionSyntax { Token.Value: string columnName })
         {
             var mapped = columns?.FirstOrDefault(c => c.Equals(columnName, StringComparison.OrdinalIgnoreCase));
-            return mapped is null ? null : $"{Ex(access.Expression)}[{Str(mapped)}]";
+            return mapped is null ? null : NullableAccess(access.Expression, Str(mapped));
         }
         if (index is LiteralExpressionSyntax { Token.Value: int ordinal })
         {
             if (columns is null) throw new Untranslatable("DataRow numeric column access without inferred column order");
             if (ordinal < 0 || ordinal >= columns.Count)
                 throw new Untranslatable($"DataRow column index {ordinal} is outside the inferred table columns");
-            return $"{Ex(access.Expression)}[{Str(columns[ordinal])}]";
+            return NullableAccess(access.Expression, Str(columns[ordinal]));
         }
         return null;
     }
+
+    private string NullableAccess(ExpressionSyntax expression, string key)
+    {
+        var target = Ex(expression);
+        return $"{target}{(NullableLocal(expression) is null ? "" : "?.")}[{key}]";
+    }
+
+    private string? NullableLocal(ExpressionSyntax expression) => expression switch
+    {
+        ParenthesizedExpressionSyntax parenthesized => NullableLocal(parenthesized.Expression),
+        IdentifierNameSyntax id when _nullableLocals.Contains(id.Identifier.ValueText) => id.Identifier.ValueText,
+        ElementAccessExpressionSyntax element => NullableLocal(element.Expression),
+        MemberAccessExpressionSyntax member => NullableLocal(member.Expression),
+        _ => null
+    };
 
     private string? DataTableMethod(ExpressionSyntax receiver, string method, InvocationExpressionSyntax invocation)
     {
@@ -1598,6 +1652,7 @@ internal sealed partial class MethodTranslator
 
         if (op is "==" or "!=" && TryTabCompare(b, out var tabCompare)) return tabCompare;
         if (op is "==" or "!=" && TryDialogCompare(b, out var dialog)) return dialog;
+        if (op is "==" or "!=" && DataSetTableNullCheck(b) is { } tableNullCheck) return tableNullCheck;
 
         var left = Ex(b.Left);
         var right = Ex(b.Right);
@@ -1605,6 +1660,20 @@ internal sealed partial class MethodTranslator
         if (op is "&" or "|" && IsConditionLike(b.Left) && IsConditionLike(b.Right)) op = op == "&" ? "&&" : "||";
         op = op switch { "==" => "===", "!=" => "!==", _ => op };
         return $"{left} {op} {right}";
+    }
+
+    private string? DataSetTableNullCheck(BinaryExpressionSyntax expression)
+    {
+        var tableAccess = expression.Right.IsKind(SyntaxKind.NullLiteralExpression) ? expression.Left
+            : expression.Left.IsKind(SyntaxKind.NullLiteralExpression) ? expression.Right
+            : null;
+        if (tableAccess is not ElementAccessExpressionSyntax table
+            || DataSetTableMapping(table) is null
+            || table.Expression is not MemberAccessExpressionSyntax { Expression: IdentifierNameSyntax dataSet })
+            return null;
+
+        var isNotNull = expression.OperatorToken.IsKind(SyntaxKind.ExclamationEqualsToken);
+        return $"{dataSet.Identifier.ValueText} {(isNotNull ? "!==" : "===")} null";
     }
 
     /// <summary>Syntactically a boolean: a comparison, a logical operation, `!x`, `true`/`false`, or a parenthesised one.</summary>
@@ -1961,7 +2030,8 @@ internal sealed partial class MethodTranslator
         // Instance method on a value.
         var args = Args(inv);
         var recv = Ex(receiver);
-        if (method == "ToString" && args.Count == 0) return $"String({recv})";
+        if (method == "ToString" && args.Count == 0)
+            return NullableLocal(receiver) is null ? $"String({recv})" : $"String({recv} ?? '')";
         if (method == "ToShortDateString" && args.Count == 0) return $"String({recv}).slice(0, 10)";
         if (method == "Equals" && args.Count == 1)
             return $"({Binary(SyntaxFactory.BinaryExpression(SyntaxKind.EqualsExpression, receiver, inv.ArgumentList.Arguments[0].Expression))})";
@@ -2098,7 +2168,10 @@ internal sealed partial class MethodTranslator
             case ("Convert", "ToDouble" or "ToDecimal" or "ToSingle") or ("double" or "Double" or "decimal" or "Decimal" or "float", "Parse") when args.Count == 1:
                 return $"Number.parseFloat(String({args[0]}))";
             case ("Convert", "ToDateTime") when args.Count == 1: return $"String({args[0]})";
-            case ("Convert", "ToString") when args.Count == 1: return $"String({args[0]})";
+            case ("Convert", "ToString") when args.Count == 1:
+                return NullableLocal(inv.ArgumentList.Arguments[0].Expression) is null
+                    ? $"String({args[0]})"
+                    : $"String({args[0]} ?? '')";
             case ("Convert", "ToBoolean") when args.Count == 1: return $"Boolean({args[0]})";
             case ("Math", "Max" or "Min" or "Abs" or "Round" or "Floor" or "Pow" or "Sqrt"): return $"Math.{char.ToLowerInvariant(method[0])}{method[1..]}({string.Join(", ", args)})";
             case ("Math", "Ceiling"): return $"Math.ceil({string.Join(", ", args)})";

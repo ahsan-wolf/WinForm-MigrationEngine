@@ -88,6 +88,7 @@ public static class PageTranslator
             if (node.Effective() is "System.Windows.Forms.DataGridView" or "System.Windows.Forms.DataGrid") scope.Grids.Add(node.Id);
             if (node.Effective() == "System.Windows.Forms.TreeView") scope.TreeViews.Add(node.Id);
             if (node.Effective() == "System.Windows.Forms.MonthCalendar") scope.Calendars.Add(node.Id);
+            if (node.Effective() == "System.Windows.Forms.DateTimePicker") scope.DatePickers.Add(node.Id);
             foreach (var (key, value) in node.Attributes.Where(a => a.Key.StartsWith("Fallback.Alias.", StringComparison.Ordinal)))
             {
                 if (!scope.Aliases.TryGetValue(node.Id, out var map)) scope.Aliases[node.Id] = map = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -286,6 +287,33 @@ public static class PageTranslator
         return scope.Support.TryGetValue(simple, out cls!) && !cls.IsEnum && !cls.Ir.IsStatic;
     }
 
+    private static bool SupportInstanceClass(
+        PageScope scope,
+        ExpressionSyntax receiver,
+        IReadOnlyDictionary<string, SupportClassInfo> locals,
+        out SupportClassInfo cls)
+    {
+        while (receiver is ParenthesizedExpressionSyntax parenthesized)
+            receiver = parenthesized.Expression;
+
+        switch (receiver)
+        {
+            case IdentifierNameSyntax id when locals.TryGetValue(id.Identifier.ValueText, out cls!):
+                return true;
+            case IdentifierNameSyntax id when FieldClass(scope, id.Identifier.ValueText, out cls!):
+                return true;
+            case MemberAccessExpressionSyntax { Expression: ThisExpressionSyntax } field
+                when FieldClass(scope, field.Name.Identifier.ValueText, out cls!):
+                return true;
+            case ObjectCreationExpressionSyntax creation
+                when scope.Support.TryGetValue(Simple(creation.Type), out cls!) && !cls.IsEnum && !cls.Ir.IsStatic:
+                return true;
+            default:
+                cls = null!;
+                return false;
+        }
+    }
+
     internal static void ColorAsync(PageScope scope, List<MemberIr> methods)
     {
         var direct = new HashSet<string>(StringComparer.Ordinal);
@@ -312,8 +340,8 @@ public static class PageTranslator
             {
                 switch (inv.Expression)
                 {
-                    case MemberAccessExpressionSyntax { Expression: IdentifierNameSyntax iid } ima
-                        when (instanceLocals.TryGetValue(iid.Identifier.ValueText, out var instanceClass) || FieldClass(scope, iid.Identifier.ValueText, out instanceClass))
+                    case MemberAccessExpressionSyntax ima
+                        when SupportInstanceClass(scope, ima.Expression, instanceLocals, out var instanceClass)
                              && instanceClass.Functions.TryGetValue(ima.Name.Identifier.ValueText, out var instanceFns):
                         if (instanceFns.Any(fn => fn.IsAsync)) direct.Add(m.Name);
                         break;
@@ -384,10 +412,25 @@ public static class PageTranslator
     private static void TranslateMethod(PageScope scope, MethodTranslation t, MemberFunction fn, bool demoted, IReadOnlyDictionary<string, WiredHandler> wired, IReadOnlySet<int> demotedLines)
     {
         var m = t.Member;
+        var crystalReports = IsCrystalReportsCode(m.Body);
+        if (crystalReports)
+        {
+            fn.IsAsync = false;
+            t.IsAsync = false;
+            t.Status = TranslationStatus.NotTranslated;
+            t.Todos = 1;
+            t.Reasons.Add("Crystal Reports code has no browser equivalent");
+            if (t.IsWiredHandler) return;
+        }
+
         var translator = MethodTranslatorFactory.Create(scope, m);
         var body = new List<string>();
         int top = 0, fallbacks = 0;
-        if (demoted)
+        if (crystalReports)
+        {
+            // Keep Crystal Reports methods as source comments; never emit a partial browser implementation.
+        }
+        else if (demoted)
         {
             t.Reasons.Add("demoted by the TypeScript compile gate");
             t.Todos = 1;
@@ -404,8 +447,11 @@ public static class PageTranslator
             t.Bypasses.AddRange(translator.Bypasses);
         }
 
-        var allFellBack = demoted || (top > 0 && fallbacks == top && body.All(l => l.TrimStart().StartsWith("//", StringComparison.Ordinal)));
-        t.Status = allFellBack ? TranslationStatus.NotTranslated : t.Todos > 0 ? TranslationStatus.Partial : TranslationStatus.Complete;
+        if (!crystalReports)
+        {
+            var allFellBack = demoted || (top > 0 && fallbacks == top && body.All(l => l.TrimStart().StartsWith("//", StringComparison.Ordinal)));
+            t.Status = allFellBack ? TranslationStatus.NotTranslated : t.Todos > 0 ? TranslationStatus.Partial : TranslationStatus.Complete;
+        }
 
         // Wired handlers that could not be translated keep the old stub path (navigation lines + commented C#), built by the generator.
         if (t.Status == TranslationStatus.NotTranslated && t.IsWiredHandler) return;
@@ -432,6 +478,20 @@ public static class PageTranslator
         t.Lines = lines;
     }
 
+    private static bool IsCrystalReportsCode(string? body)
+    {
+        if (string.IsNullOrWhiteSpace(body)) return false;
+        var root = CSharpSyntaxTree.ParseText(body).GetRoot();
+        var crystalMembers = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "CrystalReportViewer", "ReportDocument", "ReportSource", "DataDefinition", "ParameterFields",
+            "ParameterFieldDefinitions", "ParameterDiscreteValue", "TableLogOnInfo", "LogOnInfo",
+            "ConnectionInfo", "ApplyLogOnInfo", "ApplyCurrentValues", "SetParameterValue"
+        };
+        return root.DescendantNodesAndSelf().OfType<IdentifierNameSyntax>()
+            .Any(identifier => crystalMembers.Contains(identifier.Identifier.ValueText));
+    }
+
     /// <summary>The TypeScript name of a C# parameter (reserved words get a trailing underscore).</summary>
     internal static string ParameterName(string name) => JsReserved.Contains(name) ? name + "_" : name;
 
@@ -447,7 +507,11 @@ public static class PageTranslator
 
             var type = scope.Vocabulary.MapType(p.Type, scope.Output.TypeImports);
             if (fn.GridEvent && m.Parameters.IndexOf(p) == 1) { parts.Add($"{name}: WfGridCellEvent"); continue; }
-            if (fn.IgnoresArgs) { parts.Add($"{name}?: unknown"); continue; }
+            if (fn.IgnoresArgs)
+            {
+                parts.Add(m.Parameters.IndexOf(p) == 1 ? $"{name}: unknown = {{}}" : $"{name}?: unknown");
+                continue;
+            }
 
             if (p.DefaultValue is null) { parts.Add($"{name}: {type}"); continue; }
             try
@@ -547,6 +611,7 @@ public static class PageTranslator
             if (name.StartsWith('_') || reads > 0) continue;
 
             var e = Regex.Escape(name);
+            var writeReference = new Regex($@"(?<![\w.]){e}(?=\s*(?:=(?!=)|[+\-*/%|&^]=|\?\?=|\+\+|--))|(?<=\+\+|--){e}\b");
             for (var i = 0; i < result.Count; i++)
             {
                 if (result[i].TrimStart().StartsWith("//", StringComparison.Ordinal)) continue;
@@ -554,6 +619,7 @@ public static class PageTranslator
                     m => m.Groups[2].Success ? $"{m.Groups[1].Value}_{name}" : $"{m.Groups[3].Value}_{name})");
                 // plain writes of the renamed variable (`x = v;`) follow it, otherwise they would assign an undeclared name
                 if (renamed == result[i]) renamed = Regex.Replace(result[i], $@"^(\s*){e}(\s*=(?!=)\s)", $"$1_{name}$2");
+                if (renamed == result[i]) renamed = writeReference.Replace(result[i], "_" + name);
                 if (renamed == result[i]) continue;
                 result[i] = renamed; // every declaration of the name: nothing reads it anywhere in the method
             }
