@@ -83,13 +83,62 @@ public static class PageTranslator
             if (node.Effective() == "System.Windows.Forms.CheckedListBox") scope.CheckedLists.Add(node.Id);
             foreach (var (key, value) in node.Attributes)
                 if (key.StartsWith("Wired.", StringComparison.Ordinal) && value == "code") scope.CodeWired.Add($"{node.Id}.{key[6..]}");
-            if (node.Effective() == "System.Windows.Forms.DataGridView") scope.Grids.Add(node.Id);
+            if (node.Attributes.GetValueOrDefault("OnClick") is { Length: > 0 } clickHandler)
+                scope.ClickHandlers[node.Id] = clickHandler;
+            if (node.Effective() is "System.Windows.Forms.DataGridView" or "System.Windows.Forms.DataGrid") scope.Grids.Add(node.Id);
             if (node.Effective() == "System.Windows.Forms.TreeView") scope.TreeViews.Add(node.Id);
             if (node.Effective() == "System.Windows.Forms.MonthCalendar") scope.Calendars.Add(node.Id);
             foreach (var (key, value) in node.Attributes.Where(a => a.Key.StartsWith("Fallback.Alias.", StringComparison.Ordinal)))
             {
                 if (!scope.Aliases.TryGetValue(node.Id, out var map)) scope.Aliases[node.Id] = map = new Dictionary<string, string>(StringComparer.Ordinal);
                 map[key["Fallback.Alias.".Length..]] = value;
+            }
+        }
+        foreach (var grid in Walk(root).Where(n => scope.Grids.Contains(n.Id)))
+        {
+            var columns = grid.Children
+                .Where(c => c.Attributes.GetValueOrDefault("ParentSlot") == "Columns")
+                .Select(c => c.Attributes.GetValueOrDefault("DataPropertyName") ?? c.Attributes.GetValueOrDefault("MappingName"))
+                .Where(c => !string.IsNullOrWhiteSpace(c))
+                .Cast<string>()
+                .ToList();
+            if (columns.Count > 0) scope.DataTableColumns[grid.Id] = columns;
+        }
+        foreach (var body in unit.Page.Members.Select(m => m.Body).Where(b => !string.IsNullOrWhiteSpace(b)))
+        {
+            var tree = CSharpSyntaxTree.ParseText("class __W { void __M() " + body + " }");
+            var syntax = tree.GetRoot();
+            foreach (var call in syntax.DescendantNodes().OfType<InvocationExpressionSyntax>())
+            {
+                if (call.Expression is not MemberAccessExpressionSyntax
+                    {
+                        Name.Identifier.ValueText: "Add",
+                        Expression: MemberAccessExpressionSyntax
+                        {
+                            Name.Identifier.ValueText: "Columns",
+                            Expression: var tableExpression
+                        }
+                    }
+                    || call.ArgumentList.Arguments.FirstOrDefault()?.Expression is not LiteralExpressionSyntax { Token.Value: string column }
+                    || DataTableName(tableExpression) is not { } table)
+                    continue;
+                if (!scope.DataTableColumns.TryGetValue(table, out var existing))
+                    scope.DataTableColumns[table] = existing = new List<string>();
+                if (!existing.Contains(column, StringComparer.OrdinalIgnoreCase))
+                    scope.DataTableColumns[table] = existing.Append(column).ToList();
+            }
+            foreach (var assignment in syntax.DescendantNodes().OfType<AssignmentExpressionSyntax>())
+            {
+                if (assignment.Left is not MemberAccessExpressionSyntax
+                    {
+                        Name.Identifier.ValueText: "DataSource",
+                        Expression: var gridExpression
+                    }
+                    || ControlName(gridExpression) is not { } grid
+                    || DataTableName(assignment.Right) is not { } tableName
+                    || !scope.DataTableColumns.TryGetValue(grid, out var columns))
+                    continue;
+                scope.DataTableColumns.TryAdd(tableName, columns);
             }
         }
         foreach (var node in Walk(root))
@@ -199,6 +248,22 @@ public static class PageTranslator
         _ => null
     };
 
+    private static string? ControlName(ExpressionSyntax e) => e switch
+    {
+        IdentifierNameSyntax id => id.Identifier.ValueText,
+        MemberAccessExpressionSyntax { Expression: ThisExpressionSyntax } m => m.Name.Identifier.ValueText,
+        _ => null
+    };
+
+    private static string? DataTableName(ExpressionSyntax e) => e switch
+    {
+        IdentifierNameSyntax id => id.Identifier.ValueText,
+        MemberAccessExpressionSyntax { Expression: ThisExpressionSyntax } m => m.Name.Identifier.ValueText,
+        ParenthesizedExpressionSyntax p => DataTableName(p.Expression),
+        CastExpressionSyntax c => DataTableName(c.Expression),
+        _ => null
+    };
+
     /// <summary>A sample value for a constructor argument of a contract data type (first fixture row, or the fixture list), or a neutral primitive.</summary>
     internal static string? MockDefault(PageScope scope, string sourceType, string tsType, bool haveFixtures)
     {
@@ -257,6 +322,12 @@ public static class PageTranslator
                         break;
                     case MemberAccessExpressionSyntax { Expression: ThisExpressionSyntax } t when scope.Functions.ContainsKey(t.Name.Identifier.ValueText):
                         called.Add(t.Name.Identifier.ValueText);
+                        break;
+                    case MemberAccessExpressionSyntax { Name.Identifier.ValueText: "PerformClick", Expression: var control }
+                        when ControlName(control) is { } controlId
+                             && scope.ClickHandlers.TryGetValue(controlId, out var clickHandler)
+                             && scope.Functions.ContainsKey(clickHandler):
+                        called.Add(clickHandler);
                         break;
                     case MemberAccessExpressionSyntax { Expression: IdentifierNameSyntax sid } sma
                         when scope.Support.TryGetValue(sid.Identifier.ValueText, out var supportClass) && !scope.Fields.ContainsKey(sid.Identifier.ValueText)

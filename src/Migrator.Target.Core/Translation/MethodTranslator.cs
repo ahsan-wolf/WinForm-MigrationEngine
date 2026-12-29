@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Migrator.Target.Core.Generation;
 using Migrator.Target.Core.Ir;
 using WebFormsMigrator.IR.Models;
 
@@ -52,6 +53,8 @@ internal sealed partial class MethodTranslator
     private readonly Dictionary<string, string> _supportLocals = new(StringComparer.Ordinal);
     private readonly HashSet<string> _confirmLocals = new(StringComparer.Ordinal);
     private readonly HashSet<string> _catchVars = new(StringComparer.Ordinal);
+    private readonly HashSet<string> _dataRowLocals = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, IReadOnlyList<string>> _dataRowColumns = new(StringComparer.Ordinal);
 
     /// <summary>Locals and parameters that hold a ListViewItem (declared as one, or initialised from a ListView collection).</summary>
     private readonly HashSet<string> _itemLocals = new(StringComparer.Ordinal);
@@ -73,6 +76,9 @@ internal sealed partial class MethodTranslator
 
     /// <summary>Locals declared with a type that has no TypeScript counterpart (ListViewItem, TreeNode, StringBuilder, ...): any member access falls back.</summary>
     private readonly HashSet<string> _opaqueLocals = new(StringComparer.Ordinal);
+    private readonly HashSet<string> _comboItemTypes = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, DataSetMapping> _dataSetLocals = new(StringComparer.Ordinal);
+    private readonly HashSet<string> _dataTableLocals = new(StringComparer.Ordinal);
 
     /// <summary>Locals assigned (or incremented, or passed by ref/out) after their declaration; the rest become `const`.</summary>
     private readonly HashSet<string> _reassigned = new(StringComparer.Ordinal);
@@ -149,6 +155,145 @@ internal sealed partial class MethodTranslator
                 if (v.Parent is VariableDeclarationSyntax { Type: IdentifierNameSyntax { Identifier.ValueText: "TreeNode" } }) _nodeLocals.Add(v.Identifier.ValueText);
             }
         }
+
+        var comboItems = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var call in root.DescendantNodes().OfType<InvocationExpressionSyntax>())
+        {
+            if (call.Expression is not MemberAccessExpressionSyntax { Name.Identifier.ValueText: "Add", Expression: MemberAccessExpressionSyntax collection })
+                continue;
+            if (collection.Name.Identifier.ValueText == "Items"
+                && ControlOf(collection.Expression) is { } comboId && _scope.Combos.Contains(comboId))
+            {
+                foreach (var arg in call.ArgumentList.Arguments)
+                    if (arg.Expression is IdentifierNameSyntax item) comboItems.Add(item.Identifier.ValueText);
+            }
+        }
+        foreach (var call in root.DescendantNodes().OfType<InvocationExpressionSyntax>())
+        {
+            if (call.Expression is MemberAccessExpressionSyntax { Name.Identifier.ValueText: "Add", Expression: MemberAccessExpressionSyntax { Name.Identifier.ValueText: "SubItems", Expression: IdentifierNameSyntax owner } }
+                && comboItems.Contains(owner.Identifier.ValueText))
+            {
+                foreach (var arg in call.ArgumentList.Arguments)
+                    if (arg.Expression is IdentifierNameSyntax item) comboItems.Add(item.Identifier.ValueText);
+            }
+        }
+
+        foreach (var v in root.DescendantNodes().OfType<VariableDeclaratorSyntax>())
+        {
+            if (!comboItems.Contains(v.Identifier.ValueText)
+                || v.Initializer?.Value is not ObjectCreationExpressionSyntax { Initializer: { } initializer } creation
+                || _scope.Support.ContainsKey(SimpleTypeName(creation.Type))
+                || !initializer.Expressions.OfType<AssignmentExpressionSyntax>()
+                    .Any(a => a.Left is IdentifierNameSyntax { Identifier.ValueText: "Text" }))
+                continue;
+
+            _itemLocals.Add(v.Identifier.ValueText);
+            _opaqueLocals.Remove(v.Identifier.ValueText);
+            _comboItemTypes.Add(SimpleTypeName(creation.Type));
+        }
+
+        foreach (var v in root.DescendantNodes().OfType<VariableDeclaratorSyntax>())
+        {
+            if (v.Initializer?.Value is ElementAccessExpressionSyntax selection && ComboSelectedSubItemAccess(selection) is not null)
+            {
+                _itemLocals.Add(v.Identifier.ValueText);
+                _opaqueLocals.Remove(v.Identifier.ValueText);
+            }
+        }
+
+        foreach (var v in root.DescendantNodes().OfType<VariableDeclaratorSyntax>())
+        {
+            if (v.Parent is not VariableDeclarationSyntax declaration || v.Initializer?.Value is not { } initialValue)
+                continue;
+            var declaredType = declaration.Type.IsVar
+                ? (initialValue as ObjectCreationExpressionSyntax)?.Type.ToString()
+                : declaration.Type.ToString();
+            if (declaredType is null) continue;
+            var simpleType = declaredType[(declaredType.LastIndexOf('.') + 1)..];
+            var callExpression = initialValue;
+            while (callExpression is ParenthesizedExpressionSyntax parenthesized) callExpression = parenthesized.Expression;
+            if (simpleType == "DataTable")
+            {
+                _dataTableLocals.Add(v.Identifier.ValueText);
+                if (DataSourceGrid(initialValue) is { } grid
+                    && _scope.DataTableColumns.TryGetValue(grid, out var columns))
+                    _scope.DataTableColumns[v.Identifier.ValueText] = columns;
+            }
+            if (simpleType == "DataRow")
+                _dataRowLocals.Add(v.Identifier.ValueText);
+
+            if (callExpression is InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax call })
+            {
+                var supportClass = SupportInstanceOf(call.Expression) ?? SupportTypeOf(call.Expression);
+                if (supportClass is not null)
+                {
+                    var argumentCount = ((InvocationExpressionSyntax)callExpression).ArgumentList.Arguments.Count;
+                    if (simpleType == "DataSet" && _scope.Service?.DataSetResult(supportClass.Name, call.Name.Identifier.ValueText, argumentCount) is { } dataSet)
+                        _dataSetLocals[v.Identifier.ValueText] = dataSet;
+                    else if (simpleType == "DataTable" && _scope.Service?.DataTableResult(supportClass.Name, call.Name.Identifier.ValueText, argumentCount) is not null)
+                        _dataTableLocals.Add(v.Identifier.ValueText);
+
+                    if (call.Name.Identifier.ValueText == "NewRow"
+                        && DataTableName(call.Expression) is { } tableName
+                        && _scope.DataTableColumns.TryGetValue(tableName, out var columns))
+                        _dataRowColumns[v.Identifier.ValueText] = columns;
+                }
+                else if (call.Name.Identifier.ValueText == "NewRow"
+                         && DataTableName(call.Expression) is { } tableName
+                         && _scope.DataTableColumns.TryGetValue(tableName, out var columns))
+                    _dataRowColumns[v.Identifier.ValueText] = columns;
+            }
+            else if (initialValue is ElementAccessExpressionSyntax row && DataTableRowsName(row.Expression) is { } rowTable
+                     && _scope.DataTableColumns.TryGetValue(rowTable, out var rowColumns))
+                _dataRowColumns[v.Identifier.ValueText] = rowColumns;
+        }
+
+        foreach (var v in root.DescendantNodes().OfType<VariableDeclaratorSyntax>())
+        {
+            if (v.Initializer?.Value is not InvocationExpressionSyntax
+                {
+                    Expression: MemberAccessExpressionSyntax { Name.Identifier.ValueText: "NewRow" } newRow
+                }
+                || DataTableName(newRow.Expression) is not { } tableName
+                || !_scope.DataTableColumns.TryGetValue(tableName, out var columns))
+                continue;
+            _dataRowLocals.Add(v.Identifier.ValueText);
+            _dataRowColumns[v.Identifier.ValueText] = columns;
+        }
+        foreach (var assignment in root.DescendantNodes().OfType<AssignmentExpressionSyntax>())
+        {
+            if (assignment.Left is not IdentifierNameSyntax target
+                || !_dataRowLocals.Contains(target.Identifier.ValueText)
+                || assignment.Right is not InvocationExpressionSyntax
+                {
+                    Expression: MemberAccessExpressionSyntax { Name.Identifier.ValueText: "NewRow" } newRow
+                }
+                || DataTableName(newRow.Expression) is not { } tableName
+                || !_scope.DataTableColumns.TryGetValue(tableName, out var columns))
+                continue;
+            _dataRowColumns[target.Identifier.ValueText] = columns;
+        }
+
+        foreach (var loop in root.DescendantNodes().OfType<ForEachStatementSyntax>())
+        {
+            if (loop.Type.ToString().Split('.').Last() != "DataRow") continue;
+            var columns = DataTableRowsName(loop.Expression) is { } tableName
+                ? _scope.DataTableColumns.GetValueOrDefault(tableName)
+                : loop.Expression is MemberAccessExpressionSyntax
+                    {
+                        Name.Identifier.ValueText: "Rows",
+                        Expression: ElementAccessExpressionSyntax dataSetTable
+                    }
+                    && DataSetTableMapping(dataSetTable)?.Columns is { Count: > 0 } dataSetColumns
+                        ? dataSetColumns
+                        : null;
+            if (columns is { Count: > 0 })
+            {
+                _dataRowLocals.Add(loop.Identifier.ValueText);
+                _dataRowColumns[loop.Identifier.ValueText] = columns;
+            }
+        }
+
         foreach (var a in root.DescendantNodes().OfType<AssignmentExpressionSyntax>())
             if (a.Left is IdentifierNameSyntax target) _reassigned.Add(target.Identifier.ValueText);
         foreach (var u in root.DescendantNodes().OfType<PrefixUnaryExpressionSyntax>().Where(u => u.IsKind(SyntaxKind.PreIncrementExpression) || u.IsKind(SyntaxKind.PreDecrementExpression)))
@@ -161,6 +306,7 @@ internal sealed partial class MethodTranslator
         foreach (var f in root.DescendantNodes().OfType<ForEachStatementSyntax>())
         {
             _locals.Add(f.Identifier.ValueText);
+            if (f.Type.ToString().Split('.').Last() == "DataRow") _dataRowLocals.Add(f.Identifier.ValueText);
             if ((f.Type.IsVar || f.Type.ToString() == "DataGridViewRow") && RowsCollectionGrid(f.Expression) is { } loopGrid) _rowLocals[f.Identifier.ValueText] = loopGrid;
             else if (IsOpaqueType(f.Type)) _opaqueLocals.Add(f.Identifier.ValueText);
             if (f.Type is IdentifierNameSyntax { Identifier.ValueText: "ListViewItem" }) _itemLocals.Add(f.Identifier.ValueText);
@@ -516,6 +662,12 @@ internal sealed partial class MethodTranslator
             case ElementAccessExpressionSyntax { ArgumentList.Arguments: { Count: 1 } imageArgs } images when ImageListOf(images.Expression) is { } imageList:
                 _scope.Output.UsesViewModel = true;
                 return $"(wfImageListUrl(vm.{imageList}, {Ex(imageArgs[0].Expression)}) ?? '')";
+            case ElementAccessExpressionSyntax comboSubItem when ComboSelectedSubItemAccess(comboSubItem) is { } comboSubItemText:
+                return $"wfListItem({comboSubItemText})";
+            case ElementAccessExpressionSyntax table when DataSetTableAccess(table) is { } tableRows:
+                return tableRows;
+            case ElementAccessExpressionSyntax rowCell when DataRowCellAccess(rowCell) is { } cell:
+                return cell;
             case ElementAccessExpressionSyntax el: return $"{Ex(el.Expression)}[{string.Join(", ", el.ArgumentList.Arguments.Select(a2 => Ex(a2.Expression)))}]";
             case CastExpressionSyntax cast: return Cast(cast);
             case InterpolatedStringExpressionSyntax interp: return Interpolated(interp);
@@ -574,6 +726,18 @@ internal sealed partial class MethodTranslator
     {
         var name = ma.Name.Identifier.ValueText;
         var left = ma.Expression;
+
+        if (name == "Rows" && DataTableName(left) is not null) return Ex(left);
+        if (name == "Columns" && DataTableName(left) is not null)
+            throw new Dropped("DataTable.Columns is schema metadata; row shape comes from the inferred columns");
+        if (name == "Rows" && left is IdentifierNameSyntax tableName && _dataTableLocals.Contains(tableName.Identifier.ValueText))
+            return tableName.Identifier.ValueText;
+        if (name == "Rows" && left is ElementAccessExpressionSyntax dataSetTable && DataSetTableAccess(dataSetTable) is { } tableRows)
+            return tableRows;
+        if (name == "SubItems" && ComboSelectedSubItems(left) is { } selectedSubItems)
+            return selectedSubItems;
+        if (ComboSubItemText(ma) is { } comboSubItemText)
+            return comboSubItemText;
 
         if (left is MemberAccessExpressionSyntax { Name.Identifier.ValueText: "Current", Expression: var currentOwner }
             && ControlOf(currentOwner) is { } currentSource && _scope.BindingSources.Contains(currentSource))
@@ -787,6 +951,10 @@ internal sealed partial class MethodTranslator
     private SupportClassInfo? SupportInstanceOf(ExpressionSyntax e)
     {
         if (_scope.Support.Count == 0) return null;
+        if (e is ParenthesizedExpressionSyntax parenthesized) return SupportInstanceOf(parenthesized.Expression);
+        if (e is ObjectCreationExpressionSyntax creation
+            && _scope.Support.TryGetValue(SimpleTypeName(creation.Type), out var created)
+            && !created.IsEnum && !created.Ir.IsStatic) return created;
         string? name = e switch
         {
             IdentifierNameSyntax id => id.Identifier.ValueText,
@@ -893,10 +1061,56 @@ internal sealed partial class MethodTranslator
     /// <summary>ComboBox members kept in the page model: `Items`, `SelectedIndex`, `SelectedItem` / `SelectedValue` (the selected text, null when none).</summary>
     private string? ComboMember(string id, string name)
     {
-        string? key = name switch { "Items" => "items", "SelectedIndex" => "selectedIndex", "SelectedItem" or "SelectedValue" => "selected", _ => null };
+        string? key = name switch { "Items" => "items", "SelectedIndex" => "selectedIndex", "Selected" or "SelectedItem" or "SelectedValue" => "selected", _ => null };
         if (key is null) return null;
         _scope.Output.UsesViewModel = true;
         return $"vm.{id}.{key}";
+    }
+
+    private string? ComboSelectedSubItems(ExpressionSyntax selected)
+    {
+        if (selected is not MemberAccessExpressionSyntax { Name.Identifier.ValueText: "Selected" or "SelectedItem" or "SelectedValue", Expression: var owner }
+            || ControlOf(owner) is not { } id || !_scope.Combos.Contains(id)) return null;
+        _scope.Output.UsesViewModel = true;
+        return $"(vm.{id}.itemSubItems[vm.{id}.selectedIndex] ?? [])";
+    }
+
+    private string? ComboSubItemText(MemberAccessExpressionSyntax member)
+    {
+        if (member.Name.Identifier.ValueText != "Text"
+            || member.Expression is not ElementAccessExpressionSyntax item
+            || ComboSelectedSubItemAccess(item) is not { } subItemText) return null;
+        return $"({subItemText} ?? '')";
+    }
+
+    private string? ComboSelectedSubItemAccess(ElementAccessExpressionSyntax item)
+    {
+        if (item.Expression is not MemberAccessExpressionSyntax { Name.Identifier.ValueText: "SubItems", Expression: var selected }
+            || item.ArgumentList.Arguments.Count != 1
+            || ComboSelectedSubItems(selected) is not { } subItems) return null;
+        return $"{subItems}[{Ex(item.ArgumentList.Arguments[0].Expression)}]";
+    }
+
+    private string? DataSetTableAccess(ElementAccessExpressionSyntax table)
+    {
+        if (DataSetTableMapping(table) is not { } mapping
+            || table.Expression is not MemberAccessExpressionSyntax { Expression: IdentifierNameSyntax dataSet })
+            return null;
+        return $"({dataSet.Identifier.ValueText}?.[{Str(mapping.ResponseKey)}] ?? [])";
+    }
+
+    private DataSetMapping? DataSetTableMapping(ElementAccessExpressionSyntax table)
+    {
+        if (table.Expression is not MemberAccessExpressionSyntax
+            {
+                Name.Identifier.ValueText: "Tables",
+                Expression: IdentifierNameSyntax dataSet
+            }
+            || !_dataSetLocals.TryGetValue(dataSet.Identifier.ValueText, out var mapping)
+            || table.ArgumentList.Arguments.Count != 1
+            || table.ArgumentList.Arguments[0].Expression is not LiteralExpressionSyntax { Token.Value: int index }
+            || index != 0) return null;
+        return mapping;
     }
 
     /// <summary>Calls on `combo.Items`: Add, AddRange, Insert, RemoveAt, Remove, Clear, Contains, IndexOf over the model's string items.</summary>
@@ -905,15 +1119,23 @@ internal sealed partial class MethodTranslator
         if (receiver is not MemberAccessExpressionSyntax { Name.Identifier.ValueText: "Items", Expression: var owner } || ControlOf(owner) is not { } id || !_scope.Combos.Contains(id)) return null;
         _scope.Output.UsesViewModel = true;
         var items = $"vm.{id}.items";
+        var subItems = $"vm.{id}.itemSubItems";
         var args = inv.ArgumentList.Arguments;
         string Arg(int i) => Ex(args[i].Expression);
         return (method, args.Count) switch
         {
-            ("Add", 1) => $"{items}.push(String({Arg(0)}))",
-            ("AddRange", 1) => $"{items}.push(...({Arg(0)}).map(String))",
-            ("Insert", 2) => $"{items}.splice({Arg(0)}, 0, String({Arg(1)}))",
-            ("RemoveAt", 1) => $"{items}.splice({Arg(0)}, 1)",
-            ("Remove", 1) => $"{items}.splice({items}.indexOf(String({Arg(0)})) >>> 0, 1)",
+            ("Add", 1) when IsListItem(args[0].Expression) =>
+                $"({items}.push({Arg(0)}.text), {subItems}.push({Arg(0)}.subItems), {items}.length - 1)",
+            ("Add", 1) =>
+                $"({items}.push(String({Arg(0)})), {subItems}.push([]), {items}.length - 1)",
+            ("AddRange", 1) =>
+                $"((values) => {{ {items}.push(...values.map(String)); {subItems}.push(...values.map(() => [])); }})({Arg(0)})",
+            ("Insert", 2) =>
+                $"({items}.splice({Arg(0)}, 0, String({Arg(1)})), {subItems}.splice({Arg(0)}, 0, []))",
+            ("RemoveAt", 1) =>
+                $"({items}.splice({Arg(0)}, 1), {subItems}.splice({Arg(0)}, 1))",
+            ("Remove", 1) =>
+                $"((index) => {{ if (index >= 0) {{ {items}.splice(index, 1); {subItems}.splice(index, 1); }} }})({items}.indexOf(String({Arg(0)})))",
             ("Clear", 0) => $"vm.{id}.clear()",
             ("Contains", 1) => $"{items}.includes(String({Arg(0)}))",
             ("IndexOf", 1) => $"{items}.indexOf(String({Arg(0)}))",
@@ -930,7 +1152,7 @@ internal sealed partial class MethodTranslator
             var sub = $"{Ex(owner)}.subItems";
             return (method, argList.Count) switch
             {
-                ("Add", 1) => $"{sub}.push({Ex(argList[0].Expression)})",
+                ("Add", 1) => $"{sub}.push({(IsListItem(argList[0].Expression) ? Ex(argList[0].Expression) + ".text" : Ex(argList[0].Expression))})",
                 ("Clear", 0) => $"{sub}.splice(0)",
                 _ => throw new Untranslatable($"SubItems.{method}(...)")
             };
@@ -1141,14 +1363,135 @@ internal sealed partial class MethodTranslator
     /// <summary>The control id when the expression is `ctl` or `this.ctl` and names a control of this page.</summary>
     private string? ControlOf(ExpressionSyntax e)
     {
+        if (e is MemberAccessExpressionSyntax { Expression: ThisExpressionSyntax } thisMember)
+        {
+            var control = thisMember.Name.Identifier.ValueText;
+            return _scope.Controls.Contains(control) || control == _scope.RootId ? control : null;
+        }
         var name = e switch
         {
             IdentifierNameSyntax id => id.Identifier.ValueText,
-            MemberAccessExpressionSyntax { Expression: ThisExpressionSyntax } m => m.Name.Identifier.ValueText,
             _ => null
         };
         if (name is null || _locals.Contains(name) || _scope.Fields.ContainsKey(name)) return null;
         return _scope.Controls.Contains(name) || name == _scope.RootId ? name : null;
+    }
+
+    private static string? ControlName(ExpressionSyntax e) => e switch
+    {
+        IdentifierNameSyntax id => id.Identifier.ValueText,
+        MemberAccessExpressionSyntax { Expression: ThisExpressionSyntax } member => member.Name.Identifier.ValueText,
+        _ => null
+    };
+
+    private string? DataTableName(ExpressionSyntax expression)
+    {
+        if (expression is ParenthesizedExpressionSyntax parenthesized) return DataTableName(parenthesized.Expression);
+        if (expression is CastExpressionSyntax cast) return DataTableName(cast.Expression);
+        var name = expression switch
+        {
+            IdentifierNameSyntax id => id.Identifier.ValueText,
+            MemberAccessExpressionSyntax { Expression: ThisExpressionSyntax } member => member.Name.Identifier.ValueText,
+            _ => null
+        };
+        if (name is null) return null;
+        if (_dataTableLocals.Contains(name)) return name;
+        return _scope.Fields.TryGetValue(name, out var field)
+               && field.Type.Trim().TrimEnd('?').Split('.').Last() == "DataTable" ? name : null;
+    }
+
+    private string? DataTableRowsName(ExpressionSyntax expression) =>
+        expression is MemberAccessExpressionSyntax { Name.Identifier.ValueText: "Rows", Expression: var table }
+            ? DataTableName(table)
+            : null;
+
+    private string? DataSourceGrid(ExpressionSyntax expression)
+    {
+        while (expression is ParenthesizedExpressionSyntax parenthesized) expression = parenthesized.Expression;
+        if (expression is CastExpressionSyntax cast) expression = cast.Expression;
+        if (expression is not MemberAccessExpressionSyntax { Name.Identifier.ValueText: "DataSource", Expression: var owner }) return null;
+        var id = ControlOf(owner);
+        if (id is null) id = owner switch
+        {
+            IdentifierNameSyntax name when _scope.Controls.Contains(name.Identifier.ValueText) => name.Identifier.ValueText,
+            MemberAccessExpressionSyntax { Expression: ThisExpressionSyntax } member when _scope.Controls.Contains(member.Name.Identifier.ValueText) => member.Name.Identifier.ValueText,
+            _ => null
+        };
+        return id is not null && _scope.Grids.Contains(id) ? id : null;
+    }
+
+    private string? DataRowCellAccess(ElementAccessExpressionSyntax access)
+    {
+        IReadOnlyList<string>? columns = null;
+        var isDataRow = false;
+        if (access.Expression is IdentifierNameSyntax row && _dataRowLocals.Contains(row.Identifier.ValueText))
+        {
+            isDataRow = true;
+            _dataRowColumns.TryGetValue(row.Identifier.ValueText, out columns);
+        }
+        else if (DataTableRowsName(access.Expression) is { } table)
+        {
+            isDataRow = true;
+            _scope.DataTableColumns.TryGetValue(table, out columns);
+        }
+        else if (access.Expression is ElementAccessExpressionSyntax rowAccess
+                 && DataTableRowsName(rowAccess.Expression) is { } rowTable)
+        {
+            isDataRow = true;
+            _scope.DataTableColumns.TryGetValue(rowTable, out columns);
+        }
+        if (!isDataRow || access.ArgumentList.Arguments.Count != 1) return null;
+
+        var index = access.ArgumentList.Arguments[0].Expression;
+        if (index is LiteralExpressionSyntax { Token.Value: string columnName })
+        {
+            var mapped = columns?.FirstOrDefault(c => c.Equals(columnName, StringComparison.OrdinalIgnoreCase));
+            return mapped is null ? null : $"{Ex(access.Expression)}[{Str(mapped)}]";
+        }
+        if (index is LiteralExpressionSyntax { Token.Value: int ordinal })
+        {
+            if (columns is null) throw new Untranslatable("DataRow numeric column access without inferred column order");
+            if (ordinal < 0 || ordinal >= columns.Count)
+                throw new Untranslatable($"DataRow column index {ordinal} is outside the inferred table columns");
+            return $"{Ex(access.Expression)}[{Str(columns[ordinal])}]";
+        }
+        return null;
+    }
+
+    private string? DataTableMethod(ExpressionSyntax receiver, string method, InvocationExpressionSyntax invocation)
+    {
+        if (receiver is MemberAccessExpressionSyntax { Name.Identifier.ValueText: "Columns", Expression: var table }
+            && DataTableName(table) is not null)
+        {
+            if (method == "Add") throw new Dropped("DataTable.Columns.Add defines schema metadata; the inferred grid columns carry the schema");
+            return null;
+        }
+
+        if (DataTableName(receiver) is { } dataTable)
+        {
+            if (method == "NewRow" && invocation.ArgumentList.Arguments.Count == 0) return "{} as Record<string, unknown>";
+            if (method == "Clear" && invocation.ArgumentList.Arguments.Count == 0) return $"{Identifier(dataTable)}.splice(0)";
+            if (method == "Dispose" && invocation.ArgumentList.Arguments.Count == 0) throw new Dropped("DataTable.Dispose has no browser resource to release");
+        }
+
+        if (DataTableRowsName(receiver) is { } rows)
+        {
+            var args = invocation.ArgumentList.Arguments;
+            return (method, args.Count) switch
+            {
+                ("Add", 1) => $"{Identifier(rows)}.push({Ex(args[0].Expression)})",
+                ("Clear", 0) => $"{Identifier(rows)}.splice(0)",
+                ("RemoveAt", 1) => $"{Identifier(rows)}.splice({Ex(args[0].Expression)}, 1)",
+                ("Remove", 1) => $"((index) => {{ if (index >= 0) {Identifier(rows)}.splice(index, 1); }})({Identifier(rows)}.indexOf({Ex(args[0].Expression)}))",
+                _ => throw new Untranslatable($"DataTable.Rows.{method}(...) is not translated")
+            };
+        }
+
+        if (method == "Delete" && invocation.ArgumentList.Arguments.Count == 0
+            && receiver is ElementAccessExpressionSyntax row
+            && DataTableRowsName(row.Expression) is { } owner)
+            return $"{Identifier(owner)}.splice({Ex(row.ArgumentList.Arguments[0].Expression)}, 1)";
+        return null;
     }
 
     /// <summary>Simple type name for `string`, `Math`, `Vendor.Api`, ... when the expression denotes a type, not a variable.</summary>
@@ -1411,9 +1754,27 @@ internal sealed partial class MethodTranslator
             return args.Count == 1 ? $"[...{Ex(args[0].Expression)}]" : "[]";
         }
         if (type is "Dictionary" or "SortedDictionary" or "Hashtable" && args.Count == 0 && oc.Initializer is null) return "{}";
+        if (type == "DataTable") return "[] as Record<string, unknown>[]";
         if (type == "ListViewItem") return CreateListItem(oc);
         if (type == "TreeNode") return CreateTreeNode(oc);
         if (_scope.Support.TryGetValue(type, out var supportNew) && !supportNew.IsEnum && !supportNew.Ir.IsStatic) return CreateSupport(supportNew, oc);
+        if (_comboItemTypes.Contains(type) && oc.Initializer is { } itemInitializer)
+        {
+            var fields = itemInitializer.Expressions.OfType<AssignmentExpressionSyntax>()
+                .Where(a => a.Left is IdentifierNameSyntax && a.IsKind(SyntaxKind.SimpleAssignmentExpression))
+                .ToList();
+            if (fields.Count == itemInitializer.Expressions.Count
+                && fields.Any(a => a.Left is IdentifierNameSyntax { Identifier.ValueText: "Text" })
+                && fields.All(a => a.Left is IdentifierNameSyntax field && ListItemProps.ContainsKey(field.Identifier.ValueText)))
+            {
+                var text = fields.First(a => a.Left is IdentifierNameSyntax { Identifier.ValueText: "Text" });
+                var extras = fields.Where(a => !ReferenceEquals(a, text))
+                    .Select(a => $"{ListItemProps[((IdentifierNameSyntax)a.Left).Identifier.ValueText]}: {Ex(a.Right)}")
+                    .ToList();
+                var item = $"wfListItem({Ex(text.Right)})";
+                return extras.Count == 0 ? item : $"Object.assign({item}, {{ {string.Join(", ", extras)} }})";
+            }
+        }
         if (type.EndsWith("Exception", StringComparison.Ordinal) || type == "Exception")
             return $"new Error({string.Join(", ", args.Take(1).Select(x => Ex(x.Expression)))})";
         if (type == "Guid" && args.Count == 0) return "crypto.randomUUID()";
@@ -1531,6 +1892,10 @@ internal sealed partial class MethodTranslator
             return CallOwn(method, inv, top);
         }
 
+        if (method == "PerformClick" && inv.ArgumentList.Arguments.Count == 0
+            && ControlName(receiver) is { } clicked && _scope.ClickHandlers.TryGetValue(clicked, out var handler))
+            return CallOwn(handler, inv, top);
+
         if (ControlOf(receiver) is { } bindingSourceId && _scope.BindingSources.Contains(bindingSourceId))
         {
             _scope.Output.UsesViewModel = true;
@@ -1564,6 +1929,7 @@ internal sealed partial class MethodTranslator
 
         if (SupportTypeOf(receiver) is { IsEnum: false } supportClass) return CallSupport(supportClass, method, inv, top);
         if (SupportInstanceOf(receiver) is { } instanceType) return CallSupportInstance(instanceType, receiver, method, inv, top);
+        if (DataTableMethod(receiver, method, inv) is { } dataTableCall) return dataTableCall;
 
         var typeName = StaticTypeName(receiver);
         if (typeName is not null) return StaticCall(typeName, method, inv, top);
@@ -1596,6 +1962,7 @@ internal sealed partial class MethodTranslator
         var args = Args(inv);
         var recv = Ex(receiver);
         if (method == "ToString" && args.Count == 0) return $"String({recv})";
+        if (method == "ToShortDateString" && args.Count == 0) return $"String({recv}).slice(0, 10)";
         if (method == "Equals" && args.Count == 1)
             return $"({Binary(SyntaxFactory.BinaryExpression(SyntaxKind.EqualsExpression, receiver, inv.ArgumentList.Arguments[0].Expression))})";
         if (method == "ContainsKey" && args.Count == 1) return $"({args[0]} in {recv})";
@@ -1718,11 +2085,19 @@ internal sealed partial class MethodTranslator
             case ("string" or "String", "IsNullOrEmpty") when args.Count == 1: return $"!{Operand(args[0])}";
             case ("string" or "String", "IsNullOrWhiteSpace") when args.Count == 1: return $"!{Operand(args[0])}?.trim()";
             case ("string" or "String", "Join") when args.Count == 2: return $"{Operand(args[1])}.join({args[0]})";
+            case ("string" or "String", "Concat"):
+                return args.Count switch
+                {
+                    0 => "\"\"",
+                    1 => $"String({args[0]})",
+                    _ => $"[{string.Join(", ", args)}].map(value => value == null ? \"\" : String(value)).join(\"\")"
+                };
             case ("string" or "String", "Format"): return Format(inv);
             case ("Convert", "ToInt32" or "ToInt64" or "ToInt16" or "ToByte") or ("int" or "Int32" or "long" or "Int64", "Parse") when args.Count == 1:
                 return $"Number.parseInt(String({args[0]}), 10)";
             case ("Convert", "ToDouble" or "ToDecimal" or "ToSingle") or ("double" or "Double" or "decimal" or "Decimal" or "float", "Parse") when args.Count == 1:
                 return $"Number.parseFloat(String({args[0]}))";
+            case ("Convert", "ToDateTime") when args.Count == 1: return $"String({args[0]})";
             case ("Convert", "ToString") when args.Count == 1: return $"String({args[0]})";
             case ("Convert", "ToBoolean") when args.Count == 1: return $"Boolean({args[0]})";
             case ("Math", "Max" or "Min" or "Abs" or "Round" or "Floor" or "Pow" or "Sqrt"): return $"Math.{char.ToLowerInvariant(method[0])}{method[1..]}({string.Join(", ", args)})";

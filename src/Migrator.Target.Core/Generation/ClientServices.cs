@@ -13,6 +13,8 @@ public sealed record GridSource(string Class, string Method, string Table, bool 
 
 public sealed record GridSourceColumn(string Field, string Header, string SqlType);
 
+internal sealed record DataSetMapping(SchemaNaming.TableName Table, string ResponseKey, IReadOnlyList<string>? Columns);
+
 /// <summary>
 /// The client service layer of an app generated with `--api`: one service per page (`src/services/&lt;Page&gt;Service.ts`) over the generated API, typed DTOs
 /// of the inferred tables (`src/dto`), and the columns of grids inferred from the SELECT behind them. Everything derives from the support IR and the inferred
@@ -112,25 +114,31 @@ public sealed class ClientServices
             var table = _schema.Tables.FirstOrDefault(t => t.Name.Equals(sql.Groups["table"].Value, StringComparison.OrdinalIgnoreCase));
             if (table is null) continue;
 
-            var columns = new List<GridSourceColumn>();
-            var list = sql.Groups["cols"].Value.Trim();
-            if (list == "*" || list.EndsWith(".*", StringComparison.Ordinal))
-                columns.AddRange(table.Columns.Where(c => !c.IsSurrogate).Select(c => new GridSourceColumn(c.Name, Header(c.Name), c.SqlType)));
-            else
-                foreach (var item in list.Split(','))
-                {
-                    var part = Regex.Match(item.Trim(), @"^(?:\w+\.)?\[?(?<col>\w+)\]?(?:\s+(?:as\s+)?\[?(?<alias>\w+)\]?)?$", RegexOptions.IgnoreCase);
-                    if (!part.Success) continue;
-                    var col = table.Find(part.Groups["col"].Value);
-                    var field = part.Groups["alias"].Success ? part.Groups["alias"].Value : col?.Name ?? part.Groups["col"].Value;
-                    columns.Add(new GridSourceColumn(field, Header(field), col?.SqlType ?? "nvarchar(255)"));
-                }
-            if (columns.Count == 0) continue;
+            var columns = SelectColumns(sql, table);
+            if (columns is null) continue;
             var parameterless = member.Parameters.Count == 0 && !Regex.IsMatch(sql.Groups["rest"].Value, @"\bwhere\b", RegexOptions.IgnoreCase);
             var text = Regex.Replace(sql.Value, @"\s+", " ").Trim();
             return new GridSource(cls.Name, method, table.Name, parameterless, text.Length > 90 ? text[..90] + "…" : text, columns);
         }
         return null;
+    }
+
+    private static IReadOnlyList<GridSourceColumn>? SelectColumns(Match sql, DbTable table)
+    {
+        var columns = new List<GridSourceColumn>();
+        var list = sql.Groups["cols"].Value.Trim();
+        if (list == "*" || list.EndsWith(".*", StringComparison.Ordinal))
+            columns.AddRange(table.Columns.Where(c => !c.IsSurrogate).Select(c => new GridSourceColumn(c.Name, Header(c.Name), c.SqlType)));
+        else
+            foreach (var item in list.Split(','))
+            {
+                var part = Regex.Match(item.Trim(), @"^(?:\w+\.)?\[?(?<col>\w+)\]?(?:\s+(?:as\s+)?\[?(?<alias>\w+)\]?)?$", RegexOptions.IgnoreCase);
+                if (!part.Success) return null;
+                var col = table.Find(part.Groups["col"].Value);
+                var field = part.Groups["alias"].Success ? part.Groups["alias"].Value : col?.Name ?? part.Groups["col"].Value;
+                columns.Add(new GridSourceColumn(field, Header(field), col?.SqlType ?? "nvarchar(255)"));
+            }
+        return columns.Count > 0 ? columns : null;
     }
 
     private static string Header(string column)
@@ -201,6 +209,36 @@ public sealed class ClientServices
             .DistinctBy(t => t.Table.Name, StringComparer.OrdinalIgnoreCase)
             .ToList();
         return tables.Count == 1 ? tables[0] : null;
+    }
+
+    internal DataSetMapping? DataSetResult(ServerClass cls, ServerMethod method)
+    {
+        if (SimpleType(method.ReturnType) != "DataSet") return null;
+        var tables = TablesOf(cls.Name, method.Name)
+            .Select(t => _naming.Find(t.Name))
+            .Where(t => t is not null)
+            .Cast<SchemaNaming.TableName>()
+            .DistinctBy(t => t.Table.Name, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        if (tables.Count != 1) return null;
+
+        var body = _support.Classes.FirstOrDefault(c => c.Name == cls.Name)?.Members
+            .FirstOrDefault(m => m.Kind == MemberKind.Method && m.Name == method.Name && m.Body != null)?.Body;
+        if (body is null) return null;
+
+        var sql = Select.Match(body);
+        var columns = sql.Success && sql.Groups["table"].Value.Equals(tables[0].Table.Name, StringComparison.OrdinalIgnoreCase)
+            ? SelectColumns(sql, tables[0].Table)?.Select(c => c.Field).ToList()
+            : null;
+        var fills = Regex.Matches(body, @"\bFill\s*\((?<args>[^()]*)\)");
+        if (fills.Count != 1) return null;
+        var args = fills[0].Groups["args"].Value;
+        var namedTable = Regex.Match(args, @",\s*""(?<name>[^""]+)""\s*$");
+        if (namedTable.Success) return new DataSetMapping(tables[0], namedTable.Groups["name"].Value, columns);
+
+        return args.Contains(',') || string.IsNullOrWhiteSpace(args)
+            ? null
+            : new DataSetMapping(tables[0], "Table", columns);
     }
 
     internal static string SimpleType(string type)
@@ -287,18 +325,42 @@ public sealed class ClientServices
                     if (stateful) projectTypes.Add(cls);
                     var names = string.Join(", ", m.Parameters.Select(p => PageTranslator.ParameterName(p.Name)));
                     var mappedTable = _owner.DataTableResult(server, m);
-                    var ret = mappedTable is null ? ReturnTs(m.ReturnType, projectTypes) : ClientServices.RowType(mappedTable) + "[]";
+                    var mappedDataSet = _owner.DataSetResult(server, m);
+                    var rawReturn = ReturnTs(m.ReturnType, projectTypes);
+                    var ret = mappedTable is not null
+                        ? ClientServices.RowType(mappedTable) + "[] | null"
+                        : mappedDataSet is not null
+                            ? DataSetType(mappedDataSet)
+                            : rawReturn;
                     var call = m.IsStatic || server.IsStatic
-                        ? $"api.callStatic<{(mappedTable is null ? ret : "Record<string, unknown>[]")}>('{cls}', '{m.Route}', [{names}])"
-                        : $"api.call<{(mappedTable is null ? ret : "Record<string, unknown>[]")}>('{cls}', '{m.Route}', {(stateful ? "self" : "{}")}, [{names}], [{string.Join(", ", server.State.Select(s => "'" + s.Name + "'"))}])";
+                        ? $"api.callStatic<{rawReturn}>('{cls}', '{m.Route}', [{names}])"
+                        : $"api.call<{rawReturn}>('{cls}', '{m.Route}', {(stateful ? "self" : "{}")}, [{names}], [{string.Join(", ", server.State.Select(s => "'" + s.Name + "'"))}])";
                     sb.AppendLine($"    /** POST /api/{cls}/{m.Route} */");
-                    if (ClientServices.SimpleType(m.ReturnType) == "DataSet")
+                    if (ClientServices.SimpleType(m.ReturnType) == "DataSet" && mappedDataSet is null)
                         sb.AppendLine("    // TODO: DataSet table names must be checked against the inferred DTOs before mapping.");
                     if (ClientServices.SimpleType(m.ReturnType) == "DataTable" && mappedTable is null)
                         sb.AppendLine("    // TODO: DataTable return has no single inferred SQL table for a safe DTO mapping.");
-                    sb.AppendLine(mappedTable is null
-                        ? $"    {MemberName(m)}: ({string.Join(", ", args)}): Promise<{ret}> => {call},"
-                        : $"    {MemberName(m)}: async ({string.Join(", ", args)}): Promise<{ret}> => (await {call}).map({ClientServices.RowMapper(mappedTable)}),");
+                    if (mappedTable is not null)
+                    {
+                        sb.AppendLine($"    {MemberName(m)}: async ({string.Join(", ", args)}): Promise<{ret}> => {{");
+                        sb.AppendLine($"      const result = await {call};");
+                        sb.AppendLine($"      return result === null ? null : result.map({ClientServices.RowMapper(mappedTable)});");
+                        sb.AppendLine("    },");
+                    }
+                    else if (mappedDataSet is not null)
+                    {
+                        sb.AppendLine($"    {MemberName(m)}: async ({string.Join(", ", args)}): Promise<{ret}> => {{");
+                        sb.AppendLine($"      const result = await {call};");
+                        sb.AppendLine("      return result === null ? null : {");
+                        sb.AppendLine("        ...result,");
+                        sb.AppendLine($"        [{Quote(mappedDataSet.ResponseKey)}]: (result[{Quote(mappedDataSet.ResponseKey)}] ?? []).map({ClientServices.RowMapper(mappedDataSet.Table)}),");
+                        sb.AppendLine("      };");
+                        sb.AppendLine("    },");
+                    }
+                    else
+                    {
+                        sb.AppendLine($"    {MemberName(m)}: ({string.Join(", ", args)}): Promise<{ret}> => {call},");
+                    }
                 }
                 sb.AppendLine("  };");
             }
@@ -323,8 +385,12 @@ public sealed class ClientServices
                 foreach (var (className, methods) in _ops)
                     if (_owner.Class(className) is { } apiClass)
                         foreach (var method in methods)
+                        {
                             if (_owner.DataTableResult(apiClass, method) is { } resultTable)
                                 mappedResults.Add(resultTable.Table.Name);
+                            if (_owner.DataSetResult(apiClass, method) is { } dataSetTable)
+                                mappedResults.Add(dataSetTable.Table.Table.Name);
+                        }
                 var imports = tables.SelectMany(n => mappedResults.Contains(n.Table.Name)
                     ? new[] { "type " + n.Dto, n.Dto + "Columns", "type " + ClientServices.RowType(n), ClientServices.RowMapper(n) }
                     : new[] { "type " + n.Dto, n.Dto + "Columns" });
@@ -347,8 +413,9 @@ public sealed class ClientServices
                 "int" or "long" or "short" or "byte" or "double" or "float" or "decimal" or "uint" or "ulong" or "ushort" or "sbyte" or "Int32" or "Int64" or "Int16" or "Single" or "Double" or "Decimal" => "number",
                 "string" or "String" or "char" or "Char" or "DateTime" or "Guid" or "TimeSpan" or "DateTimeOffset" => "string",
                 "bool" or "Boolean" => "boolean",
-                "DataTable" => "Record<string, unknown>[]",
-                "DataSet" => "Record<string, Record<string, unknown>[]>",
+                "DataTable" or "DataView" => "Record<string, unknown>[] | null",
+                "DataSet" => "Record<string, Record<string, unknown>[]> | null",
+                "DataRow" => "Record<string, unknown>",
                 _ => "unknown"
             };
         }
@@ -359,6 +426,23 @@ public sealed class ClientServices
             var task = Regex.Match(t, @"^(?:\w+\.)*Task<(.+)>$");
             if (task.Success) t = task.Groups[1].Value;
             return t is "void" or "Task" ? "void" : Ts(t, projectTypes);
+        }
+
+        private static string DataSetType(DataSetMapping mapping) =>
+            $"Record<string, Record<string, unknown>[]> & {{ {ClientServices.Quote(mapping.ResponseKey)}: {ClientServices.RowType(mapping.Table)}[] }} | null";
+
+        internal DataSetMapping? DataSetResult(string cls, string method, int argumentCount)
+        {
+            if (!_ops.TryGetValue(cls, out var methods)) return null;
+            var candidates = methods.Where(m => m.Name == method && m.Parameters.Count == argumentCount).ToList();
+            return candidates.Count == 1 && _owner.Class(cls) is { } server ? _owner.DataSetResult(server, candidates[0]) : null;
+        }
+
+        internal SchemaNaming.TableName? DataTableResult(string cls, string method, int argumentCount)
+        {
+            if (!_ops.TryGetValue(cls, out var methods)) return null;
+            var candidates = methods.Where(m => m.Name == method && m.Parameters.Count == argumentCount).ToList();
+            return candidates.Count == 1 && _owner.Class(cls) is { } server ? _owner.DataTableResult(server, candidates[0]) : null;
         }
     }
 }

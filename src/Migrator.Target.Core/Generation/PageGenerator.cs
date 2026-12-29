@@ -800,11 +800,12 @@ public sealed partial class PageGenerator : IPageGenerator
         c.Model.TryGetValue(node.Id, out var existing);
         existing?.Remove("text");
         c.ModelSet(node.Id, "Items", $"{items} as string[]");
+        c.ModelSet(node.Id, "itemSubItems", "[] as string[][]");
         c.ModelSet(node.Id, "SelectedIndex", "-1");
         c.ModelSet(node.Id, "_text", text);
         c.ModelSet(node.Id, "text", "@raw:get text(): string { return this.selectedIndex >= 0 ? this.items[this.selectedIndex] : this._text; }, set text(v: string) { this._text = v; this.selectedIndex = this.items.indexOf(v); }");
         c.ModelSet(node.Id, "selected", "@raw:get selected(): string | null { return this.selectedIndex >= 0 ? this.items[this.selectedIndex] : null; }, set selected(v: string | null) { this.text = v ?? ''; }");
-        c.ModelSet(node.Id, "clear", "@raw:clear(): void { this.items.splice(0); this.selectedIndex = -1; this._text = ''; }");
+        c.ModelSet(node.Id, "clear", "@raw:clear(): void { this.items.splice(0); this.itemSubItems.splice(0); this.selectedIndex = -1; this._text = ''; }");
     }
 
     [GeneratedRegex(@"\b(\w+)\s*\.\s*(Items|SelectedIndex|SelectedItem|SelectedValue)\b")]

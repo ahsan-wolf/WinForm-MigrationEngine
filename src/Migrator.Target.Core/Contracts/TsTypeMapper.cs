@@ -102,9 +102,15 @@ public sealed class TsTypeMapper
             case "System.TimeSpan": return new TsType("string", TsKind.String);
             case "void": return new TsType("void", TsKind.Void);
             case "object": case "System.Object": return new TsType("unknown", TsKind.Unknown);
-            case "System.Data.DataTable": case "System.Data.DataSet": case "System.Data.DataView":
+            case "System.Data.DataTable": case "System.Data.DataView":
                 Note(cs, "mapped to Row[] (inferred — check against backend contract)");
-                return new TsType("Record<string, unknown>[]", TsKind.Array, null, new TsType("Record<string, unknown>", TsKind.Record));
+                return new TsType("Record<string, unknown>[] | null", TsKind.Array, null, new TsType("Record<string, unknown>", TsKind.Record));
+            case "System.Data.DataSet":
+                Note(cs, "mapped to a table-name keyed row map (inferred — check against backend contract)");
+                return new TsType("Record<string, Record<string, unknown>[]> | null", TsKind.Record);
+            case "System.Data.DataRow":
+                Note(cs, "mapped to a row record (inferred — check against backend contract)");
+                return new TsType("Record<string, unknown>", TsKind.Record);
         }
 
         if (_types.TryGetValue(cs, out var type))
