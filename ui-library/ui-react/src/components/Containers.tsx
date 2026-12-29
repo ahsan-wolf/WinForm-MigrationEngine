@@ -1,4 +1,4 @@
-import { Children, useContext, useEffect, useState, type ReactNode } from 'react';
+import { Children, useContext, useEffect, useState, type KeyboardEventHandler, type MouseEventHandler, type ReactNode } from 'react';
 import { WfCaptionBar, WfFrameContext, type WfCaptionFlags } from './Caption';
 import { useWfDialogOptional } from './Dialog';
 
@@ -6,6 +6,9 @@ const cls = (base: string, extra?: string): string => (extra ? `${base} ${extra}
 
 export interface WfFormProps extends WfCaptionFlags {
   title?: string; acceptButtonId?: string; cancelButtonId?: string; onLoad?: () => void;
+  onKeyDown?: KeyboardEventHandler<HTMLElement>; onKeyUp?: KeyboardEventHandler<HTMLElement>; onKeyPress?: KeyboardEventHandler<HTMLElement>;
+  onMouseDown?: MouseEventHandler<HTMLElement>; onMouseUp?: MouseEventHandler<HTMLElement>; onMouseMove?: MouseEventHandler<HTMLElement>;
+  onClick?: MouseEventHandler<HTMLElement>; onDoubleClick?: MouseEventHandler<HTMLElement>;
   /** The caption's close button. Default: `dialog.close()` (closes the dialog this form is shown in, or leaves the page). */
   onClose?: () => void;
   id?: string; className?: string; children?: ReactNode;
@@ -15,7 +18,7 @@ export interface WfFormProps extends WfCaptionFlags {
  * viewport (both toggle back). Inside a dialog the dialog's own caption is used and this form only reports its ControlBox / MinimizeBox / MaximizeBox flags.
  * Enter / Escape click the accept / cancel button by id (WinForms AcceptButton / CancelButton).
  */
-export function WfForm({ title, acceptButtonId, cancelButtonId, onLoad, onClose, controlBox = true, minimizeBox = true, maximizeBox = true, id, className, children }: WfFormProps) {
+export function WfForm({ title, acceptButtonId, cancelButtonId, onLoad, onClose, onKeyDown, onKeyUp, onKeyPress, onMouseDown, onMouseUp, onMouseMove, onClick, onDoubleClick, controlBox = true, minimizeBox = true, maximizeBox = true, id, className, children }: WfFormProps) {
   const frame = useContext(WfFrameContext);
   const dialog = useWfDialogOptional();
   const [minimized, setMinimized] = useState(false);
@@ -29,10 +32,14 @@ export function WfForm({ title, acceptButtonId, cancelButtonId, onLoad, onClose,
   return (
     <section id={id} aria-label={title} className={cls(`wf-form${minimized ? ' wf-form-min' : ''}${maximized ? ' wf-form-max' : ''}`, className)}
              onKeyDown={e => {
+             onKeyDown?.(e);
+             if (e.defaultPrevented) return;
                const target = e.key === 'Enter' ? acceptButtonId : e.key === 'Escape' ? cancelButtonId : undefined;
                const tag = (e.target as HTMLElement).tagName;
                if (target && tag !== 'TEXTAREA' && tag !== 'BUTTON') document.getElementById(target)?.click();
-             }}>
+           }}
+           onKeyUp={onKeyUp} onKeyPress={onKeyPress} onMouseDown={onMouseDown} onMouseUp={onMouseUp}
+           onMouseMove={onMouseMove} onClick={onClick} onDoubleClick={onDoubleClick}>
       {!frame && (title || controlBox) && (
         <WfCaptionBar className="wf-form-title" title={title} controlBox={controlBox} minimizeBox={minimizeBox} maximizeBox={maximizeBox}
                       minimized={minimized} maximized={maximized}

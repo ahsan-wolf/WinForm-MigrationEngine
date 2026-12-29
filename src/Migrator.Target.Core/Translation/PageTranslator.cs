@@ -57,12 +57,15 @@ public static class PageTranslator
     {
         var root = unit.Page.RootControl!;
         var output = new PageTranslation();
+        var dialogResults = ModalDialogResultAnalysis.AnalyzeAll(env.Units, env.Components);
+        output.DialogResultShape = dialogResults.GetValueOrDefault(unit.Name);
         var scope = new PageScope
         {
             RootId = root.Id,
             Vocabulary = env.Vocabulary,
             Components = env.Components,
             Units = env.Units,
+            DialogResults = dialogResults,
             Generated = env.Generated,
             Support = env.Support?.Classes ?? new Dictionary<string, SupportClassInfo>(),
             Resources = env.Resources,
@@ -170,7 +173,8 @@ public static class PageTranslator
             var fn = new MemberFunction
             {
                 Member = m, TsName = tsName, IgnoresArgs = m.Parameters.Count == 2 && m.Parameters[0].Type == "object",
-                GridEvent = m.Parameters.Count == 2 && wired.TryGetValue(m.Name, out var gridWire) && scope.Grids.Contains(gridWire.ControlId) && gridWire.Event.StartsWith("Cell", StringComparison.Ordinal)
+                GridEvent = m.Parameters.Count == 2 && wired.TryGetValue(m.Name, out var gridWire) && scope.Grids.Contains(gridWire.ControlId) && gridWire.Event.StartsWith("Cell", StringComparison.Ordinal),
+                EventPayload = wired.TryGetValue(m.Name, out var eventWire) ? EventPayloadKinds.ForWinFormsEvent(eventWire.Event) : EventPayloadKind.None
             };
             if (!scope.Functions.TryGetValue(m.Name, out var list)) scope.Functions[m.Name] = list = new List<MemberFunction>();
             list.Add(fn);
@@ -507,6 +511,13 @@ public static class PageTranslator
 
             var type = scope.Vocabulary.MapType(p.Type, scope.Output.TypeImports);
             if (fn.GridEvent && m.Parameters.IndexOf(p) == 1) { parts.Add($"{name}: WfGridCellEvent"); continue; }
+            if (fn.EventPayload != EventPayloadKind.None && m.Parameters.IndexOf(p) == 1)
+            {
+                var eventType = fn.EventPayload == EventPayloadKind.Keyboard ? "WfKeyboardEvent" : "WfMouseEvent";
+                scope.Output.UiTypes.Add(eventType);
+                parts.Add($"{name}: {eventType}");
+                continue;
+            }
             if (fn.IgnoresArgs)
             {
                 parts.Add(m.Parameters.IndexOf(p) == 1 ? $"{name}: unknown = {{}}" : $"{name}?: unknown");

@@ -78,13 +78,15 @@ public sealed partial class PageGenerator : IPageGenerator
         public string Source = "designer";
     }
 
+    private sealed record ManagedEventRoute(string ControlId, string Event, string Handler, int ArgumentCount);
+
     private sealed class Ctx
     {
         public Ctx(UnitIr unit, string component)
         {
             Unit = unit;
             Component = component;
-            Names = new NameScope(new[] { "onClose", "dialog", "useState", "useWfDialog", "useWfModel", "vm", "f", "props", "_props", component, component + "Props" });
+            Names = new NameScope(new[] { "onClose", "dialog", "closeForm", "keyboard", "mouseEvents", "useState", "useWfDialog", "useWfModel", "vm", "f", "props", "_props", component, component + "Props" });
             Methods = unit.Page.Members.Where(m => m.Kind == MemberKind.Method)
                 .GroupBy(m => m.Name).ToDictionary(g => g.Key, g => g.FirstOrDefault(m => m.Parameters.Count == 2) ?? g.First());
         }
@@ -140,6 +142,10 @@ public sealed partial class PageGenerator : IPageGenerator
         public List<GenerationIssue> Issues { get; } = new();
         public List<string> NonVisual { get; } = new();
         public bool UsesDialog { get; set; }
+        public bool UsesKeyboardManager { get; set; }
+        public bool UsesMouseEventManager { get; set; }
+        public List<ManagedEventRoute> KeyboardRoutes { get; } = new();
+        public List<ManagedEventRoute> MouseRoutes { get; } = new();
         /// <summary>`--api`: grids whose columns were inferred from a SELECT (id -> source), and those that load their rows from the table on mount.</summary>
         public Dictionary<string, GridSource> InferredGrids { get; } = new(StringComparer.Ordinal);
         public List<(string Grid, string Table, string ColumnsConst)> GridLoads { get; } = new();
@@ -164,11 +170,18 @@ public sealed partial class PageGenerator : IPageGenerator
         // Grids (third-party ones included, now WfDataGrid) with no designer columns: columns from the DataTable they are bound to or the row type's properties.
         GridInference.Apply(unit, root, GridRowProperties ?? _translation?.RowProperties, id => _translation?.Services?.InferGrid(unit, id) is not null);
         foreach (var n in Walk(root)) c.ById.TryAdd(n.Id, n);
+        var wiredEvents = Walk(root).SelectMany(n => n.Attributes.Keys)
+            .Where(k => k.StartsWith("On", StringComparison.Ordinal))
+            .Select(k => k[2..]).ToList();
+        c.UsesKeyboardManager = wiredEvents.Any(e => EventPayloadKinds.ForWinFormsEvent(e) == EventPayloadKind.Keyboard);
+        c.UsesMouseEventManager = wiredEvents.Any(e => EventPayloadKinds.ForWinFormsEvent(e) == EventPayloadKind.Mouse);
         FillParents(c, root);
         Prescan(c, root);
         PrepareImageLists(c, root);
         if (_translation is not null)
             c.Translation = PageTranslator.Translate(unit, c.Names, _translation, WiredHandlers(c, root), demoted ?? new HashSet<string>());
+        if (c.Translation is { } pageTranslation)
+            foreach (var type in pageTranslation.UiTypes) c.LibTypes.Add(type);
 
         var jsx = RenderElement(root, c, isRoot: true) ?? throw new InvalidDataException($"{unit.Name}: root control produced no output.");
         var handlerCode = BuildFunctions(c, jsx);
@@ -189,10 +202,10 @@ public sealed partial class PageGenerator : IPageGenerator
             // compile gate, or a statement that fell back, must not leave an unused `dialog`, `vm`, import or type behind.
             var fieldText = string.Join("\n", tr.FieldInitials.Values);
             var text = string.Join("\n", jsx.Concat(handlerCode).Where(l => !l.TrimStart().StartsWith("//", StringComparison.Ordinal)));
-            c.UsesDialog = Regex.IsMatch(text, @"\bdialog\.");
+            c.UsesDialog = Regex.IsMatch(text, @"\bdialog\.") || tr.DialogResultShape is not null;
             c.UsesOnClose = Regex.IsMatch(text, @"(?<![\w.])onClose\s*(\?\.|\()");
             c.UsesModel = Regex.IsMatch(text, @"\bvm\.");
-            usesFields = Regex.IsMatch(text, @"\bf\.");
+            usesFields = Regex.IsMatch(text, @"\bf\.") || tr.DialogResultShape is { Fields.Count: > 0 };
             foreach (var comp in tr.PageImports.Where(p => UsesComponent(text, p))) c.PageImports[comp] = comp;
             foreach (var comp in c.PageImports.Keys.ToList())
                 if (!UsesComponent(text, comp)) c.PageImports.Remove(comp);
@@ -266,6 +279,33 @@ public sealed partial class PageGenerator : IPageGenerator
             body.Add("}");
             body.Add("");
         }
+        if (c.Translation?.DialogResultShape is { } dialogResultShape)
+        {
+            body.Add($"export interface {dialogResultShape.TypeName} {{");
+            body.Add("  dialogResult?: 'OK' | 'Cancel' | 'Yes' | 'No' | 'Retry' | 'Abort' | 'Ignore';");
+            if (dialogResultShape.Controls.Count == 0)
+                body.Add("  values: Record<string, never>;");
+            else
+            {
+                body.Add("  values: {");
+                foreach (var (control, properties) in dialogResultShape.Controls)
+                {
+                    body.Add($"    {Prop(control)}: {{ {string.Join("; ", properties.Select(property => $"{Prop(property.Key)}: {property.Value}"))} }};");
+                }
+                body.Add("  };");
+            }
+            if (dialogResultShape.Fields.Count == 0)
+                body.Add("  fields: Record<string, never>;");
+            else
+            {
+                body.Add("  fields: {");
+                foreach (var (field, type) in dialogResultShape.Fields)
+                    body.Add($"    {Prop(field)}: {type};");
+                body.Add("  };");
+            }
+            body.Add("}");
+            body.Add("");
+        }
         body.Add("/** Event wiring of the original form (control.event -> handler). The markup binds these handlers by name; kept here so the wiring is easy to trace back to the WinForms code-behind. */");
         body.Add("export const wiring = [");
         foreach (var h in c.Handlers.Values.OrderBy(h => h.ControlId, StringComparer.Ordinal).ThenBy(h => h.Event, StringComparer.Ordinal))
@@ -299,6 +339,44 @@ public sealed partial class PageGenerator : IPageGenerator
             foreach (var (name, initial) in c.Translation!.FieldInitials) body.Add($"    {Prop(name)}: {initial},");
             body.Add("  });");
         }
+        if (c.Translation?.DialogResultShape is { } resultShape)
+        {
+            body.Add($"  function closeForm(dialogResult?: {resultShape.TypeName}['dialogResult']) {{");
+            body.Add("    dialog.close({");
+            body.Add("      dialogResult,");
+            body.Add("      values: {");
+            foreach (var (control, properties) in resultShape.Controls)
+            {
+                var values = properties.Keys.Select(property => $"{Prop(property)}: vm[{JsonSerializer.Serialize(control)}][{JsonSerializer.Serialize(property)}]");
+                body.Add($"        {Prop(control)}: {{ {string.Join(", ", values)} }},");
+            }
+            body.Add("      },");
+            body.Add("      fields: {");
+            foreach (var field in resultShape.Fields.Keys)
+                body.Add($"        {Prop(field)}: f[{JsonSerializer.Serialize(field)}],");
+            body.Add("      },");
+            body.Add("    });");
+            body.Add("  }");
+            body.Add("");
+        }
+        if (c.UsesKeyboardManager)
+        {
+            c.Lib.Add("useWfKeyboardManager");
+            body.Add("  const keyboard = useWfKeyboardManager({");
+            foreach (var route in c.KeyboardRoutes.OrderBy(r => r.ControlId, StringComparer.Ordinal).ThenBy(r => r.Event, StringComparer.Ordinal))
+                body.Add($"    {Str(route.ControlId + "." + route.Event)}: (sender, e) => {EventHandlerCall(route)},");
+            body.Add("  });");
+            body.Add("");
+        }
+        if (c.UsesMouseEventManager)
+        {
+            c.Lib.Add("useWfMouseEventManager");
+            body.Add("  const mouseEvents = useWfMouseEventManager({");
+            foreach (var route in c.MouseRoutes.OrderBy(r => r.ControlId, StringComparer.Ordinal).ThenBy(r => r.Event, StringComparer.Ordinal))
+                body.Add($"    {Str(route.ControlId + "." + route.Event)}: (sender, e) => {EventHandlerCall(route)},");
+            body.Add("  });");
+            body.Add("");
+        }
         if (c.UsesDialog || c.States.Count > 0 || c.UsesModel || usesFields) body.Add("");
         foreach (var line in handlerCode) body.Add(line.Length == 0 ? "" : "  " + line);
         foreach (var (grid, table, columnsConst) in c.GridLoads)
@@ -316,6 +394,9 @@ public sealed partial class PageGenerator : IPageGenerator
         if (c.UsesModel) provided.Add("vm");
         if (usesFields) provided.Add("f");
         if (c.UsesDialog) provided.Add("dialog");
+        if (c.Translation?.DialogResultShape is not null) provided.Add("closeForm");
+        if (c.UsesKeyboardManager) provided.Add("keyboard");
+        if (c.UsesMouseEventManager) provided.Add("mouseEvents");
         provided.AddRange(c.States.SelectMany(s => Regex.Match(s, @"const \[(\w+), (\w+)\]") is { Success: true } m ? new[] { m.Groups[1].Value, m.Groups[2].Value } : Array.Empty<string>()));
         provided.AddRange(usedProps.Select(p => p.Local));
         provided.AddRange(handlerCode.Select(l => Regex.Match(l, @"^(?:async )?function (\w+)\(")).Where(m => m.Success).Select(m => m.Groups[1].Value));
@@ -344,6 +425,9 @@ public sealed partial class PageGenerator : IPageGenerator
         codeLib.AddRange(c.LibTypes.Where(t => Regex.IsMatch(codeText, $@"\b{Regex.Escape(t)}\b")).Select(t => "type " + t));
         if (codeLib.Count > 0) code.AppendLine($"import {{ {string.Join(", ", codeLib)} }} from '@wfm/ui-react';");
         foreach (var (comp, file) in c.PageImports.Where(p => UsesComponent(codeText, p.Key))) code.AppendLine($"import {{ {comp} }} from './{file}';");
+        foreach (var (type, comp) in c.Translation?.DialogResultImports ?? new SortedDictionary<string, string>(StringComparer.Ordinal))
+            if (Regex.IsMatch(codeText, $@"\b{Regex.Escape(type)}\b"))
+                code.AppendLine($"import type {{ {type} }} from './{comp}.code';");
         var csharpHelpers = CsharpRuntime.Helpers.Where(h => Regex.IsMatch(codeText, $@"\b{h}\(")).ToList();
         if (csharpHelpers.Count > 0) code.AppendLine($"import {{ {string.Join(", ", csharpHelpers)} }} from '../lib/csharp';");
         if (_translation?.Services?.Get(unit, component) is { } unitService && Regex.IsMatch(codeText, @"(?<![\w.$])svc\."))
@@ -1391,8 +1475,33 @@ public sealed partial class PageGenerator : IPageGenerator
 
     private void BuildEvents(ControlNodeIr node, SpecControl spec, Ctx c, List<string> attrs, bool isRoot)
     {
+        if (isRoot)
+        {
+            if (c.UsesKeyboardManager)
+            {
+                attrs.Add($"id={Str(node.Id)}");
+                attrs.Add("onKeyDown={keyboard.onKeyDown}");
+                attrs.Add("onKeyUp={keyboard.onKeyUp}");
+                attrs.Add("onKeyPress={keyboard.onKeyPress}");
+            }
+            if (c.UsesMouseEventManager)
+            {
+                if (!attrs.Any(a => a.StartsWith("id=", StringComparison.Ordinal))) attrs.Add($"id={Str(node.Id)}");
+                attrs.Add("onMouseDown={mouseEvents.onMouseDown}");
+                attrs.Add("onMouseUp={mouseEvents.onMouseUp}");
+                attrs.Add("onMouseMove={mouseEvents.onMouseMove}");
+                attrs.Add("onClick={mouseEvents.onClick}");
+                attrs.Add("onDoubleClick={mouseEvents.onDoubleClick}");
+            }
+        }
+
         foreach (var ev in spec.Events)
         {
+            if (EventPayloadKinds.ForWinFormsEvent(ev.From) != EventPayloadKind.None)
+            {
+                RegisterManagedEvent(node, ev.From, c, attrs);
+                continue;
+            }
             // Two WinForms events can feed one canonical event (DateChanged / DateSelected): the first one that produced the attribute wins.
             if (attrs.Any(a => a.StartsWith(ev.React + "=", StringComparison.Ordinal))) continue;
             string? handlerName = null;
@@ -1408,7 +1517,7 @@ public sealed partial class PageGenerator : IPageGenerator
             {
                 c.UsesDialog = true;
                 var isAsync = handlerMember is not null && c.Translation?.ByMember.TryGetValue(handlerMember, out var mt) == true && mt.IsAsync;
-                var close = $"dialog.close({Str(closeWith)});";
+                var close = $"{CloseDialogCall(c, Str(closeWith))};";
                 attrs.Add(handlerName is null ? $"{ev.React}={{() => {{ {close} }}}}"
                     : isAsync ? $"{ev.React}={{async () => {{ await {handlerName}(); {close} }}}}"
                     : $"{ev.React}={{() => {{ {handlerName}(); {close} }}}}");
@@ -1482,14 +1591,77 @@ public sealed partial class PageGenerator : IPageGenerator
         foreach (var (key, value) in node.Attributes)
         {
             if (!EventRegex().IsMatch(key) || !c.Methods.ContainsKey(value)) continue;
+            if (EventPayloadKinds.ForWinFormsEvent(key[2..]) != EventPayloadKind.None)
+            {
+                RegisterManagedEvent(node, key[2..], c, attrs);
+                continue;
+            }
             if (spec.Events.All(e => "On" + e.From != key))
                 c.Issue("event-not-mapped", $"{node.Id}.{key[2..]} -> {value} (no ui-spec event for it)");
         }
     }
 
+    private bool RegisterManagedEvent(ControlNodeIr node, string eventName, Ctx c, List<string> attrs)
+    {
+        if (!node.Attributes.TryGetValue("On" + eventName, out var methodName)
+            || !c.Methods.TryGetValue(methodName, out var member))
+            return false;
+
+        var handler = GetHandler(node, eventName, member, c, isRoot: node.Id == c.Unit.Page.RootControl?.Id);
+        var route = new ManagedEventRoute(node.Id, eventName, handler.Name, TranslatedArgumentCount(handler.Name, member, c));
+        var routes = EventPayloadKinds.ForWinFormsEvent(eventName) == EventPayloadKind.Keyboard ? c.KeyboardRoutes : c.MouseRoutes;
+        if (!routes.Any(existing => existing.ControlId == route.ControlId && existing.Event == route.Event))
+            routes.Add(route);
+        if (!attrs.Any(a => a.StartsWith("id=", StringComparison.Ordinal)))
+            attrs.Add($"id={Str(node.Id)}");
+        return true;
+    }
+
+    private static string EventHandlerCall(ManagedEventRoute route) => route.ArgumentCount switch
+    {
+        <= 0 => $"{route.Handler}()",
+        1 => $"{route.Handler}(e)",
+        _ => $"{route.Handler}(sender, e)"
+    };
+
+    private static int TranslatedArgumentCount(string handlerName, MemberIr member, Ctx c)
+    {
+        if (c.Translation is not { } pageTranslation
+            || !pageTranslation.ByMember.TryGetValue(member, out var translation))
+            return 0;
+
+        var declaration = translation.Lines.FirstOrDefault(line =>
+            Regex.IsMatch(line.TrimStart(), $@"^(?:async\s+)?function\s+{Regex.Escape(handlerName)}\s*\("));
+        if (declaration is null)
+            return 0;
+
+        var open = declaration.IndexOf('(');
+        var close = declaration.IndexOf(')', open + 1);
+        if (close <= open + 1)
+            return 0;
+
+        var depth = 0;
+        var count = 1;
+        foreach (var character in declaration.AsSpan(open + 1, close - open - 1))
+        {
+            if (character is '(' or '<' or '[' or '{')
+                depth++;
+            else if (character is ')' or '>' or ']' or '}')
+                depth--;
+            else if (character == ',' && depth == 0)
+                count++;
+        }
+        return count;
+    }
+
     /// <summary>The DialogResult a button closes its dialog with (OK, Cancel, Yes, ...); null for None/absent.</summary>
     private static string? ButtonDialogResult(ControlNodeIr node) =>
         node.Attributes.GetValueOrDefault("DialogResult") is { Length: > 0 } raw && LastToken(raw) is var token && token != "None" ? token : null;
+
+    private static string CloseDialogCall(Ctx c, string? result = null) =>
+        c.Translation?.DialogResultShape is not null
+            ? $"closeForm({result ?? "undefined"})"
+            : $"dialog.close({result ?? ""})";
 
     private Handler GetHandler(ControlNodeIr node, string eventName, MemberIr member, Ctx c, bool isRoot)
     {
@@ -1579,7 +1751,7 @@ public sealed partial class PageGenerator : IPageGenerator
         if (sites.Any(x => x.TargetType is "Close" or "Hide") && !Regex.IsMatch(text, @"\bdialog\.close\b"))
         {
             add.Add("// MOCK — the original closes the form here, but the code that decided this was not translated; replace with real implementation");
-            add.Add("dialog.close();");
+            add.Add(CloseDialogCall(c) + ";");
             c.Issue("nav-mock-close", $"{handler.ControlId}.{handler.Event} closes the form: wired without its original condition");
         }
         if (add.Count == 0) return t.Lines;
@@ -1661,7 +1833,7 @@ public sealed partial class PageGenerator : IPageGenerator
             else if (sites.Any(s => s.TargetType is "Close" or "Hide"))
             {
                 c.UsesDialog = true;
-                body.Add("dialog.close();");
+                body.Add(CloseDialogCall(c) + ";");
             }
             else if (sites.Any(s => s.TargetType == "Exit"))
             {

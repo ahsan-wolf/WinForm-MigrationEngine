@@ -67,6 +67,9 @@ public sealed class PageTranslation
     /// <summary>True when translated code calls the generated `formatString` helper (string.Format with a non-literal format).</summary>
     public bool UsesFormat { get; set; }
     public SortedSet<string> PageImports { get; } = new(StringComparer.Ordinal);
+    public SortedDictionary<string, string> DialogResultImports { get; } = new(StringComparer.Ordinal);
+    public SortedSet<string> UiTypes { get; } = new(StringComparer.Ordinal);
+    public ModalDialogResultShape? DialogResultShape { get; set; }
 
     /// <summary>Names of `Properties.Resources.X` images the page uses; the generator writes their files under `public/images/resources`.</summary>
     public SortedSet<string> ResourceRefs { get; } = new(StringComparer.Ordinal);
@@ -98,6 +101,20 @@ public sealed class MemberFunction
 
     /// <summary>Wired to a grid cell or row event: its `e` argument is the grid's cell event (`e.RowIndex`, `e.ColumnIndex`).</summary>
     public bool GridEvent { get; init; }
+    public EventPayloadKind EventPayload { get; init; }
+}
+
+public enum EventPayloadKind { None, Keyboard, Mouse }
+
+public static class EventPayloadKinds
+{
+    public static EventPayloadKind ForWinFormsEvent(string eventName) => eventName switch
+    {
+        "KeyDown" or "KeyUp" or "KeyPress" => EventPayloadKind.Keyboard,
+        "MouseDown" or "MouseUp" or "MouseMove" or "MouseClick" or "MouseDoubleClick" or "DoubleClick"
+            => EventPayloadKind.Mouse,
+        _ => EventPayloadKind.None
+    };
 }
 
 /// <summary>What a method translation may reference on the page.</summary>
@@ -181,6 +198,7 @@ public sealed class PageScope
     public ContractVocabulary Vocabulary { get; init; } = ContractVocabulary.Empty;
     public IReadOnlyDictionary<string, string> Components { get; init; } = new Dictionary<string, string>();
     public IReadOnlyDictionary<string, UnitIr> Units { get; init; } = new Dictionary<string, UnitIr>();
+    public IReadOnlyDictionary<string, ModalDialogResultShape> DialogResults { get; init; } = new Dictionary<string, ModalDialogResultShape>();
     public ISet<string> Generated { get; init; } = new HashSet<string>();
     public PageTranslation Output { get; init; } = new();
 

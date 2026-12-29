@@ -3,6 +3,7 @@ import '@wfm/ui-core/wf.css';
 export * from '@wfm/ui-core';
 export { MnemonicText } from './mnemonic';
 export { useWfModel } from './model';
+export * from './page-events';
 export * from './components/Controls';
 export * from './components/Inputs';
 export * from './components/Tabs';
