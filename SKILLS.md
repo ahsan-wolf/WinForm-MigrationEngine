@@ -51,7 +51,7 @@ Event naming (canonical → React / Angular / HTML): `click → onClick / (wfCli
 | `TrackBar` | `WfTrackBar` | `value, min, max, step, orientation` | `valueChange` |
 | `ToolTip` | `WfTooltip` (wrapper/directive) | `text` | — |
 | `ErrorProvider` | `error` prop on inputs / `WfFieldError` | `message` | — |
-| `DataGridView` | `WfDataGrid` | `rows, columns[], selectionMode, sortable, pageSize, readOnly, allowAdd, allowDelete` | `rowSelect, cellClick, cellDoubleClick, cellEdit, rowAction, sort` |
+| Any recognized grid (standard, custom, or vendor control fallback) | `WfDataGrid` | generic record rows, columns, selection/edit state, row/column visibility | `rowSelect, cellSelectionChange, cellBeginEdit, cellEdit, cellClick, cellDoubleClick` |
 | ↳ columns | `WfGridColumn` types: `text, checkbox, combo, button, link, image` | `field, header, format, width, frozen, render` | — |
 | `TreeView` | `WfTreeView` | `nodes, selectedNode, checkBoxes` (lazy loading not yet) | `selectionChange, nodeCheckedChange, nodeClick, nodeDoubleClick` |
 | `ListView` | `WfListView` | `items, columns, checkBoxes, multiSelect, disabled` (icons/tiles/groups not yet) | `selectionChange, itemCheckedChange, itemActivate, click, doubleClick, keyUp, columnClick` |
@@ -161,36 +161,39 @@ Event naming (canonical → React / Angular / HTML): `click → onClick / (wfCli
 
 | DataGridView feature | React | Angular | HTML+jQuery |
 |---|---|---|---|
-| Control | `<table>` + `rows.map()` (simple) · **TanStack Table** / **AG Grid** (sort/filter/page) | `<table mat-table>` / `*ngFor` · AG Grid Angular | `<table class="table table-striped">` · **DataTables.net** |
-| `DataSource` | `rows` state (array) | `rows = signal<Row[]>([])` | `table.DataTable({ data })` or `.empty().append(tr…)` |
-| `AutoGenerateColumns=false` + `Columns` | `columns: ColumnDef[]` | `displayedColumns` + `matColumnDef` | `columns:[{data,title}]` |
-| `DataGridViewTextBoxColumn` | text cell (`HeaderText`→header, `DataPropertyName`→accessor) | `<td>{{row.x}}</td>` | `{data:'x'}` |
-| `DataGridViewCheckBoxColumn` | checkbox cell | `mat-checkbox` cell | checkbox render fn |
-| `DataGridViewComboBoxColumn` | `<select>` cell | `mat-select` cell | `<select>` render fn |
-| `DataGridViewButtonColumn` | `<button onClick={()=>onRowAction(row)}>` | `<button (click)="onRowAction(row)">` | delegated `$('#t').on('click','.btn-x', …)` |
-| `DataGridViewLinkColumn` | `<a>` | `<a [routerLink]>` | `<a>` |
-| `DataGridViewImageColumn` | `<img>` | `<img>` | `<img>` |
-| `DefaultCellStyle.Format` (`d`, `N2`, `C`) | `Intl.DateTimeFormat / NumberFormat` | `date` / `number` / `currency` pipes | `toLocaleDateString` / `Intl` |
-| `ReadOnly` / `AllowUserToAddRows` / `AllowUserToDeleteRows` | omit edit UI / add/delete row buttons | same | same |
-| `AllowUserToOrderColumns` / `AllowUserToResizeColumns` | grid lib option | grid lib option | DataTables `colReorder/colResize` |
-| `SelectionMode=FullRowSelect` | `selectedRow` state, row click | `selection = new SelectionModel()` | `.on('click','tr')` toggles `.table-active` |
-| `MultiSelect` | `Set<id>` state | `SelectionModel(true)` | multi-class toggle |
-| `SelectedRows[0]` / `CurrentRow` | **as built (React):** `vm.<grid>.selected[0]` (the selection is written back to the model by `onRowSelect`) | `selectedRow()` | stored object |
-| `Rows.Add / Rows.Remove / Rows.Clear` | **as built (React):** `wfGridAddRow(vm.g, [..])` / `wfGridRemoveRow` / `wfGridClearRows` over the model rows; `Columns.Add(name, header)` → `wfGridAddColumn`; `Rows[i].Cells[k].Value` → `wfGridCell(vm.g, row, k)` (k: index, field or header), assignment → `wfGridSetCell` | `signal.update()` | DataTables `row.add/remove/clear().draw()` |
-| `Sort(column, direction)` / header click | table lib sort state | `matSort` | DataTables `order` |
-| Paging (manual) | `slice` / table lib | `mat-paginator` | DataTables paging |
-| `Frozen` columns | CSS `position: sticky` | `sticky` column | CSS sticky |
+| Control | `WfDataGrid` renders a generic HTML `<table>` | `WfDataGrid` renders a generic HTML `<table>` | `WfDataGrid` (HTML+jQuery target not implemented yet) |
+| `DataSource` | generic record rows; arrays, DataTable and DataSet result shapes normalize to rows | same generic record rows | same contract when the target is implemented |
+| `AutoGenerateColumns=false` + `Columns` | `WfGridColumn[]` | same `WfGridColumn[]` contract | same contract when the target is implemented |
+| `DataGridViewTextBoxColumn` | generic record cell (`HeaderText`→header, `DataPropertyName`→field) | same generic record cell | `{data:'x'}` |
+| `DataGridViewCheckBoxColumn` | generic `<input type="checkbox">` cell | same generic HTML cell | checkbox render fn |
+| `DataGridViewComboBoxColumn` | generic `<select>` cell | same generic HTML cell | `<select>` render fn |
+| `DataGridViewButtonColumn` | generic HTML button cell when modeled | same generic HTML cell | button render fn |
+| `DataGridViewLinkColumn` | generic HTML link cell when modeled | same generic HTML cell | `<a>` |
+| `DataGridViewImageColumn` | generic HTML image cell when modeled | same generic HTML cell | `<img>` |
+| `DefaultCellStyle.Format` (`d`, `N2`, `C`) | generic `Intl` formatting | same generic `Intl` formatting | `toLocaleDateString` / `Intl` |
+| `ReadOnly` / `AllowUserToAddRows` / `AllowUserToDeleteRows` | generic `readOnly` and row operations | same generic props and operations | same contract when the target is implemented |
+| `AllowUserToOrderColumns` / `AllowUserToResizeColumns` | generic sort state and resizable HTML columns | same generic sort and resize behavior | same contract when the target is implemented |
+| `SelectionMode=FullRowSelect` | generic row/cell selection state | same generic row/cell selection state | same contract when the target is implemented |
+| `MultiSelect` | generic selected-row set | same generic selected-row set | same contract when the target is implemented |
+| `SelectedRows[0]` / `CurrentRow` | `vm.<grid>.selected[0]` (written back by `onRowSelect`) | same page model selection | same contract when the target is implemented |
+| `Rows.Add / Insert / RemoveAt / Clear`, `Columns.Add / RemoveAt`, `grid[row, column]` | Shared helpers over generic record rows; 2D indexers accept numeric or named columns | same helpers and semantics | same contract when the target is implemented |
+| `Rows[i].Cells[k].Value`, `RowSel` / `ColSel`, row/column `Visible` | shared generic grid model and index/visibility helpers | same model and helpers | same contract when the target is implemented |
+| `DataSet.Tables[0].Rows[0]["Name"]`, `DataRow[index or name]` | translated to schema-aware row/column access | same translated page code | same contract when the target is implemented |
+| `Sort(column, direction)` / header click | generic HTML table sort state | same generic sort state | same contract when the target is implemented |
+| Paging (manual) | generic HTML table pager | same generic pager | same contract when the target is implemented |
+| `Frozen` columns | generic CSS sticky column | same generic CSS behavior | CSS sticky |
 | **Events** | | | |
-| `CellClick` | `onClick` on `<td>` with `(row, col)` | `(click)` | delegated `td` click |
-| `CellDoubleClick` | `onDoubleClick` | `(dblclick)` | `.on('dblclick')` |
+| `CellClick` | `onCellClick` with row and column indexes | `(wfCellClick)` with the same event shape | delegated `td` click |
+| `CellDoubleClick` | `onCellDoubleClick` | `(wfCellDoubleClick)` | `.on('dblclick')` |
 | `CellContentClick` (button column) | button `onClick` | button `(click)` | delegated button click |
-| `CellValueChanged` / `CellEndEdit` | `onChange`/`onBlur` of cell input → update row | `(change)`/`(blur)` | `.on('change')` |
-| `CellFormatting` 🟡 | cell renderer function (`render: row => …`) | pipe or `[ngClass]` | DataTables `createdRow/render` |
+| `BeforeEdit` / `AfterEdit`, `CellBeginEdit` / `CellEndEdit` | `onCellBeginEdit` / `onCellEdit` event callbacks | `(wfCellBeginEdit)` / `(wfCellEdit)` | same event contract when the target is implemented |
+| `CellValueChanged` | cell edit callback updates the generic record row | same callback contract | `.on('change')` |
+| `CellFormatting` | `onCellFormatting` receives the cell event | `(wfCellFormatting)` receives the same event | same event contract when the target is implemented |
 | `CellValidating` / `DataError` | validate in `onChange`, show error state | validator fn | validate + `.addClass('is-invalid')` |
-| `SelectionChanged` | `useEffect` on selection | `effect()` on selection | `.on('select')` |
+| `SelectionChanged` | `onRowSelect` updates the shared page model | `(wfRowSelect)` updates the same model | same event contract when the target is implemented |
 | `RowEnter` / `RowLeave` | `onMouseEnter/Leave` | `(mouseenter)` | `.hover()` |
 | `UserDeletingRow` | confirm → remove | confirm → remove | confirm → remove |
-| `ColumnHeaderMouseClick` | sort handler | `matSort` | DataTables order |
+| `ColumnHeaderMouseClick` | generic header sort handler | same generic header sort handler | same contract when the target is implemented |
 | `RowPostPaint / CellPainting` ⛔ | custom renderer (manual) | manual | manual |
 
 **Model inference:** columns → `interface Actor { actorId: number; firstName: string; lastName: string; dateOfBirth: string }` (mark `// inferred`).

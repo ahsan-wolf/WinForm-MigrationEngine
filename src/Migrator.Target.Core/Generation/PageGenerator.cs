@@ -218,7 +218,7 @@ public sealed partial class PageGenerator : IPageGenerator
             tr.UsesFormat = Regex.IsMatch(text, @"\bformatString\(");
             foreach (var helper in new[] { "wfListItem", "wfListItemFromArray" }) if (Regex.IsMatch(text, $@"\b{helper}\(")) c.Lib.Add(helper);
             if (Regex.IsMatch(text + "\n" + (usesFields ? fieldText : ""), @"\bWfListItem\b")) c.LibTypes.Add("WfListItem");
-            foreach (var helper in new[] { "wfImageListAdd", "wfImageListClear", "wfImageListRemoveAt", "wfImageListRemoveByKey", "wfImageListUrl", "wfPlaceholderImage", "wfDynamicControl", "wfTreeNode", "wfSetExpanded", "wfSetItemChecked", "wfGridAddColumn", "wfGridAddRow", "wfGridClearRows", "wfGridRemoveRow", "wfGridCell", "wfGridSetCell" }) if (Regex.IsMatch(text, $@"\b{helper}\(")) c.Lib.Add(helper);
+            foreach (var helper in new[] { "wfImageListAdd", "wfImageListClear", "wfImageListRemoveAt", "wfImageListRemoveByKey", "wfImageListUrl", "wfPlaceholderImage", "wfDynamicControl", "wfTreeNode", "wfSetExpanded", "wfSetItemChecked", "wfGridAddColumn", "wfGridAddRow", "wfGridInsertRow", "wfGridClearRows", "wfGridRemoveRow", "wfGridRemoveRowAt", "wfGridRemoveColumn", "wfGridSetSelectedRow", "wfGridSetRowSelected", "wfGridSetDataSource", "wfGridCell", "wfGridSetCell", "wfGridCellAt", "wfGridSetCellAt", "wfGridRowVisible", "wfGridSetRowVisible", "wfGridColumnVisible", "wfGridSetColumnVisible", "wfGridRowsFromSource", "wfDataRowCell", "wfDataRowSetCell" }) if (Regex.IsMatch(text, $@"\b{helper}\(")) c.Lib.Add(helper);
             if (Regex.IsMatch(text + "\n" + (usesFields ? fieldText : ""), @"\bWfTreeNode\b")) c.LibTypes.Add("WfTreeNode");
         }
 
@@ -1311,8 +1311,15 @@ public sealed partial class PageGenerator : IPageGenerator
             c.ModelSet(node.Id, "Columns", $"{colsName}.map((col) => ({{ ...col }})) as WfGridColumn[]");
             c.ModelSet(node.Id, "Rows", "[] as Record<string, unknown>[]");
             c.ModelSet(node.Id, "Selected", "[] as Record<string, unknown>[]");
+            c.ModelSet(node.Id, "SelectedRowIndex", "-1");
+            c.ModelSet(node.Id, "SelectedColumnIndex", "-1");
+            c.ModelSet(node.Id, "RowVisibility", "[] as boolean[]");
             attrs.Add($"rows={{vm.{node.Id}.rows}}");
             attrs.Add($"columns={{vm.{node.Id}.columns}}");
+            attrs.Add($"selectedRowIndex={{vm.{node.Id}.selectedRowIndex}}");
+            attrs.Add($"selectedColumnIndex={{vm.{node.Id}.selectedColumnIndex}}");
+            attrs.Add($"selectedRows={{vm.{node.Id}.selected}}");
+            attrs.Add($"rowVisibility={{vm.{node.Id}.rowVisibility}}");
             return;
         }
 
@@ -1333,7 +1340,9 @@ public sealed partial class PageGenerator : IPageGenerator
     private static bool IsGridUsedInCode(ControlNodeIr node, Ctx c)
     {
         var mention = new Regex($@"(?<!\w){Regex.Escape(node.Id)}\b");
-        return c.Unit.Page.Members.Any(m => m.Body is { } body && mention.IsMatch(body));
+        return node.Attributes.Keys.Any(k => k.StartsWith("On", StringComparison.Ordinal)
+                                             && (k[2..] == "SelectionChanged" || GridEventKinds.IsCellEvent(k[2..])))
+               || c.Unit.Page.Members.Any(m => m.Body is { } body && mention.IsMatch(body));
     }
 
     /// <summary>A model-backed grid that translated code never fills gets three marked sample rows (and placeholder columns when it has none and code adds none).</summary>
@@ -1539,15 +1548,22 @@ public sealed partial class PageGenerator : IPageGenerator
             if (spec.Name == "WfDataGrid" && ev.Name == "rowSelect" && c.GridIds.Contains(node.Id) && !_preview)
             {
                 c.UsesModel = true;
-                attrs.Add($"{ev.React}={{(rows) => {{ vm.{node.Id}.selected = rows;{(handlerName is null ? "" : $" {handlerName}();")} }}}}");
+                attrs.Add($"{ev.React}={{(rows) => {{ vm.{node.Id}.selected = rows; vm.{node.Id}.selectedRowIndex = rows.length > 0 ? vm.{node.Id}.rows.indexOf(rows[rows.length - 1]) : -1;{(handlerName is null ? "" : $" {handlerName}();")} }}}}");
                 continue;
             }
 
-            // DataGridView with editable columns: an edited cell is written to its row in the page model (so reads see it), then the CellEndEdit handler runs.
-            if (spec.Name == "WfDataGrid" && ev.Name == "cellEdit" && c.EditableGrids.Contains(node.Id) && !_preview)
+            if (spec.Name == "WfDataGrid" && ev.Name == "cellSelectionChange" && c.GridIds.Contains(node.Id) && !_preview)
             {
                 c.UsesModel = true;
-                attrs.Add($"{ev.React}={{(e) => {{ e.row[e.field] = e.value;{(handlerName is null ? "" : $" {handlerName}();")} }}}}");
+                attrs.Add($"{ev.React}={{(e) => {{ vm.{node.Id}.selectedRowIndex = e.rowIndex; vm.{node.Id}.selectedColumnIndex = e.columnIndex;{(handlerName is null ? "" : $" {handlerName}(e);")} }}}}");
+                continue;
+            }
+
+            // An edited cell is written to the page model before any WinForms edit-end handler runs.
+            if (spec.Name == "WfDataGrid" && ev.Name == "cellEdit" && c.GridIds.Contains(node.Id) && !_preview)
+            {
+                c.UsesModel = true;
+                attrs.Add($"{ev.React}={{(e) => {{ e.row[e.field] = e.value;{(handlerName is null ? "" : $" {handlerName}(e);")} }}}}");
                 continue;
             }
 
