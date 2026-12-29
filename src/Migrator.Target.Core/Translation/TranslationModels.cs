@@ -127,6 +127,8 @@ public sealed class PageScope
 
     /// <summary>`controlId.Event` keys whose wiring came from code-behind subscriptions (IR marker `Wired.Event = "code"`): the markup binds them.</summary>
     public HashSet<string> CodeWired { get; } = new(StringComparer.Ordinal);
+    /// <summary>Control IDs to their click handlers, so a browser-side PerformClick invokes the same translated handler.</summary>
+    internal Dictionary<string, string> ClickHandlers { get; } = new(StringComparer.Ordinal);
 
     /// <summary>Controls of type CheckedListBox: `CheckedIndices` / `CheckedItems` / `GetItemChecked` / `SetItemChecked` use `vm.<id>.checkedIndices`.</summary>
     public HashSet<string> CheckedLists { get; } = new(StringComparer.Ordinal);
@@ -137,11 +139,15 @@ public sealed class PageScope
     public HashSet<string> BindingSources { get; } = new(StringComparer.Ordinal);
     /// <summary>WinForms control property -> current member of its BindingSource.</summary>
     internal Dictionary<(string ControlId, string Property), DataBindingTarget> DataBindings { get; } = new();
+    /// <summary>Ordered table columns from DataTable initialization or designer grid columns, used to translate DataRow numeric indexes.</summary>
+    internal Dictionary<string, IReadOnlyList<string>> DataTableColumns { get; } = new(StringComparer.Ordinal);
     /// <summary>Controls of type TreeView: `Nodes` / `SelectedNode` live in the page model (`vm.&lt;id&gt;.nodes`, `.selectedNode`).</summary>
     public HashSet<string> TreeViews { get; } = new(StringComparer.Ordinal);
 
     /// <summary>Controls of type MonthCalendar: `SelectionStart` is `vm.<id>.selectionStart` (ISO date text).</summary>
     public HashSet<string> Calendars { get; } = new(StringComparer.Ordinal);
+    /// <summary>Controls of type DateTimePicker: `Value` is ISO date text in the page model.</summary>
+    public HashSet<string> DatePickers { get; } = new(StringComparer.Ordinal);
 
     /// <summary>The project's own non-UI classes (`main`, `Preferences`, enums, data classes), emitted as <c>src/support</c>.</summary>
     public IReadOnlyDictionary<string, SupportClassInfo> Support { get; init; } = new Dictionary<string, SupportClassInfo>();
@@ -264,6 +270,9 @@ public sealed class ContractVocabulary
             case "Boolean": return "boolean";
             case "Guid": return "string";
             case "DateTime": return "string";
+            case "DataTable": return "Record<string, unknown>[]";
+            case "DataSet": return "Record<string, Record<string, unknown>[]> | null";
+            case "DataRow": return "Record<string, unknown>";
             case "ListViewItem": return "WfListItem";
             case "TreeNode": return "WfTreeNode";
         }

@@ -414,8 +414,11 @@ public sealed class ProjectGenerator
         sb.AppendLine($"- Entry form: **{entry}**; depth: {(options.Depth?.ToString() ?? "all reachable")} navigation hop(s); ui-spec {spec.SpecVersion}");
         sb.AppendLine($"- Generated **{pages.Count}** of {ir.Units.Count} units; not generated: {outOfScope.Count + result.SkippedUnits.Count(s => !outOfScope.Contains(s))}");
         sb.AppendLine();
-        sb.AppendLine("This is a **minimum working app, not a finished migration**. Layout comes from Dock/Location facts (no pixels). Handler logic is **not translated**:");
-        sb.AppendLine("every handler keeps its original C# as comments plus a TODO, and the full untranslated code-behind of each page is in `src/legacy/`.");
+        sb.AppendLine("This is a **minimum working app, not a finished migration**. Layout comes from Dock/Location facts (no pixels).");
+        if (translate)
+            sb.AppendLine("Browser-compatible handler logic is translated where supported; unsupported statements remain comments with TODOs. The original C# is preserved in `src/legacy/`.");
+        else
+            sb.AppendLine("Handler logic is not translated: handlers keep their original C# as comments plus a TODO, and the full code-behind of each page is in `src/legacy/`.");
         sb.AppendLine("Navigation that the IR proves (ShowDialog / Close) is wired to the dialog service. Mock data is marked `// MOCK`.");
         sb.AppendLine();
         sb.AppendLine("## Generated pages");
