@@ -173,7 +173,8 @@ public static class PageTranslator
             var fn = new MemberFunction
             {
                 Member = m, TsName = tsName, IgnoresArgs = m.Parameters.Count == 2 && m.Parameters[0].Type == "object",
-                GridEvent = m.Parameters.Count == 2 && wired.TryGetValue(m.Name, out var gridWire) && scope.Grids.Contains(gridWire.ControlId) && gridWire.Event.StartsWith("Cell", StringComparison.Ordinal),
+                GridEvent = m.Parameters.Count == 2 && wired.TryGetValue(m.Name, out var gridWire)
+                            && scope.Grids.Contains(gridWire.ControlId) && GridEventKinds.IsCellEvent(gridWire.Event),
                 EventPayload = wired.TryGetValue(m.Name, out var eventWire) ? EventPayloadKinds.ForWinFormsEvent(eventWire.Event) : EventPayloadKind.None
             };
             if (!scope.Functions.TryGetValue(m.Name, out var list)) scope.Functions[m.Name] = list = new List<MemberFunction>();

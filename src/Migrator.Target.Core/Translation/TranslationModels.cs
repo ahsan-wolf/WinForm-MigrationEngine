@@ -117,6 +117,18 @@ public static class EventPayloadKinds
     };
 }
 
+public static class GridEventKinds
+{
+    private static readonly HashSet<string> CellEvents = new(StringComparer.Ordinal)
+    {
+        "BeforeEdit", "AfterEdit", "CellBeginEdit", "CellEndEdit", "CellClick", "CellContentClick", "CellMouseClick",
+        "CellDoubleClick", "CellContentDoubleClick", "CellMouseDoubleClick", "CellValueChanged", "RowColChange",
+        "CurrentCellChanged", "EnterCell", "LeaveCell"
+    };
+
+    public static bool IsCellEvent(string eventName) => CellEvents.Contains(eventName);
+}
+
 /// <summary>What a method translation may reference on the page.</summary>
 public sealed class PageScope
 {

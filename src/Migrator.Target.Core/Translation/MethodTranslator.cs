@@ -717,6 +717,9 @@ internal sealed partial class MethodTranslator
                 return tableRows;
             case ElementAccessExpressionSyntax rowCell when DataRowCellAccess(rowCell) is { } cell:
                 return cell;
+            case ElementAccessExpressionSyntax gridCell when GridCellAccess(gridCell) is { } gridValue:
+                _scope.Output.UsesViewModel = true;
+                return gridValue;
             case ElementAccessExpressionSyntax el:
                 var target = Ex(el.Expression);
                 var optional = NullableLocal(el.Expression) is not null ? "?." : "";
@@ -795,6 +798,17 @@ internal sealed partial class MethodTranslator
             return tableName.Identifier.ValueText;
         if (name == "Rows" && left is ElementAccessExpressionSyntax dataSetTable && DataSetTableAccess(dataSetTable) is { } tableRows)
             return tableRows;
+        if (RowsCollectionGrid(left) is { } rowCountGrid && name == "Count")
+        {
+            _scope.Output.UsesViewModel = true;
+            return $"vm.{rowCountGrid}.rows.length";
+        }
+        if (left is MemberAccessExpressionSyntax { Name.Identifier.ValueText: "Columns", Expression: var columnGrid }
+            && GridControl(columnGrid) is { } columnCountGrid && name == "Count")
+        {
+            _scope.Output.UsesViewModel = true;
+            return $"vm.{columnCountGrid}.columns.length";
+        }
         if (name == "SubItems" && ComboSelectedSubItems(left) is { } selectedSubItems)
             return selectedSubItems;
         if (ComboSubItemText(ma) is { } comboSubItemText)
@@ -808,8 +822,12 @@ internal sealed partial class MethodTranslator
         }
 
         if (ResourceImage(ma) is { } resourceImage) return resourceImage;
-        if (name is "RowIndex" or "ColumnIndex" or "Value" && left is IdentifierNameSyntax eventArgument && IsGridEventArgument(eventArgument.Identifier.ValueText))
-            return $"{eventArgument.Identifier.ValueText}.{char.ToLowerInvariant(name[0])}{name[1..]}";
+        if (left is IdentifierNameSyntax eventArgument && IsGridEventArgument(eventArgument.Identifier.ValueText))
+        {
+            if (name is "RowIndex" or "Row") return $"{eventArgument.Identifier.ValueText}.rowIndex";
+            if (name is "ColumnIndex" or "Col") return $"{eventArgument.Identifier.ValueText}.columnIndex";
+            if (name == "Value") return $"{eventArgument.Identifier.ValueText}.value";
+        }
         if (name is "CellStyle" or "FormattingApplied" or "DesiredType" && left is IdentifierNameSyntax styleArgument && IsGridEventArgument(styleArgument.Identifier.ValueText))
             throw new Dropped($"e.{name} is appearance-only");
         if (left is IdentifierNameSyntax eventArg && _eventArguments.Contains(eventArg.Identifier.ValueText))
@@ -847,6 +865,21 @@ internal sealed partial class MethodTranslator
         if (left.ToString() is "System.Windows.Forms.DialogResult" or "Windows.Forms.DialogResult"
             or "System.Windows.Forms.Keys" or "Windows.Forms.Keys")
             return Str(name);
+        if (GridControl(left) is { } directGrid && name is "RowSel" or "Row" or "ColSel" or "Col")
+        {
+            _scope.Output.UsesViewModel = true;
+            return $"vm.{directGrid}.{(name is "RowSel" or "Row" ? "selectedRowIndex" : "selectedColumnIndex")}";
+        }
+        if (GridOfRow(left) is { } visibleRowGrid && name == "Visible")
+        {
+            _scope.Output.UsesViewModel = true;
+            return $"wfGridRowVisible(vm.{visibleRowGrid}, vm.{visibleRowGrid}.rows.indexOf({Ex(left)}))";
+        }
+        if (GridOfColumn(left) is { } visibleColumnGrid && name == "Visible")
+        {
+            _scope.Output.UsesViewModel = true;
+            return $"wfGridColumnVisible(vm.{visibleColumnGrid}, vm.{visibleColumnGrid}.columns.indexOf({Ex(left)}))";
+        }
         if (ImageListMember(ma) is { } imageListMember) return imageListMember;
         if (TabCount(ma) is { } tabCount) return tabCount;
         if (HostCount(ma) is { } hostCount) return hostCount;
@@ -923,7 +956,7 @@ internal sealed partial class MethodTranslator
                 _scope.Output.UsesViewModel = true;
                 return name == "CheckedIndices" ? $"vm.{controlId}.checkedIndices" : $"vm.{controlId}.checkedIndices.map((i) => vm.{controlId}.items[i])";
             }
-            if (_scope.Grids.Contains(controlId) && name is "Rows" or "SelectedRows" or "Columns" or "CurrentRow" or "DataSource")
+            if (_scope.Grids.Contains(controlId) && name is "Rows" or "SelectedRows" or "Columns" or "CurrentRow" or "DataSource" or "RowSel" or "Row" or "ColSel" or "Col")
             {
                 _scope.Output.UsesViewModel = true;
                 return name switch
@@ -931,7 +964,9 @@ internal sealed partial class MethodTranslator
                     "Rows" => $"vm.{controlId}.rows",
                     "SelectedRows" => $"vm.{controlId}.selected",
                     "Columns" => $"vm.{controlId}.columns",
-                    "DataSource" => $"(vm.{controlId}.rows.length > 0 ? vm.{controlId}.rows : null)",
+                    "DataSource" => $"vm.{controlId}.rows",
+                    "RowSel" or "Row" => $"vm.{controlId}.selectedRowIndex",
+                    "ColSel" or "Col" => $"vm.{controlId}.selectedColumnIndex",
                     _ => $"(vm.{controlId}.selected[0] ?? null)"
                 };
             }
@@ -1367,6 +1402,26 @@ internal sealed partial class MethodTranslator
     /// <summary>`grid.Rows` or `grid.SelectedRows`: the grid id.</summary>
     private string? RowsCollectionGrid(ExpressionSyntax e) => e is MemberAccessExpressionSyntax { Name.Identifier.ValueText: "Rows" or "SelectedRows" } m ? GridControl(m.Expression) : null;
 
+    private string? GridOfColumn(ExpressionSyntax e) => e switch
+    {
+        ParenthesizedExpressionSyntax p => GridOfColumn(p.Expression),
+        ElementAccessExpressionSyntax { Expression: MemberAccessExpressionSyntax { Name.Identifier.ValueText: "Columns" } columns }
+            => GridControl(columns.Expression),
+        _ => null
+    };
+
+    private (string Grid, string Row, string Column)? GridCellParts(ElementAccessExpressionSyntax access)
+    {
+        if (access.ArgumentList.Arguments.Count != 2 || GridControl(access.Expression) is not { } grid)
+            return null;
+        return (grid, Ex(access.ArgumentList.Arguments[0].Expression), Ex(access.ArgumentList.Arguments[1].Expression));
+    }
+
+    private string? GridCellAccess(ElementAccessExpressionSyntax access) =>
+        GridCellParts(access) is { } parts
+            ? $"wfGridCellAt(vm.{parts.Grid}, {parts.Row}, {parts.Column})"
+            : null;
+
     /// <summary>The grid a row expression belongs to: a row local, `grid.CurrentRow`, `grid.Rows[i]`, `grid.SelectedRows[i]`.</summary>
     private string? GridOfRow(ExpressionSyntax e) => e switch
     {
@@ -1406,8 +1461,9 @@ internal sealed partial class MethodTranslator
                 case ("Add", 0): return $"wfGridAddRow(vm.{id})";
                 case ("Add", 1) when args[0].Expression is ArrayCreationExpressionSyntax or ImplicitArrayCreationExpressionSyntax: return $"wfGridAddRow(vm.{id}, {Arg(0)})";
                 case ("Add", >= 1): return $"wfGridAddRow(vm.{id}, [{string.Join(", ", args.Select(x => Ex(x.Expression)))}])";
+                case ("Insert", >= 2): return $"wfGridInsertRow(vm.{id}, {Arg(0)}, [{string.Join(", ", args.Skip(1).Select(x => Ex(x.Expression)))}])";
                 case ("Clear", 0): return $"wfGridClearRows(vm.{id})";
-                case ("RemoveAt", 1): return $"wfGridRemoveRow(vm.{id}, vm.{id}.rows[{Arg(0)}])";
+                case ("RemoveAt", 1): return $"wfGridRemoveRowAt(vm.{id}, {Arg(0)})";
                 case ("Remove", 1) when GridOfRow(args[0].Expression) is not null || args[0].Expression is IdentifierNameSyntax: return $"wfGridRemoveRow(vm.{id}, {Arg(0)})";
             }
             throw new Untranslatable($"call to {id}.Rows.{method}(...) is not translated");
@@ -1418,6 +1474,8 @@ internal sealed partial class MethodTranslator
             case ("Add", 2) or ("Add", 1) when args[0].Expression is LiteralExpressionSyntax or IdentifierNameSyntax or InterpolatedStringExpressionSyntax or BinaryExpressionSyntax:
                 return args.Count == 1 ? $"wfGridAddColumn(vm.{id}, {Arg(0)})" : $"wfGridAddColumn(vm.{id}, {Arg(0)}, {Arg(1)})";
             case ("Clear", 0): return $"vm.{id}.columns.splice(0)";
+            case ("RemoveAt", 1): return $"wfGridRemoveColumn(vm.{id}, {Arg(0)})";
+            case ("Remove", 1): return $"wfGridRemoveColumn(vm.{id}, {Arg(0)})";
         }
         throw new Untranslatable($"call to {id}.Columns.{method}(...) is not translated (a column object is not supported yet)");
     }
@@ -1569,6 +1627,13 @@ internal sealed partial class MethodTranslator
 
     private string? DataRowCellAccess(ElementAccessExpressionSyntax access)
     {
+        if (DataRowCellParts(access) is not { } parts) return null;
+        return $"wfDataRowCell({Ex(parts.Row)}, {Ex(parts.Key)}, [{string.Join(", ", parts.Columns.Select(Str))}])";
+    }
+
+    private (ExpressionSyntax Row, ExpressionSyntax Key, IReadOnlyList<string> Columns)? DataRowCellParts(ElementAccessExpressionSyntax access)
+    {
+        if (access.ArgumentList.Arguments.Count != 1) return null;
         IReadOnlyList<string>? columns = null;
         var isDataRow = false;
         if (access.Expression is IdentifierNameSyntax row && _dataRowLocals.Contains(row.Identifier.ValueText))
@@ -1576,33 +1641,32 @@ internal sealed partial class MethodTranslator
             isDataRow = true;
             _dataRowColumns.TryGetValue(row.Identifier.ValueText, out columns);
         }
-        else if (DataTableRowsName(access.Expression) is { } table)
-        {
-            isDataRow = true;
-            _scope.DataTableColumns.TryGetValue(table, out columns);
-        }
         else if (access.Expression is ElementAccessExpressionSyntax rowAccess
                  && DataTableRowsName(rowAccess.Expression) is { } rowTable)
         {
             isDataRow = true;
             _scope.DataTableColumns.TryGetValue(rowTable, out columns);
         }
-        if (!isDataRow || access.ArgumentList.Arguments.Count != 1) return null;
-
-        var index = access.ArgumentList.Arguments[0].Expression;
-        if (index is LiteralExpressionSyntax { Token.Value: string columnName })
+        else if (access.Expression is ElementAccessExpressionSyntax
+                 {
+                     Expression: MemberAccessExpressionSyntax { Name.Identifier.ValueText: "Rows", Expression: ElementAccessExpressionSyntax tableAccess }
+                 }
+                 && DataSetTableMapping(tableAccess) is { } dataSetMapping)
         {
-            var mapped = columns?.FirstOrDefault(c => c.Equals(columnName, StringComparison.OrdinalIgnoreCase));
-            return mapped is null ? null : NullableAccess(access.Expression, Str(mapped));
+            isDataRow = true;
+            columns = dataSetMapping.Columns;
         }
-        if (index is LiteralExpressionSyntax { Token.Value: int ordinal })
+        if (!isDataRow) return null;
+
+        var key = access.ArgumentList.Arguments[0].Expression;
+        if (key is LiteralExpressionSyntax { Token.Value: int ordinal })
         {
-            if (columns is null) throw new Untranslatable("DataRow numeric column access without inferred column order");
+            if (columns is not { Count: > 0 })
+                throw new Untranslatable("DataRow numeric column access without inferred column order");
             if (ordinal < 0 || ordinal >= columns.Count)
                 throw new Untranslatable($"DataRow column index {ordinal} is outside the inferred table columns");
-            return NullableAccess(access.Expression, Str(columns[ordinal]));
         }
-        return null;
+        return (access.Expression, key, columns ?? Array.Empty<string>());
     }
 
     private string NullableAccess(ExpressionSyntax expression, string key)
@@ -1865,9 +1929,48 @@ internal sealed partial class MethodTranslator
         if (a.IsKind(SyntaxKind.SimpleAssignmentExpression) && a.Left is MemberAccessExpressionSyntax { Name.Identifier.ValueText: "DataSource" } sourceLeft && GridControl(sourceLeft.Expression) is { } sourceGrid)
         {
             _scope.Output.UsesViewModel = true;
-            return a.Right is LiteralExpressionSyntax { RawKind: (int)SyntaxKind.NullLiteralExpression }
-                ? $"vm.{sourceGrid}.rows = []"
-                : $"vm.{sourceGrid}.rows = ({Ex(a.Right)}) as unknown as typeof vm.{sourceGrid}.rows";
+            return $"wfGridSetDataSource(vm.{sourceGrid}, {Ex(a.Right)})";
+        }
+
+        if (a.IsKind(SyntaxKind.SimpleAssignmentExpression) && a.Left is ElementAccessExpressionSyntax dataRowCell
+            && DataRowCellParts(dataRowCell) is { } dataRowParts)
+        {
+            return $"wfDataRowSetCell({Ex(dataRowParts.Row)}, {Ex(dataRowParts.Key)}, [{string.Join(", ", dataRowParts.Columns.Select(Str))}], {Ex(a.Right)})";
+        }
+
+        if (a.IsKind(SyntaxKind.SimpleAssignmentExpression) && a.Left is ElementAccessExpressionSyntax gridCell
+            && GridCellParts(gridCell) is { } parts)
+        {
+            _scope.Output.UsesViewModel = true;
+            return $"wfGridSetCellAt(vm.{parts.Grid}, {parts.Row}, {parts.Column}, {Ex(a.Right)})";
+        }
+
+        if (a.IsKind(SyntaxKind.SimpleAssignmentExpression) && a.Left is MemberAccessExpressionSyntax gridProperty)
+        {
+            var property = gridProperty.Name.Identifier.ValueText;
+            if (GridControl(gridProperty.Expression) is { } grid
+                && property is "RowSel" or "Row" or "ColSel" or "Col")
+            {
+                _scope.Output.UsesViewModel = true;
+                return property is "RowSel" or "Row"
+                    ? $"wfGridSetSelectedRow(vm.{grid}, {Ex(a.Right)})"
+                    : $"vm.{grid}.selectedColumnIndex = {Ex(a.Right)}";
+            }
+            if (property == "Visible" && GridOfRow(gridProperty.Expression) is { } rowGrid)
+            {
+                _scope.Output.UsesViewModel = true;
+                return $"wfGridSetRowVisible(vm.{rowGrid}, vm.{rowGrid}.rows.indexOf({Ex(gridProperty.Expression)}), {Ex(a.Right)})";
+            }
+            if (property == "Visible" && GridOfColumn(gridProperty.Expression) is { } columnGrid)
+            {
+                _scope.Output.UsesViewModel = true;
+                return $"wfGridSetColumnVisible(vm.{columnGrid}, vm.{columnGrid}.columns.indexOf({Ex(gridProperty.Expression)}), {Ex(a.Right)})";
+            }
+            if (property == "Selected" && GridOfRow(gridProperty.Expression) is { } selectedGrid)
+            {
+                _scope.Output.UsesViewModel = true;
+                return $"wfGridSetRowSelected(vm.{selectedGrid}, {Ex(gridProperty.Expression)}, {Ex(a.Right)})";
+            }
         }
 
         // row.Cells[k].Value = x

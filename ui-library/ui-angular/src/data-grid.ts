@@ -18,7 +18,7 @@ const compare = (x: unknown, y: unknown): number =>
 
 interface Cell { value: unknown; text: string }
 
-/** Table of rows over `GridRow` objects (DataGridView): sorting, paging, column resizing, cell editing, selection by click and arrow keys, cell events. */
+/** Generic HTML table grid over record rows: sorting, paging, visibility, editing, selection, and cell events. */
 @Component({
   selector: 'wf-data-grid',
   standalone: true,
@@ -28,10 +28,12 @@ interface Cell { value: unknown; text: string }
         <thead>
           <tr>
             @for (c of columns(); track $index; let ci = $index) {
-              <th scope="col" [style.width.px]="widthOf(ci, c)" [style.min-width.px]="widthOf(ci, c)" [attr.aria-sort]="ariaSort(c)" (click)="sortable() && sortBy(c)">
-                {{ c.header }}{{ sortMark(c) }}
-                @if (resizable()) { <span class="wf-grid-resizer" role="separator" aria-orientation="vertical" (mousedown)="startResize(ci, $event)" (click)="$event.stopPropagation()"></span> }
-              </th>
+              @if (isColumnVisible(c)) {
+                <th scope="col" [style.width.px]="widthOf(ci, c)" [style.min-width.px]="widthOf(ci, c)" [attr.aria-sort]="ariaSort(c)" (click)="sortable() && sortBy(c)">
+                  {{ c.header }}{{ sortMark(c) }}
+                  @if (resizable()) { <span class="wf-grid-resizer" role="separator" aria-orientation="vertical" (mousedown)="startResize(ci, $event)" (click)="$event.stopPropagation()"></span> }
+                </th>
+              }
             }
           </tr>
         </thead>
@@ -39,19 +41,21 @@ interface Cell { value: unknown; text: string }
           @for (i of visible(); track i) {
             <tr [attr.aria-selected]="isSelected(i)" [class.wf-row-selected]="isSelected(i)" (click)="pick(i, $event.ctrlKey || $event.metaKey)">
               @for (c of columns(); track $index; let ci = $index) {
-                @let cell = cellOf(i, ci, c);
-                <td (click)="cellClick(i, ci, c)" (dblclick)="cellDoubleClick(i, ci, c)">
-                  @if (isEditing(i, ci)) {
-                    <input #editor class="wf-grid-edit" [value]="editing!.draft" (input)="editing!.draft = $any($event.target).value" (click)="$event.stopPropagation()"
-                           (keydown)="onEditKey($event, i, ci, c, cell.value)" (blur)="commit(i, ci, parse(c, editing?.draft ?? '', cell.value))" />
-                  } @else if (isBoolean(cell.value) && canEdit(c)) {
-                    <input type="checkbox" [checked]="!!cell.value" (click)="$event.stopPropagation()" (change)="apply(i, c, $any($event.target).checked)" [attr.aria-label]="c.header" />
-                  } @else { {{ cell.text }} }
-                </td>
+                @if (isColumnVisible(c)) {
+                  @let cell = cellOf(i, ci, c);
+                  <td [attr.aria-selected]="activeRow === i && activeColumn === ci" (click)="cellClick(i, ci, c, $event)" (dblclick)="cellDoubleClick(i, ci, c)">
+                    @if (isEditing(i, ci)) {
+                      <input #editor class="wf-grid-edit" [value]="editing!.draft" (input)="editing!.draft = $any($event.target).value" (click)="$event.stopPropagation()"
+                             (keydown)="onEditKey($event, i, ci, c, cell.value)" (blur)="commit(i, ci, parse(c, editing?.draft ?? '', cell.value))" />
+                    } @else if (isBoolean(cell.value) && canEdit(c)) {
+                      <input type="checkbox" [checked]="!!cell.value" (click)="$event.stopPropagation()" (change)="toggle(i, ci, c, $any($event.target).checked)" [attr.aria-label]="c.header" />
+                    } @else { {{ cell.text }} }
+                  </td>
+                }
               }
             </tr>
           }
-          @if (rows().length === 0) { <tr><td class="wf-grid-empty" [attr.colspan]="Math.max(columns().length, 1)">No rows</td></tr> }
+          @if (visible().length === 0) { <tr><td class="wf-grid-empty" [attr.colspan]="Math.max(columns().length, 1)">No rows</td></tr> }
         </tbody>
       </table>
       @if (paged() && pageCount() > 1) {
@@ -77,11 +81,17 @@ export class WfDataGrid {
   rowKey = input<string | undefined>();
   /** Rows per page; omit or 0 to show every row. */
   pageSize = input<number | undefined>();
+  rowVisibility = input<boolean[] | undefined>();
+  selectedRowIndex = input<number | undefined>();
+  selectedColumnIndex = input<number | undefined>();
+  selectedRows = input<GridRow[] | undefined>();
   resizable = input(true);
   controlId = input<string | undefined>();
   className = input<string | undefined>();
 
   wfRowSelect = output<GridRow[]>();
+  wfCellSelectionChange = output<WfGridCellEvent>();
+  wfCellBeginEdit = output<WfGridCellEvent>();
   wfCellClick = output<WfGridCellEvent>();
   wfCellDoubleClick = output<WfGridCellEvent>();
   /** Emitted for every cell shown, before it is drawn; a subscriber may replace `value` (CellFormatting). Keep it free of side effects: it runs on every change detection. */
@@ -97,11 +107,33 @@ export class WfDataGrid {
   protected editing: { key: unknown; col: number; draft: string } | null = null;
   private overrides = new Map<unknown, Record<string, unknown>>();
   private activeField: string | null = null;
+  protected activeRow = -1;
+  protected activeColumn = -1;
   private lastKey: unknown = undefined;
   private readonly editor = viewChild<ElementRef<HTMLInputElement>>('editor');
 
   constructor() {
     effect(() => this.editor()?.nativeElement.focus());
+    effect(() => {
+      const row = this.selectedRowIndex();
+      const column = this.selectedColumnIndex();
+      const selectedRows = this.selectedRows();
+      if (selectedRows !== undefined)
+        this.selected = new Set(selectedRows.map((selectedRow) => this.keyOf(selectedRow)));
+      if (row !== undefined) {
+        this.activeRow = row;
+        const selectedRow = this.rows()[row];
+        const key = selectedRow ? this.keyOf(selectedRow) : undefined;
+        this.selected = row < 0
+          ? new Set()
+          : selectedRow && !this.selected.has(key) ? new Set([key]) : this.selected;
+        if (selectedRow) this.lastKey = key;
+      }
+      if (column !== undefined) {
+        this.activeColumn = column;
+        this.activeField = this.columns()[column]?.field ?? null;
+      }
+    });
   }
 
   private keyOf(row: GridRow): unknown { return this.rowKey() ? row[this.rowKey()!] : row; }
@@ -109,13 +141,14 @@ export class WfDataGrid {
   /** Row indexes in display order, recomputed on every change detection: the page model mutates `rows` in place (push, splice). */
   private order(): number[] {
     const rows = this.rows();
-    const order = rows.map((_, i) => i);
+    const rowVisibility = this.rowVisibility();
+    const order = rows.map((_, i) => i).filter((i) => rowVisibility?.[i] !== false);
     if (this.sort) order.sort((a, b) => compare(rows[a][this.sort!.field], rows[b][this.sort!.field]) * this.sort!.dir);
     return order;
   }
 
   protected paged = () => !!this.pageSize() && this.pageSize()! > 0;
-  protected pageCount = () => (this.paged() ? Math.max(1, Math.ceil(this.rows().length / this.pageSize()!)) : 1);
+  protected pageCount = () => (this.paged() ? Math.max(1, Math.ceil(this.order().length / this.pageSize()!)) : 1);
   protected current = () => Math.min(this.page, this.pageCount() - 1);
   protected visible(): number[] {
     const order = this.order();
@@ -128,6 +161,7 @@ export class WfDataGrid {
   protected isEditing(i: number, ci: number): boolean { return this.editing !== null && this.editing.key === this.keyOf(this.rows()[i]) && this.editing.col === ci; }
 
   protected widthOf(ci: number, c: WfGridColumn): number | null { return this.widths[ci] ?? c.width ?? null; }
+  protected isColumnVisible(c: WfGridColumn): boolean { return c.visible !== false; }
   protected ariaSort(c: WfGridColumn): string | null { return this.sort?.field === c.field ? (this.sort.dir === 1 ? 'ascending' : 'descending') : null; }
   protected sortMark(c: WfGridColumn): string { return this.sort?.field === c.field ? (this.sort.dir === 1 ? ' ▲' : ' ▼') : ''; }
   protected sortBy(c: WfGridColumn): void { this.sort = { field: c.field, dir: this.sort?.field === c.field && this.sort.dir === 1 ? -1 : 1 }; }
@@ -148,23 +182,45 @@ export class WfDataGrid {
     this.selected = next;
     this.lastKey = key;
     this.wfRowSelect.emit(this.rows().filter((r) => next.has(this.keyOf(r))));
+    this.setActive(rowIndex, this.activeColumn);
   }
 
-  protected cellClick(i: number, ci: number, c: WfGridColumn): void {
+  private setActive(rowIndex: number, columnIndex: number): void {
+    const changed = this.activeRow !== rowIndex || this.activeColumn !== columnIndex;
+    this.activeRow = rowIndex;
+    this.activeColumn = columnIndex;
+    if (!changed) return;
+    const row = this.rows()[rowIndex];
+    if (!row) return;
+    const column = this.columns()[columnIndex];
+    this.wfCellSelectionChange.emit({
+      row, field: column?.field ?? '', rowIndex, columnIndex,
+      ...(column ? { value: row[column.field] } : {}),
+    });
+  }
+
+  protected cellClick(i: number, ci: number, c: WfGridColumn, event: MouseEvent): void {
+    event.stopPropagation();
     this.activeField = c.field;
-    this.wfCellClick.emit({ row: this.rows()[i], field: c.field, rowIndex: i, columnIndex: ci });
+    const row = this.rows()[i];
+    if (!row) return;
+    this.setActive(i, ci);
+    this.wfCellClick.emit({ row, field: c.field, rowIndex: i, columnIndex: ci, value: row[c.field] });
+    this.pick(i, event.ctrlKey || event.metaKey);
   }
 
   protected cellDoubleClick(i: number, ci: number, c: WfGridColumn): void {
-    this.wfCellDoubleClick.emit({ row: this.rows()[i], field: c.field, rowIndex: i, columnIndex: ci });
+    const row = this.rows()[i];
+    if (!row) return;
+    this.wfCellDoubleClick.emit({ row, field: c.field, rowIndex: i, columnIndex: ci, value: row[c.field] });
     this.beginEdit(i, ci, c);
   }
 
-  protected apply(i: number, c: WfGridColumn, value: unknown): void {
+  protected apply(i: number, ci: number, c: WfGridColumn, value: unknown): void {
     const row = this.rows()[i];
     // The edit shows right away; the page also receives it and applies it to its row (an output cannot tell whether anyone listens).
     this.overrides.set(this.keyOf(row), { ...this.overrides.get(this.keyOf(row)), [c.field]: value });
-    this.wfCellEdit.emit({ row, field: c.field, rowIndex: i, value });
+    this.wfCellEdit.emit({ row, field: c.field, rowIndex: i, columnIndex: ci, value });
   }
 
   /** Ends the open editor and applies its value, once: Enter and the blur that follows it must not both commit. */
@@ -172,7 +228,8 @@ export class WfDataGrid {
     const open = this.editing;
     if (!open || open.key !== this.keyOf(this.rows()[i]) || open.col !== ci) return;
     this.editing = null;
-    this.apply(i, this.columns()[ci], value);
+    const column = this.columns()[ci];
+    if (column) this.apply(i, ci, column, value);
   }
 
   protected parse(c: WfGridColumn, draft: string, old: unknown): unknown {
@@ -182,8 +239,24 @@ export class WfDataGrid {
   private beginEdit(i: number, ci: number, c: WfGridColumn): void {
     const row = this.rows()[i];
     const current = this.overrides.get(this.keyOf(row))?.[c.field] ?? row[c.field];
-    if (!this.canEdit(c) || typeof current === 'boolean') return;
+    if (!this.canBeginCellEdit(i, ci, c) || typeof current === 'boolean') return;
     this.editing = { key: this.keyOf(row), col: ci, draft: String(current ?? '') };
+  }
+
+  private canBeginCellEdit(i: number, ci: number, c: WfGridColumn): boolean {
+    if (!this.canEdit(c)) return false;
+    const row = this.rows()[i];
+    if (!row) return false;
+    const event: WfGridCellEvent = {
+      row, field: c.field, rowIndex: i, columnIndex: ci,
+      value: this.overrides.get(this.keyOf(row))?.[c.field] ?? row[c.field],
+    };
+    this.wfCellBeginEdit.emit(event);
+    return !event.cancel;
+  }
+
+  protected toggle(i: number, ci: number, c: WfGridColumn, value: boolean): void {
+    if (this.canBeginCellEdit(i, ci, c)) this.apply(i, ci, c, value);
   }
 
   protected onEditKey(e: KeyboardEvent, i: number, ci: number, c: WfGridColumn, value: unknown): void {
@@ -212,6 +285,16 @@ export class WfDataGrid {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       const next = visible[Math.min(Math.max(at + (e.key === 'ArrowDown' ? 1 : -1), 0), visible.length - 1)];
       if (next !== undefined) { this.pick(next, false); e.preventDefault(); }
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      const currentRow = visible.includes(this.activeRow) ? this.activeRow : visible[0];
+      const columns = this.columns().map((column, index) => ({ column, index })).filter((entry) => entry.column.visible !== false);
+      const currentColumn = columns.findIndex((entry) => entry.index === this.activeColumn);
+      const nextColumn = columns[Math.min(Math.max(currentColumn + (e.key === 'ArrowRight' ? 1 : -1), 0), columns.length - 1)];
+      if (currentRow !== undefined && nextColumn) {
+        this.activeField = nextColumn.column.field;
+        this.setActive(currentRow, nextColumn.index);
+        e.preventDefault();
+      }
     } else if ((e.key === 'F2' || e.key === 'Enter') && at >= 0) {
       const columns = this.columns();
       const ci = columns.findIndex((x) => x.field === this.activeField && this.canEdit(x));

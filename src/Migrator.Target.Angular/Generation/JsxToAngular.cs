@@ -347,6 +347,7 @@ internal sealed class JsxToAngular
             ("WfCheckedListBox", "onItemCheck") => new[] { "number", "boolean" },
             ("WfDataGrid", "onRowSelect") => new[] { "Record<string, unknown>[]" },
             ("WfDataGrid", "onCellEdit") => new[] { "WfGridCellEdit" },
+            ("WfDataGrid", "onCellBeginEdit" or "onCellSelectionChange" or "onCellClick" or "onCellDoubleClick" or "onCellFormatting") => new[] { "WfGridCellEvent" },
             ("WfTreeView", "onSelectionChange") => new[] { "WfTreeNode" },
             _ => Array.Empty<string>()
         };
